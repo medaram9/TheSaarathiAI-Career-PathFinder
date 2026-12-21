@@ -85,7 +85,7 @@ Nothing is smaller than 14 px. Use one family only. Contrast comes from size and
 Details that matter:
 
 - Balance headings so the last line is never one word.
-- Keep paragraphs under 62 characters a line.
+- Keep paragraphs under 62 characters a line. In Mona Sans that is about 42ch, because `ch` is the width of a zero and most letters are narrower. The `--measure` token holds it.
 - Do not use its tabular figures. Their zeros have a slash through them, which looks like code. Give a changing number a fixed column instead.
 - Use sentence case everywhere, including buttons.
 - Never color a single word in a headline.

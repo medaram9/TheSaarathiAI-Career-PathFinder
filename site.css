@@ -748,7 +748,7 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 /* The start date is a label, a note and a button: the button goes under the note. */
 .setting:has(> .setting-start) { grid-template-columns: 20px 1fr; }
 .setting > .setting-start { grid-column: 2; }
-.setting-pace output { min-width: 4ch; font-variant-numeric: tabular-nums; }
+.setting-pace output { min-width: 4ch; }
 .settings .pace::-webkit-slider-runnable-track { background: linear-gradient(var(--ink), var(--ink)) 0 0 / var(--fill, 22%) 100% no-repeat, var(--line-strong); }
 .settings .pace::-moz-range-track { background: var(--line-strong); }
 .settings .pace::-moz-range-progress { background: var(--ink); }
@@ -833,3 +833,15 @@ html.hours-off :is(.hrs, .module .hours, .phase-head .soft, .project-hours, .car
 @keyframes caret { 50% { opacity: 0; } }
 html:not(.title-typing) .track-top h1 ~ * { transition: opacity var(--slow) var(--out), transform var(--slow) var(--out); }   /* hide at once, rise in slowly */
 .title-typing .track-top h1 ~ * { opacity: 0; transform: translateY(8px); }
+
+/* ---------- Study timer (site.js, after showView) ---------- */
+html:not(.timer-on) .timer { display: none; }
+.timer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: #fff; }
+.timer-clock { display: block; min-width: 5ch; font-size: 1.25rem; font-weight: 600; }   /* no tabular figures: Mona Sans draws them with a slashed zero */
+.timer-module { display: block; font-size: .875rem; color: var(--ink-soft); }
+.timer-button { min-height: 40px; padding: 6px 14px; border-color: var(--line-strong); font-size: .9375rem; }
+.timer.running .timer-clock { color: var(--track); }
+.days { display: flex; align-items: flex-end; gap: 8px; height: 96px; margin: 16px 0 0; padding: 0; list-style: none; }
+.days li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; width: 28px; height: 100%; }
+.days i { display: block; width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--track); }
+.days small { font-size: .875rem; color: var(--ink-soft); }

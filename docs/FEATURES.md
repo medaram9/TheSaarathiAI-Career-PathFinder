@@ -55,6 +55,7 @@ The gear in the top bar opens one dialog with every default. Each control writes
 |---|---|---|---|
 | Layout | Modules pane, Progress pane (1100 px and up only) | On, On | The two pane buttons in the top bar |
 | Timeline | Show hours: every hour number on modules, phases, tracks, cards, the planner, courses, the tally and the progress view | Off | Nothing else: adds `html.hours-off` when off; `markHours()` wraps hours that share a line |
+| Study | Study timer | Off | Shows Start and Pause in the progress pane; stored in `pathfinder.<track>` under `time` |
 | Timeline | Show my timeline | Off | "Show my timeline" in the progress pane |
 | Timeline | Hours each week, 2 to 20 | 6 | Every hours slider on the page |
 | Timeline | Start date: Save today, or Forget | None | The start date question |
@@ -87,11 +88,11 @@ All keys start with `pathfinder.` and live in `localStorage`. Nothing is sent an
 
 | Key | Holds | Written by |
 |---|---|---|
-| `pathfinder.<track>` | `{ ticks: { id: 1 }, levels: { skill: "new" or "some" or "solid" }, plan: { on: true, dates: { 1: "2027-03-01" } } }` | Ticks, checklist steps, skill check, project plan |
+| `pathfinder.<track>` | `{ ticks: { id: 1 }, levels: { skill: "new" or "some" or "solid" }, plan: { on: true, dates: { 1: "2027-03-01" } }, time: { modules: { m4: 1200 }, days: { "2026-12-22": 1200 }, run: { start: 1766400000000, module: "m4" } or null } }` | Ticks, checklist steps, skill check, project plan |
 | `pathfinder.pace` | Hours a week, 2 to 20 | Planner and progress slider |
 | `pathfinder.track` | Last track picked in the planner | Planner tabs |
 | `pathfinder.panes` | `{ side: false, rail: false }` when a pane is folded | Settings |
 | `pathfinder.timeline` | `{ on: true, consent: "yes" or "no", start: "2026-12-21", zone: "America/Chicago" }`. The start date and zone are saved only after a press on "Save start date" or "Save today" | Show my timeline, the start date question, Settings |
-| `pathfinder.settings` | `{ motion: "off", text: "large" or "larger", notes: false, steps: false, hours: true }`. A missing key means the default | Settings |
+| `pathfinder.settings` | `{ motion: "off", text: "large" or "larger", notes: false, steps: false, hours: true, timer: true }`. A missing key means the default | Settings |
 
 A value of the wrong shape is ignored, so a bad saved value cannot stop the script (`docs/AUDIT.md` B2).

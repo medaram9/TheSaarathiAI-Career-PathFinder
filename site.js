@@ -25,7 +25,7 @@ const memory = {
 };
 
 // --- Settings that apply at once ---------------------------------------------
-// pathfinder.settings: { motion: "off", text: "large" | "larger", notes: false, steps: false, hours: true }.
+// pathfinder.settings: { motion: "off", text: "large" | "larger", notes: false, steps: false, hours: true, timer: true }.
 // A missing key means the default.
 
 const settings = memory.read('settings', {});
@@ -35,7 +35,8 @@ function applySettings() {
   root.style.fontSize = { large: '112.5%', larger: '125%' }[settings.text] ?? '';
   root.classList.toggle('hide-notes', settings.notes === false);
   root.classList.toggle('hide-steps', settings.steps === false);
-  root.classList.toggle('hours-off', settings.hours !== true);   // hour numbers show only when asked for (owner, 2026-12-21)
+  root.classList.toggle('hours-off', settings.hours !== true);
+  root.classList.toggle('timer-on', settings.timer === true);   // hour numbers show only when asked for (owner, 2026-12-21)
 }
 applySettings();
 const saveSettings = () => { memory.write('settings', settings); applySettings(); dispatchEvent(new Event('resize')); document.dispatchEvent(new Event('settings')); };
@@ -95,6 +96,8 @@ const ICONS = {
   prev: 'M15 18l-6-6 6-6',
   next: 'M9 18l6-6-6-6',
   paneLeft: 'M3 4h18v16H3zM9 4v16',
+  play: 'M7 4l13 8-13 8z',
+  pause: 'M8 4v16M16 4v16',
   bars: 'M3 20h18M6 20v-5M11 20V9M16 20v-8M21 20V4',
   gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   close: 'M18 6 6 18M6 6l12 12',
@@ -744,6 +747,9 @@ if (trackKey) {
     const progressView = el('section', { className: 'block progress-view', id: 'your-progress' });
     main.append(progressView);
     const roundH = h => Math.round(h * 10) / 10;
+    saved.time ??= { modules: {}, days: {} };   // seconds studied, by module id and by date
+    const dayKey = date => date.toLocaleDateString('en-CA');
+    const spent = secs => { const m = Math.floor(secs / 60); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
     function showProgressView() {
       const pace = memory.read('pace', 6);
       const total = modules.reduce((sum, module) => sum + hoursOf(module), 0);
@@ -785,7 +791,21 @@ if (trackKey) {
         el('p', { className: 'lead', textContent: (showHours() ? `${roundH(total - hoursLeft)} of ${roundH(total)} hours done. ` : '') + `${ticked} of ${boxes.length} skills ticked.` }),
         bars,
         rated.length ? el('p', { className: 'soft', textContent: `Rated Solid in the skill check, so counted as known: ${rated.join(', ')}.` }) : null,
-        weeks));
+        weeks,
+        studyTime()));
+    }
+    function studyTime() {
+      const days = saved.time.days;
+      if (settings.timer !== true && !Object.keys(days).length) return null;
+      const last7 = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
+      const secs = last7.map(d => days[dayKey(d)] ?? 0);
+      const most = Math.max(...secs, 1);
+      const all = Object.values(days).reduce((sum, v) => sum + v, 0);
+      return el('div', { className: 'weeks-box' },
+        el('h3', { textContent: 'Time studied' }),
+        el('p', { textContent: `${spent(all)} in all. ${spent(secs.reduce((a, b) => a + b, 0))} in the last 7 days.` }),
+        el('ol', { className: 'days' }, ...last7.map((d, i) => el('li', { title: `${d.toLocaleDateString('en-US', { weekday: 'long' })}: ${spent(secs[i])}` },
+          el('i', { style: `height: ${secs[i] / most * 100}%` }), el('small', { textContent: d.toLocaleDateString('en-US', { weekday: 'narrow' }) })))));
     }
     showProgressView();
     ['progress', 'timeline'].forEach(type => document.addEventListener(type, showProgressView));
@@ -1013,6 +1033,7 @@ if (trackKey) {
       requestAnimationFrame(() => { main.scrollTop = 0; });   // after the browser's own jump to a #hash
       if (view.matches('.module')) reveal($('.inside', view));
       if (focus) (view.matches('.module') ? $('summary', view) : $('h1, h2', view))?.focus({ preventScroll: true });
+      document.dispatchEvent(new Event('view'));
     }
 
     // Every same-page link becomes a view change, so links in the skill check and the pager work too.
@@ -1027,6 +1048,54 @@ if (trackKey) {
     addEventListener('popstate', () => showView(location.hash.slice(1), false));
     $$('h1, h2', main).forEach(h => h.setAttribute('tabindex', '-1'));
     showView(location.hash.slice(1), false);
+
+    // Study timer, shown in the right pane when turned on in Settings. Time goes to the module that
+    // is open (or the next one to learn) and to the day it started, in pathfinder.<track> "time".
+    // It keeps running in other tabs, because the courses open there.
+    const studyModule = () => (shown?.matches('.module') ? shown : modules.find(module => !known(module)) ?? modules[0]).id;
+    const timerClock = el('output', { className: 'timer-clock' });
+    const timerOn = el('small', { className: 'timer-module' });
+    const timerButton = el('button', { type: 'button', className: 'button secondary timer-button' });
+    const timerBox = el('div', { className: 'timer' }, el('div', {}, timerClock, timerOn), timerButton);
+    timerBox.setAttribute('role', 'group');
+    timerBox.setAttribute('aria-label', 'Study timer');
+    rail.insertBefore(timerBox, $('.see-progress', rail));
+    let ticking;
+    function bank() {   // move the running stretch into the totals
+      const run = saved.time.run;
+      if (!run) return;
+      const secs = Math.min((Date.now() - run.start) / 1000, 4 * 3600);   // shortcut: a timer left on overnight counts 4 hours at most
+      saved.time.modules[run.module] = (saved.time.modules[run.module] ?? 0) + secs;
+      const day = dayKey(new Date(run.start));
+      saved.time.days[day] = (saved.time.days[day] ?? 0) + secs;
+      saved.time.run = null;
+    }
+    const clockText = secs => { const t = Math.floor(secs); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0'); };
+    function showTimer() {
+      const run = saved.time.run;
+      const id = run?.module ?? studyModule();
+      timerClock.textContent = clockText((saved.time.modules[id] ?? 0) + (run ? (Date.now() - run.start) / 1000 : 0));
+      timerOn.textContent = 'on ' + $('.title', document.getElementById(id)).dataset.short;
+      timerButton.replaceChildren(icon(run ? 'pause' : 'play'), run ? 'Pause' : 'Start');
+      timerBox.classList.toggle('running', Boolean(run));
+      clearInterval(ticking);
+      if (run) ticking = setInterval(showTimer, 1000);
+    }
+    const startTimer = () => { saved.time.run = { start: Date.now(), module: studyModule() }; };
+    timerButton.addEventListener('click', () => {
+      if (saved.time.run) bank(); else startTimer();
+      save();
+      showTimer();
+      showProgressView();
+    });
+    // Opening another module while the timer runs moves the clock to it.
+    document.addEventListener('view', () => {
+      const run = saved.time.run;
+      if (run && shown.matches('.module') && run.module !== shown.id) { bank(); startTimer(); save(); }
+      showTimer();
+    });
+    app.timer = { stop: () => { if (saved.time.run) { bank(); save(); showTimer(); showProgressView(); } } };
+    showTimer();
     // The browser jumps to a #module after load, which would hide the view's top under the fold.
     history.scrollRestoration = 'manual';
     addEventListener('load', () => { measure(); requestAnimationFrame(() => { scrollTo(0, 0); main.scrollTop = 0; }); }, { once: true });
@@ -1142,6 +1211,7 @@ function buildSettings() {
       section('Study',
         app.plan && row('folder', 'Plan my projects', null, toggle('Plan my projects', () => app.plan.get(), on => app.plan.set(on))),
         $('.module .reading') && row('read', 'Reading notes', null, toggle('Reading notes', () => settings.notes !== false, on => { settings.notes = on; saveSettings(); })),
+        app.timer && row('clock', 'Study timer', 'Start and Pause in the progress pane. Time stays in this browser.', toggle('Study timer', () => settings.timer === true, on => { if (!on) app.timer.stop(); settings.timer = on || undefined; saveSettings(); document.dispatchEvent(new Event('timeline')); })),
         $('.module .steps') && row('steps', 'Study checklists', null, toggle('Study checklists', () => settings.steps !== false, on => { settings.steps = on; saveSettings(); }))),
       section('Reading',
         row('text', 'Text size', null, choice('text', 'Text size', [['normal', 'A'], ['large', 'A+'], ['larger', 'A++']], () => settings.text ?? 'normal', value => { settings.text = value === 'normal' ? undefined : value; saveSettings(); })),

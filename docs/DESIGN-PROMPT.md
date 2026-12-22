@@ -45,26 +45,26 @@ Neutral colors carry the interface.
 
 | Name | Value | Use |
 |---|---|---|
-| Ink | `#15181E` | Headings, body text, dark buttons |
-| Ink soft | `#555C68` | Secondary text. At least 4.5:1 on white and on Mist |
-| Line | `#E1E4E9` | Card borders and dividers |
-| Line strong | `#C6CBD3` | Borders on hover, empty checkboxes |
-| Mist | `#F4F5F7` | Alternate sections, hover fill on rows |
+| Ink | `#101318` | Headings, body text, dark buttons |
+| Ink soft | `#50566A` | Secondary text. At least 4.5:1 on white and on Mist |
+| Line | `#E4E6EA` | Card borders and dividers |
+| Line strong | `#CDD1D8` | Borders on hover, empty checkboxes |
+| Mist | `#F2F3F5` | Alternate sections, hover fill on rows |
 | White | `#FFFFFF` | Page and cards |
 
 Each track owns one color. All five pass 4.5:1 with white text on top.
 
 | Track | Color | Value |
 |---|---|---|
-| Forward deployed engineer | Cobalt | `#1F4FD8` |
-| Network engineer | Teal | `#0B726D` |
-| DevOps engineer | Vermilion | `#BF3E17` |
-| Full stack Python | Bronze | `#875A00` |
-| Data engineer | Berry | `#A02A5B` |
+| Forward deployed engineer | Cobalt | `#2446C9` |
+| Network engineer | Teal | `#0D6B66` |
+| DevOps engineer | Vermilion | `#B23A14` |
+| Full stack Python | Bronze | `#7D5300` |
+| Data engineer | Berry | `#962653` |
 
 On a white surface, phases step down in strength by mixing the track color with white: 100%, 76%, 56%, 40%, 27%. On a colored surface, phases are white at 100%, 76%, 56%, 40% and 27% opacity. The order never changes, so the strip always reads from strong to light.
 
-There are no gradients anywhere. There is no second accent.
+There are no gradients anywhere. There is no second accent. The homepage planner is the one solid panel of track color. On a track page the progress panel is a 7% tint of the track with a 22% hairline, ink text and one solid track-colored button.
 
 ## 5. Type
 
@@ -128,7 +128,11 @@ Rules:
 - Respond to a press within one frame. The press state has no delay.
 - Things leave faster than they arrive.
 - Only transform and opacity may animate on hover. The strip and the accordion are the two exceptions, because their size is the information.
-- Nothing loops. Nothing plays because you scrolled past it. There are no fade-up entrances.
+- Nothing loops. Nothing plays because you scrolled past it. A page or a section never fades up on arrival.
+- The one entrance: when a module opens, its parts arrive in reading order, 6 px up and 40 ms apart, at most 8 steps. It shows the order to read in. (Owner, 2026-12-22.)
+- Moving between views slides the center pane the way you went: Next in from the right, Previous in from the left. 160 ms out, 220 ms in.
+- Between pages the top bar stays still while the page under it changes.
+- An info note drops 4 px from its button in 120 ms.
 - When the visitor asks for reduced motion, remove movement and keep color changes.
 
 ### The page change
@@ -179,6 +183,8 @@ The first two cards are wider than the other three. This fills the grid without 
 
 ## 10. The planner
 
+**Homepage layout.** The homepage is one page with one scrollbar: the title and planner, the track cards, the example module, then who keeps this going. The footer is last. It was three panes for a day; the panes hid 900 px of cards on the left and 1,090 px on the right, so it went back.
+
 The planner is the first thing people see and the reason to stay. It is a large panel in the color of the selected track.
 
 It contains, in this order:
@@ -208,19 +214,23 @@ Pointing at a piece of the strip shows a small floating label under it, with the
 
 ## 11. Track pages
 
-**Header.** A full width panel in the track color. It holds the track name, one sentence, the hours, two buttons and the time strip. The strip is a map of the page. Clicking a piece opens that module and scrolls to it.
+**Layout.** With the script on, a track page is an app screen. The page itself never scrolls. A top bar spans the full width: the brand, the five tracks as one joined control, then "Hide modules" and "Hide progress". Below it, up to three panes fill the rest of the screen, and each scrolls on its own. The left pane lists every module under its phase, then the other sections. The center shows one view at a time: the overview, one module or one section, with Previous and Next at the bottom. The right pane holds the progress panel: the time strip, the tally, the weekly hours, the finish date and the one primary button. Either side pane folds away and the center takes its width; the choice is remembered. The next track banner does not show in the app screen, because the top bar reaches every track. Without the script, the page is one long document and every module and link still works.
+
+**Header.** The overview view holds the track name, one sentence, "N hours in M modules." and the two buttons, then the phases as rows: name, hours and module names, each row opening the first module of its phase. On wide screens the finish date shows only in the progress panel. When every skill is ticked, the primary button says "See the projects".
 
 The first button is smart. On a first visit it says "Start with" and the first module. When something is ticked, it says "Continue with" and the first unfinished module.
 
-As skills are ticked, a thin dark line fills along the bottom of the matching piece of the strip. Your progress is drawn on the same picture as the plan.
+**Left pane.** Each module shows its progress ring, its name and its hours. The current view has a Mist background. Below 1100 px the left pane becomes a drawer, opened by a "Modules" button in the top bar.
 
-**Side navigation.** On desktop, a column on the left stays in view. It lists the phases, then the other sections. A small vertical bar slides to the section you are reading. Below it is the count of skills ticked and the "Clear my progress" action. On phones, this becomes one row under the header that scrolls sideways.
+**Modules.** They are grouped by phase. In the app screen a module is always open, and its phase title and hours sit above it.
+
+**Inside a module.** It opens with a reading note: "What it is", "Why the job needs it" and three or four key terms. Then the skills to tick and the free resources. It ends with "Your study checklist", three to five ordered steps on a Mist panel. Checklist ticks are saved like skill ticks, but they are not skills, so they never change the tally or the ring.
 
 **Modules.** They are grouped by phase. Each group has a title and its hours. A quiet button opens or closes all of them.
 
 **Skill check.** Each row has a skill and three choices: New, Some, Solid. The choices are one joined control with a white thumb that slides to the answer. Results appear in a panel beside the list and stay in view as you scroll. Before the first answer, the panel says what will appear there. Every result is a link that opens the right module.
 
-**Skills, interview and projects.** These are for reading. Give them space, short lines and no effects. The interview note is set larger than body text, because it is the advice people come back for.
+**Skills, interview, projects and getting in.** These are for reading. Give them space, short lines and no effects. The interview note is set larger than body text, because it is the advice people come back for.
 
 **Next track.** End the page with a link to another track. A page should never end in a dead end.
 
@@ -245,7 +255,8 @@ Design both. Neither one is a shrunken copy of the other.
 | Planner | Tabs scroll sideways. The slider sits above the answer | Slider and answer sit side by side |
 | Track cards | One column | Two wide, then three |
 | Track header | Buttons fill the width | Buttons sit in a row |
-| Navigation | One sticky row | Sticky side column |
+| Panes | Progress row on top, one view below, modules in a drawer | Three panes, each scrolls on its own |
+| Navigation | Drawer from the top bar | Left pane, always in view |
 | Skill check | Choices sit under the skill name | Choices sit beside the skill name |
 | Hover effects | Off. Pressing gives the feedback | On |
 
@@ -300,6 +311,7 @@ These are hard rules. Break one and the work goes back.
 - Skills title: "What the job asks for"
 - Interview title: "What the interview is like"
 - Projects title: "Four projects to show for it"
+- Getting in title: "How people get in". Two lists: "Roles people move from" and "Job titles to search", then one "Before you apply" tip. Plain advice only, no numbers or claims.
 - When every skill is ticked: "Every skill ticked. Time to apply."
 
 ## 16. Check before you ship

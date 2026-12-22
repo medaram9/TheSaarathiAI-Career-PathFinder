@@ -4,7 +4,7 @@
 
 const HEADING_ICONS = {
   'What it is': 'read', 'Why the job needs it': 'job', 'Key terms': 'term', 'Tick what you can already do': 'tick',
-  'Free resources': 'link', 'Your study checklist': 'steps',
+  'Free resources': 'link', 'Your study checklist': 'steps', 'Go further': 'compass',
 };
 const SECTION_ICONS = { overview: 'home', level: 'gauge', skills: 'job', interview: 'talk', projects: 'folder', 'getting-in': 'compass', 'your-progress': 'bars' };
 const TRACKS = ['fde', 'network', 'devops', 'python', 'data', 'ml'];   // a new track goes here too
@@ -78,6 +78,7 @@ function decorate() {
     const text = h.textContent.trim();
     if (text === 'Tick what you can already do') explain(h, 'About skill ticks', 'Each tick fills this module\'s ring and counts toward your total skills.');
     if (text === 'Your study checklist') explain(h, 'About the study checklist', 'A suggested order for this module. These ticks are saved, but they are not skills.');
+    if (text === 'Go further') explain(h, 'About going further', 'Optional extras for more depth. They are not counted in the module hours.');
   });
   const plan = $('.track-top .plan');
   if (plan && !plan.querySelector('.info')) plan.append(' ', infoButton('About the hours', 'Hours are the time to finish each module\'s free resources, added up and rounded.'));

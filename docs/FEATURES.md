@@ -35,6 +35,7 @@ Read the row before you change a feature; update it in the same commit.
 | Clear and Undo | Progress pane, toast | `addClear()` in `js/track.js` | | Hidden |
 | Icons | Module parts, resources, panes, links | `js/icons.js` and `js/decorate.js` | | Not shown; every label is still text |
 | Info buttons | Six blocks | `explain()` and `infoButton()` in `js/ui.js` | | Not shown |
+| Go further | Optional resources under a module's main list | `<ul class="resources more">` in the HTML; its icon and info note in `js/decorate.js` | | Shown, with their times |
 | Resource type | Every resource row | `kindOf()` in `js/ui.js`, from the link address | | Not shown |
 | Report a dead link, suggest a course | Homepage, every footer, README | `.github/ISSUE_TEMPLATE/dead-link.yml`, `better-course.yml` | | Links work |
 | Contributing guide | Homepage, README | `CONTRIBUTING.md` | | Links work |

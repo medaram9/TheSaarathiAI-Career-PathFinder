@@ -124,6 +124,7 @@ All content lives in the HTML. If the script fails, every module and link must s
 - The gear opens Settings (`SettingsDialog` in `js/settings-dialog.js`). Each row writes the key its feature already uses; add a row there when you add a default.
 - The "Modules pane" and "Progress pane" switches live in Settings only; they fold the side panes and the choice is saved under `pathfinder.panes`. Under 1100 px the top bar keeps one "Modules" button, which opens the drawer, which also lists the six tracks.
 - Every page loads the files in `css/` and `js/` in the same order, then `site.js`. The scripts share one scope and only `site.js` starts anything. `node check.js` fails if a page lists them differently. A new file needs a tag on every page.
+- A module's hours are the time to do what its study checklist asks, from the providers' stated times. Optional extras go in a "Go further" list (`<ul class="resources more">` after the main list) and never count toward hours.
 - Progress is stored in the browser under those ids. **If you change an id, visitors lose their ticks.** Give new modules new ids and leave old ones alone.
 - The homepage example is a copy of Network module `m2`. Change both together.
 - The homepage is one plain page. There is no app screen on it.
@@ -208,7 +209,7 @@ If you can't do one of these, say so. Never report a check you didn't run.
 
 SathishKumarAI said yes to the first three on 2026-12-21 (`docs/DECISIONS.md`, "Settled"). medaram9 has not confirmed them yet, so they stay listed.
 
-- Forward deployed shows 203 hours, which is the sum of its modules. The old site said 168.
+- Forward deployed shows 183 hours, the sum of its modules after the 2026-12-22 time check (`docs/DECISIONS.md` row 85). The old site said 168.
 - The homepage names Naresh Medaram and Akhila Kambhatla, taken from the Git history.
 - The Network page says "14 years of running production networks", carried over from the old site.
 - A few links still open a homepage on purpose, because the site is the tool itself: GNS3, EVE-NG, Batfish, Subnetting Practice, Play with Docker, dbt Learn, Datadog Learning Center and Automate the Boring Stuff.

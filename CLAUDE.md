@@ -61,7 +61,7 @@ Put the class on a parent and use `var(--track)` inside. Never write a track col
 
 **Corners.** Panels 20 px, cards 14 px, controls 10 px, strip pieces 2 to 3 px.
 
-**Motion.** Use the tokens at the top of `site.css`: `--fast` 120 ms, `--base` 220 ms, `--slow` 420 ms. Motion must show what changed. Nothing loops and nothing animates on scroll.
+**Motion.** Use the tokens in `css/tokens.css`: `--fast` 120 ms, `--base` 220 ms, `--slow` 420 ms. Motion must show what changed. Nothing loops and nothing animates on scroll.
 
 **Buttons.** At least 48 px tall. Quiet ones are 44 px. They shift color on hover and scale to 0.975 on press. They never lift.
 
@@ -91,8 +91,9 @@ These rules cover pages, the README, commit messages and pull requests.
 |---|---|
 | `index.html` | Homepage: planner, track cards, example module |
 | `*-Pathfinder-By_TheSaarathiai-Preview.html` | One page for each track |
-| `site.css` | All styling. Tokens are at the top |
-| `site.js` | Planner, saved progress, skill check, side navigation |
+| `css/` | All styling, one file per concern, loaded in a fixed order. `css/README.md` has the change to file table. Tokens are in `css/tokens.css` |
+| `js/` | The script, one file per feature. `js/README.md` has the change to file table and the load order |
+| `site.js` | Loads last and starts each feature in order |
 | `check.js` | Checks the writing rules and that all hours agree |
 | `llms.txt` | A short map of the site for AI agents: tracks, hours, page parts and tech stack |
 | `docs/DESIGN-PROMPT.md` | The full design spec |
@@ -114,14 +115,15 @@ All content lives in the HTML. If the script fails, every module and link must s
 
 ## How the pieces connect
 
-- `data-modules="network"` on a parent tells `site.js` which track it is on. It is also the key for saved progress.
+- `data-modules="network"` on a parent tells the script (`site.js`, then `js/track.js`) which track it is on. It is also the key for saved progress.
 - A module is `<details class="module" id="m5">`. Its checkboxes are `m5-1`, `m5-2` and so on.
-- Its study checklist steps are `<label class="check step">` with ids `m5-s1`, `m5-s2`. `site.js` saves them with the ticks but counts only `.check:not(.step)` as skills, and `check.js` counts only `class="check"`. A new module needs its reading note and checklist too.
-- `site.js` turns each track page into the app screen by adding `shell` to the body. It builds the left pane from the modules and moves the strip, the tally and the start button into the right pane. Views are switched by the `#id` in the address, so a link to `#m5` or `#projects` opens that view. All of it is scoped to `.shell` in `site.css`, so the long page without the script is unchanged.
-- The top bar slides away while the center pane (or the homepage) scrolls down and returns on any scroll up (`autoHideBar()` in `site.js`). On track pages it is `position: relative`, because sticky would pin it.
-- Hour numbers hide until "Show hours" is on (`html.hours-off`). A new label that shows hours needs its selector in the "Hour numbers" rule in `site.css`, or a `.hrs` span if it shares a line with other words.
-- The gear opens Settings (`buildSettings()` in `site.js`). Each row writes the key its feature already uses; add a row there when you add a default.
+- Its study checklist steps are `<label class="check step">` with ids `m5-s1`, `m5-s2`. `js/track.js` saves them with the ticks but counts only `.check:not(.step)` as skills, and `check.js` counts only `class="check"`. A new module needs its reading note and checklist too.
+- `js/app-screen.js` turns each track page into the app screen by adding `shell` to the body. It builds the left pane from the modules and moves the strip, the tally and the start button into the right pane. Views are switched by the `#id` in the address, so a link to `#m5` or `#projects` opens that view. All of it is scoped to `.shell` in `css/app-screen.css`, so the long page without the script is unchanged.
+- The top bar slides away while the center pane (or the homepage) scrolls down and returns on any scroll up (`autoHideBar()` in `js/top-bar.js`). On track pages it is `position: relative`, because sticky would pin it.
+- Hour numbers hide until "Show hours" is on (`html.hours-off`). A new label that shows hours needs its selector in the "Hour numbers" rule in `css/settings.css`, or a `.hrs` span if it shares a line with other words.
+- The gear opens Settings (`SettingsDialog` in `js/settings-dialog.js`). Each row writes the key its feature already uses; add a row there when you add a default.
 - The "Modules pane" and "Progress pane" switches live in Settings only; they fold the side panes and the choice is saved under `pathfinder.panes`. Under 1100 px the top bar keeps one "Modules" button, which opens the drawer, which also lists the six tracks.
+- Every page loads the files in `css/` and `js/` in the same order, then `site.js`. The scripts share one scope and only `site.js` starts anything. `node check.js` fails if a page lists them differently. A new file needs a tag on every page.
 - Progress is stored in the browser under those ids. **If you change an id, visitors lose their ticks.** Give new modules new ids and leave old ones alone.
 - The homepage example is a copy of Network module `m2`. Change both together.
 - The homepage is one plain page. There is no app screen on it.
@@ -170,7 +172,7 @@ Then run `node check.js`. It finds most mismatches, but not the planner's starti
 
 ### Change a color, size or timing
 
-Change the token at the top of `site.css`, never a single use of it. Keep white text on a track color at 4.5:1 contrast or better. Update `docs/DESIGN-PROMPT.md` in the same commit.
+Change the token in `css/tokens.css`, never a single use of it. Keep white text on a track color at 4.5:1 contrast or better. Update `docs/DESIGN-PROMPT.md` in the same commit.
 
 ### Add a new section or component
 
@@ -181,7 +183,7 @@ Change the token at the top of `site.css`, never a single use of it. Keep white 
 
 ### Add another track
 
-Stop and ask the owner first. The sixth track (machine learning, 2026-12-22) touched: a color in `site.css`, the switch link on every page, a planner tab, a card and its JSON entry in `index.html`, `TRACKS` and an icon in `site.js`, the next track link on the page before it, the README table, `llms.txt`, both issue forms and `404.html`. A seventh track needs the card grid looked at again: six cards sit in two rows of three.
+Stop and ask the owner first. The sixth track (machine learning, 2026-12-22) touched: a color in `css/tokens.css`, the switch link on every page, a planner tab, a card and its JSON entry in `index.html`, `TRACKS` in `js/decorate.js` and an icon in `js/icons.js`, the next track link on the page before it, the README table, `llms.txt`, both issue forms and `404.html`. A seventh track needs the card grid looked at again: six cards sit in two rows of three.
 
 ## Before you say it is done
 

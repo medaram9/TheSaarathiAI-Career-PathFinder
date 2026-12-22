@@ -15,17 +15,28 @@ Six free tracks into a tech career, by TheSaarathiAI. Every module is in order, 
 
 ## Edit the site
 
-There is nothing to install and no build step. Open `index.html` in a browser.
+There is nothing to install and no build step. Serve the folder with `python -m http.server` and open `index.html`.
 
 | File | What it does |
 |---|---|
 | `index.html` | Homepage and planner |
-| `*-Pathfinder-*.html` | One page for each track |
-| `site.css` | All the styling |
-| `site.js` | The planner, saved progress and the skill check |
-| `check.js` | Checks the writing rules and the hours |
+| `*-Pathfinder-*.html` | One page for each track. All the content lives here |
+| `css/` | The styles, one file per concern. `css/README.md` says which file to change |
+| `js/` | The script, one file per feature. `js/README.md` says which file to change |
+| `site.js` | Loads last and starts each feature in order |
+| `check.js` | Checks the writing rules, the hours, and that every page loads the same files |
 | `CLAUDE.md` | How to change the site, for people and for Claude Code |
 | `docs/DESIGN-PROMPT.md` | The design rules. Read this before you change how anything looks |
+| `docs/FEATURES.md` | Every feature: where it lives, what it saves, what happens without the script |
+| `docs/DECISIONS.md` | Every design and content choice, with its reason |
+
+### How it is built
+
+- **Content is HTML.** Every module, link and hour count is in the page itself. If the script fails, every page still works as one long page.
+- **The script adds the app.** On a track page it builds a three pane app screen: modules on the left, one view in the center, progress on the right. It also adds the planner, saved ticks, the skill check, project plans, the timeline, the study timer and Settings.
+- **One file per feature.** Each is a class or a function. A track page builds one `Track`, which holds the saved ticks and the tally. It gives that `Track` to the features that need it. They signal changes with events on the page, so no feature reaches into another.
+- **Everything saved stays in the browser**, in `localStorage` under `pathfinder.*`. Nothing is sent anywhere. `docs/FEATURES.md` lists every key.
+- **Styles load in a fixed order**, from tokens to the top bar. The order is the cascade, so `check.js` keeps it the same on every page.
 
 To add a module or change its hours, follow the steps in `CLAUDE.md`. Then run `node check.js`, which tells you if any number doesn't match.
 

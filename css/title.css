@@ -1,0 +1,12 @@
+/* Title that types itself (js/type-title.js). */
+
+.typing .ch { opacity: 0; }
+.typing .ch.on { opacity: 1; }
+.typing .caret { display: inline-block; position: relative; width: 0; }
+.typing .caret::after { content: ""; position: absolute; left: .03em; bottom: -.08em; width: .06em; height: .84em;   /* the empty caret sits on the baseline, so it draws upward */
+   border-radius: 1px; background: var(--track); }
+.typing .caret.blink::after { animation: caret 1s steps(1) 2; }   /* two blinks, then it stops: nothing loops */
+.typing .caret.gone { opacity: 0; transition: opacity var(--slow); }
+@keyframes caret { 50% { opacity: 0; } }
+html:not(.title-typing) .track-top h1 ~ * { transition: opacity var(--slow) var(--out), transform var(--slow) var(--out); }   /* hide at once, rise in slowly */
+.title-typing .track-top h1 ~ * { opacity: 0; transform: translateY(8px); }

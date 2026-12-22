@@ -1,0 +1,96 @@
+/* Homepage: hero, planner, track cards, example module, about and the footer. */
+
+/* ---------- Home: planner ---------- */
+
+.hero { padding: 64px 0 112px; }
+.hero h1 span { display: block; }
+.hero .lead { margin-top: 24px; max-width: var(--measure); }
+
+.planner { margin-top: 48px; padding: 32px; border-radius: 20px; transition: --track var(--slow); }
+.tabs { position: relative; display: flex; min-width: 0; gap: 4px; margin: 0 -8px 32px; border: 0; }
+.tabs label { position: relative; z-index: 1; flex: none; cursor: pointer; }
+.tabs input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.tabs span { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; font-weight: 560; font-size: 1rem; white-space: nowrap; transition: color var(--base), background-color var(--fast); }
+.tabs label:hover input:not(:checked) + span { background: rgb(255 255 255 / .12); }
+.tabs :checked + span { color: var(--ink); }
+.tabs :focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+.marker { position: absolute; left: 0; top: 0; height: 44px; border-radius: 10px; background: var(--surface); transition: transform var(--base) var(--out), width var(--base) var(--out); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; font-size: .9375rem; min-height: 24px; align-content: flex-start; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; background: rgb(255 255 255 / var(--p)); }
+.legend .p1 { --p: 100%; } .legend .p2 { --p: 76%; } .legend .p3 { --p: 56%; } .legend .p4 { --p: 40%; } .legend .p5 { --p: 27%; }
+
+.answer { display: grid; grid-template-columns: 4fr 8fr; gap: 72px; align-items: end; margin-top: 32px; padding-top: 32px; border-top: 1px solid rgb(255 255 255 / .28); }
+.pace-row { display: flex; justify-content: space-between; align-items: baseline; }
+.pace-row output { font-size: 1.3125rem; font-weight: 620; }
+.pace { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 4px 0 0; background: none; cursor: grab; }
+.pace:active { cursor: grabbing; }
+.pace::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(#fff, #fff) 0 0 / var(--fill, 22%) 100% no-repeat, rgb(255 255 255 / .32); }
+.pace::-moz-range-track { height: 6px; border-radius: 3px; background: rgb(255 255 255 / .32); }
+.pace::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--surface); }
+.pace::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgb(var(--shadow) / .35); transition: transform var(--fast) var(--out); }
+.pace::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgb(var(--shadow) / .35); }
+.pace:hover::-webkit-slider-thumb { transform: scale(1.08); }
+.pace:active::-webkit-slider-thumb { transform: scale(.94); }
+.result { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.result .date { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.15; font-weight: 620; letter-spacing: -.03em; white-space: nowrap; }
+/* Fixed columns, so a counting number never pushes the text beside it. */
+.result .sums { display: grid; grid-template-columns: 6.5em 6.5em; margin-top: 4px; }
+.result .button { flex: none; }
+
+/* The ring belongs on the handle, not around the whole row. */
+.panel .pace:focus-visible { outline: none; }
+.pace:focus-visible::-webkit-slider-thumb { outline: 2px solid #fff; outline-offset: 3px; }
+.pace:focus-visible::-moz-range-thumb { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---------- Home: track cards ---------- */
+
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 48px; }
+.card {
+  position: relative; grid-column: span 2; display: flex; flex-direction: column;
+  padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+  transition: transform var(--base) var(--out), border-color var(--fast);
+}
+.card:nth-child(-n+2) { grid-column: span 2; }   /* six tracks: two rows of three */
+/* The shadow fades on its own layer, which is cheaper than animating box-shadow. */
+.card::before { content: ""; position: absolute; inset: -1px; border-radius: 14px; box-shadow: var(--raised); opacity: 0; pointer-events: none; transition: opacity var(--base); }
+.card h3 a { text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.card h3 a:focus-visible { outline: none; }
+.card h3 a:focus-visible::after { outline: 2px solid var(--track); outline-offset: 3px; }
+.card p { margin: 8px 0 32px; color: var(--ink-soft); }
+.card .strip { height: 18px; margin-top: auto; align-items: flex-end; }
+.card .strip i { height: 18px; transform: scaleY(.56); transform-origin: bottom; transition: transform var(--base) var(--out); }
+.card .facts { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; font-size: .9375rem; }
+.card .facts b { font-weight: 620; }
+
+/* ---------- Home: example and about ---------- */
+
+.example { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+.reasons { margin-top: 32px; display: grid; gap: 24px; }
+.help { margin-top: 12px; display: grid; gap: 4px; }   /* one action per line, each with its icon */
+.help a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.reasons p { margin-top: 4px; color: var(--ink-soft); }
+.reasons h3 { font-size: 1.0625rem; letter-spacing: 0; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.about p + p { margin-top: 16px; }
+
+.foot { border-top: 1px solid var(--line); }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: .875rem; min-height: 96px; padding-top: 16px; padding-bottom: 16px; font-size: .9375rem; }
+.foot span { margin-right: auto; color: var(--ink-soft); }
+.foot a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 0; }
+.foot span + span { margin-right: auto; }
+.foot span, .foot a { white-space: nowrap; }
+/* In a narrow column (the center pane at 1280 px) the two links show their icons, so the footer stays one line. */
+.foot { container-type: inline-size; }
+@container (max-width: 700px) {
+  .foot a .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .foot a { position: relative; gap: 0; min-width: 44px; justify-content: center; }
+}
+.foot span:has(+ span) { margin-right: 0; }   /* the license and the checked date sit together; the links go right */
+
+/* The date and the button sit side by side only when both fit; at 1024 px the button stuck out by 22 px. */
+@media (max-width: 1179px) {
+  .result { flex-direction: column; align-items: stretch; }
+}

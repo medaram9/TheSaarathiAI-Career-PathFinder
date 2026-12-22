@@ -26,7 +26,7 @@ Each track is drawn as a time strip. It is one bar cut into modules, and the wid
 
 - Plain HTML, CSS and JavaScript. No framework, no build step, no packages and no tracking.
 - Hosted on GitHub Pages from the main branch.
-- One stylesheet, `site.css`, with design tokens at the top. One script, `site.js`.
+- Styles in `css/`, one file per concern, with design tokens in `css/tokens.css`. The script in `js/`, one file per feature, started by `site.js`. Each folder has a README with a change to file table.
 - Mona Sans, hosted in `fonts/`. No font service.
 - All content lives in the HTML, so every module and link works without JavaScript.
 - Progress and the weekly hours are kept in the browser's localStorage, under keys that start with `pathfinder.`.

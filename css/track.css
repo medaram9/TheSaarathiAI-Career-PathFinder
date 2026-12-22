@@ -1,0 +1,165 @@
+/* Track page, the long version: header, side navigation, module cards, icons and info buttons,
+   reading notes, the skill check, reading sections, project plans and the Undo message.
+   The app screen (css/app-screen.css) builds on these. */
+
+/* ---------- Track page: header ---------- */
+
+.track-top { padding: 72px 0 48px; }
+.track-top .lead { margin-top: 24px; max-width: var(--measure); }
+.track-top .plan { margin-top: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 72px; }
+
+/* ---------- Track page: layout and side navigation ---------- */
+
+.columns { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 72px; }
+.side { position: sticky; top: 100px; align-self: start; padding: 112px 0 48px; }
+.side ul { position: relative; border-left: 2px solid var(--line); }
+.side li a { display: block; padding: 8px 0 8px 18px; font-size: 1rem; line-height: 1.75; text-decoration: none; color: var(--ink-soft); transition: color var(--fast); }
+.side li a[aria-current] { color: var(--ink); font-weight: 560; }
+.side .bar { position: absolute; left: -2px; top: 0; width: 2px; height: 44px; background: var(--track); transition: transform var(--base) var(--out); }
+.tally { margin-top: 24px; font-size: .9375rem; }
+.block { padding: 112px 0 0; scroll-margin-top: -64px; }   /* land near the title, not its padding */
+.block:last-child { padding-bottom: 112px; }
+.block-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+
+.phase { margin-top: 48px; scroll-margin-top: 16px; }
+.phase-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; }
+
+/* ---------- Module cards ---------- */
+
+.module { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); scroll-margin-top: 16px; transition: border-color var(--fast); }
+.module + .module { margin-top: 8px; }
+.module[open] { border-color: var(--line-strong); }
+.module summary { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 20px; border-radius: 13px; cursor: pointer; list-style: none; transition: background-color var(--fast); }
+.module summary::-webkit-details-marker { display: none; }
+.module summary:active { background: var(--line); }
+.module .title { flex: 1; font-size: 1.125rem; line-height: 1.3; font-weight: 560; letter-spacing: -.006em; }
+.module .hours { white-space: nowrap; color: var(--ink-soft); font-size: .9375rem; }
+.chevron { flex: none; transition: transform var(--base) var(--out); }
+[open] > summary .chevron { transform: rotate(180deg); }
+.module::details-content { height: 0; overflow: clip; transition: height var(--base) var(--out), content-visibility var(--base) allow-discrete; }
+.module[open]::details-content { height: auto; }
+
+.ring { flex: none; width: 28px; height: 28px; }
+.ring circle { fill: none; stroke: var(--line-strong); stroke-width: 2.5; transition: fill var(--fast); }
+.ring .arc { stroke: var(--track); stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--done, 0) * 100); transform: rotate(-90deg); transform-origin: center; stroke-linecap: butt; transition: stroke-dashoffset var(--base) var(--out), fill var(--fast); }
+.ring path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset var(--base) var(--out); }
+.module.complete .arc { fill: var(--track); }
+.module.complete .ring path { stroke-dashoffset: 0; }
+
+.inside { padding: 8px 20px 24px 64px; }
+.inside h4 { font-size: 1rem; font-weight: 620; margin: 24px 0 4px; }
+.inside h4:first-child { margin-top: 0; }
+
+.check { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 9px 0; cursor: pointer; }
+.check input {
+  -webkit-appearance: none; appearance: none; flex: none; width: 22px; height: 22px; margin: 2px 0 0;
+  border: 2px solid var(--control); border-radius: 6px; cursor: pointer;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E") center / 0 no-repeat;
+  position: relative; transition: background-color var(--fast), border-color var(--fast), transform var(--fast) var(--out);
+}
+.check input::after { content: ""; position: absolute; left: 5px; top: 1px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); clip-path: inset(0 0 100% 0); transition: clip-path var(--base) var(--out); }
+.check input:checked { background-color: var(--track); border-color: var(--track); }
+.check input:checked::after { clip-path: inset(-2px); }
+.check:active input { transform: scale(.9); }
+.check span { transition: color var(--base); }
+.check input:checked + span { color: var(--ink-soft); }
+
+.resources { margin: 0 -12px; }
+.resources a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 10px; text-decoration: none; transition: background-color var(--fast); }
+.resources b { display: block; font-weight: 560; line-height: 1.4; }
+.resources small { font-size: .9375rem; color: var(--ink-soft); }
+.resources svg { flex: none; color: var(--ink-soft); transition: transform var(--fast) var(--out), color var(--fast); }
+.resources a:active { background: var(--line); }
+
+/* ---------- Icons and info buttons ----------
+   js/decorate.js adds them from one icon map. Icons sit beside words, never instead of them.
+   An info button opens one sentence about what a block is for, in a popover under it. */
+
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.inside h4 .ico { margin-right: 8px; vertical-align: -3px; color: var(--ink-soft); }
+.resources .kind { flex: none; display: grid; color: var(--ink-soft); }
+.resources a { position: relative; }   /* holds the .sr label; without it the label hangs off the page and makes it scroll */
+.resources a > span:not(.kind) { flex: 1; }
+.shell .side li a .ico { width: 20px; height: 20px; color: var(--ink-soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+a[target="_blank"] { position: relative; }   /* holds its .sr note, so the note cannot hang off the page and make it scroll */
+.has-info { display: inline-block; }
+.info { display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -6px 0 -6px 2px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink-soft); cursor: pointer; vertical-align: middle; transition: background-color var(--fast), color var(--fast); }
+.info .ico { width: 16px; height: 16px; }
+.info:hover { color: var(--ink); background: var(--mist); }
+.panel .info { color: rgb(255 255 255 / .85); }
+.panel .info:hover { color: #fff; background: rgb(255 255 255 / .16); }
+.pace-row .info { margin-right: auto; }
+.pager small { display: inline-flex; align-items: center; gap: 4px; font-size: .875rem; font-weight: 400; color: var(--ink-soft); }
+.pager small .ico { width: 16px; height: 16px; }   /* keep it beside its label, not in the middle of the row */
+.info-pop { position: fixed; inset: auto; margin: 0; max-width: min(300px, calc(100vw - 32px)); padding: 10px 14px; border: 0; border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: var(--floating); font-size: .9375rem; line-height: 1.45; }
+
+.bullets li { position: relative; padding: 4px 0 4px 18px; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
+.build { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* ---------- Module reading note and study checklist ----------
+   The note opens a module so the learner knows what the topic is before ticking anything.
+   Checklist ticks are saved like skill ticks (js/track.js) but never count as skills. */
+
+.reading { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.reading p { margin-top: 4px; }
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 8px 0 0; }
+.terms dt { font-weight: 560; }
+.terms dd { margin: 2px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--ink-soft); }
+.steps { margin-top: 24px; padding: 16px 20px 8px; border-radius: 10px; background: var(--mist); }
+.inside .steps h4 { margin-top: 0; }
+
+/* ---------- Skill check ---------- */
+
+.level { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; margin-top: 32px; }
+.level fieldset { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 0; border-top: 1px solid var(--line); padding: 10px 0; min-width: 0; }
+.level fieldset:last-child { border-bottom: 1px solid var(--line); }
+.level .skill { font-weight: 560; }
+.choice { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, 66px); padding: 3px; border-radius: 10px; background: var(--mist); }
+.choice::before { content: ""; position: absolute; left: 3px; top: 3px; bottom: 3px; width: 66px; border-radius: 7px; background: var(--surface); box-shadow: 0 1px 3px rgb(var(--shadow) / .2); opacity: 0; transition: transform var(--base) var(--out), opacity var(--fast); }
+.choice:has(:checked)::before { opacity: 1; }
+.choice:has(label:nth-child(2) :checked)::before { transform: translateX(66px); }
+.choice:has(label:nth-child(3) :checked)::before { transform: translateX(132px); }
+.choice label { position: relative; display: grid; place-items: center; min-height: 44px; font-size: .9375rem; color: var(--ink-soft); cursor: pointer; border-radius: 7px; transition: color var(--fast); }
+.choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choice label:has(:checked) { color: var(--ink); font-weight: 560; }
+.choice label:has(:focus-visible) { outline: 2px solid var(--track); outline-offset: 1px; }
+.advice { position: sticky; top: 100px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; min-height: 180px; }
+.advice h3 { font-size: 1.0625rem; letter-spacing: 0; margin-top: 24px; }
+.advice h3:first-child { margin-top: 0; }
+.advice li a { display: block; padding: 6px 0; font-size: .9375rem; line-height: 1.4; }
+
+/* ---------- Reading sections ---------- */
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 32px; }
+.pair h3 { margin-bottom: 8px; }
+.advice-note { font-size: 1.3125rem; line-height: 1.5; margin-top: 24px; max-width: var(--measure); letter-spacing: -.006em; }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.project { padding: 24px; border-radius: 14px; background: var(--mist); }
+.project h3 { margin-bottom: 8px; }
+/* Optional project plan (js/project-plans.js). Hidden rows stay out of the way until the learner turns it on. */
+.project-hours { margin: -4px 0 8px; font-size: .9375rem; color: var(--ink-soft); }
+.plan-toggle { margin-top: 16px; }
+.plan-toggle[aria-pressed="true"] { border-color: var(--line-strong); }
+.plan-row { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line-strong); font-size: .9375rem; }
+.plan-row[hidden] { display: none; }
+.plan-row label { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.plan-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); }
+.plan-status:not(:empty) { margin-top: 8px; font-weight: 560; }
+.extra { margin-top: 48px; }
+.extra p { margin-top: 8px; }
+
+.next { display: block; text-decoration: none; }
+.next .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 48px; padding-bottom: 48px; }
+.next strong { display: block; font-size: clamp(1.875rem, 3.3vw, 2.625rem); line-height: 1.15; font-weight: 620; letter-spacing: -.025em; }
+.next svg { flex: none; transition: transform var(--base) var(--out); }
+.next:focus-visible { outline-color: var(--ink); outline-offset: -6px; border-radius: 10px; }
+
+/* ---------- Message ---------- */
+
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 15; display: flex; align-items: center; gap: 20px; padding: 4px 8px 4px 20px; border-radius: 14px; background: var(--ink); color: #fff; box-shadow: var(--floating); white-space: nowrap; transform: translate(-50%, 90px); visibility: hidden; transition: transform var(--fast) var(--in-out), visibility 0s var(--fast); }
+.toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform var(--base) var(--out); }
+.toast button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: #fff; font-weight: 620; cursor: pointer; transition: background-color var(--fast); }
+.toast :focus-visible { outline-color: #fff; outline-offset: -2px; }

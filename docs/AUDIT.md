@@ -23,7 +23,7 @@ branches. Each row says where it stands now. Rerun the prompt after a large chan
 | C3 | Low | Wrong video lengths: YC talk 2 h (real 32 min), Traversy 1.5 h (real 1 h) | Fixed | `fix/audit-findings` |
 | C4 | Low | "Datadog: tier account", "Cisco Modeling Labs: tier" | Fixed | `fix/deep-links` replaced both rows |
 | C5 | Low | "(concise, trusted)", "(research-backed, free article)" | Fixed | Removed, and `check.js` now bans "trusted" and "research-backed" |
-| U1 | Medium | Without the script, Open all, Undo, the skill check and the planner tabs show and do nothing | Fixed | `site.js` adds `js` to `<html>`; `site.css` hides them without it. Measured: 0 visible |
+| U1 | Medium | Without the script, Open all, Undo, the skill check and the planner tabs show and do nothing | Fixed | `js/core.js` adds `js` to `<html>`; `css/base.css` hides them without it. Measured: 0 visible |
 | A1 | Medium | Without the script, the chosen planner tab is ink on blue at 2.68:1 | Fixed | The tabs hide without the script |
 | A2 | Medium | Clear and Undo drop keyboard focus to the top of the page | Fixed | Focus goes to Undo after Clear, and back to Clear after Undo |
 | A3 | Low | Strip pieces are small touch targets on phones | Accepted | The left pane and drawer reach every module |

@@ -105,6 +105,8 @@ html.js:not(.timeline-on) .tl { display: none; }
 .timeline-ask p { flex-basis: 100%; }
 .timeline-ask[hidden], .timeline-start[hidden], .timeline .button[hidden] { display: none; }
 .timeline-start { font-size: .9375rem; color: var(--ink-soft); }
+.progress-ask { margin-bottom: 12px; }
+.share-progress { min-height: 32px; }
 .panel .timeline-start { color: rgb(255 255 255 / .85); }
 
 /* ---------- Page header ---------- */

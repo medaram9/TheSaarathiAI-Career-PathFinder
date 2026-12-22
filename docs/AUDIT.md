@@ -28,9 +28,9 @@ branches. Each row says where it stands now. Rerun the prompt after a large chan
 | A2 | Medium | Clear and Undo drop keyboard focus to the top of the page | Fixed | Focus goes to Undo after Clear, and back to Clear after Undo |
 | A3 | Low | Strip pieces are small touch targets on phones | Accepted | The left pane and drawer reach every module |
 | G1 | Medium | Network, DevOps, Python and Data give no time for most resources | Open | Content work: add a time to each resource, then let `check.js` compare |
-| G2 | Low | The skill check does not change the Start button or the plan | Open | Feature idea |
+| G2 | Low | The skill check does not change the Start button or the plan | Fixed | A module rated Solid is skipped by Continue and left out of the hours left and the finish date |
 | G3 | Low | The planner forgets the chosen track | Fixed | Saved under `pathfinder.track`; reload keeps Data |
-| G4 | Low | Progress lives in one browser with no way to move it | Open | Feature idea: a progress link |
+| G4 | Low | Progress lives in one browser with no way to move it | Fixed | "Copy my progress link"; opening one asks before it replaces anything, and keeps only valid ticks and ratings |
 | G5 | Low | No date says when the links were checked | Fixed | Footer: "Links checked on December 22, 2026." |
 
 ## Not verified

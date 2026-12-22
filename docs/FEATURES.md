@@ -26,6 +26,8 @@ Read the row before you change a feature; update it in the same commit.
 | Study checklist | End of every module | `.check.step` in the HTML; saved with the ticks | `pathfinder.<track>.ticks` (`m5-s1` ids) | Boxes tick, but nothing is saved |
 | Project hours | Every project | `data-hours` and `.project-hours` in the HTML | | Shows |
 | Plan my projects | Projects section | "Track page: optional project plans" in `site.js` | `pathfinder.<track>.plan` | Not shown |
+| Hours left | Progress pane tally | `showProgress()` in `site.js`: modules ticked through or rated Solid are left out; the finish date uses it | | Not shown |
+| Progress link | Progress pane | "Copy my progress link"; a `#progress=` link asks before loading | Writes `pathfinder.<track>` after a yes | Not shown |
 | Skill check | Track pages | `.level` in the HTML; skill check part of `site.js` | `pathfinder.<track>.levels` | Hidden, because it needs the script |
 | Clear and Undo | Progress pane, toast | `site.js` "Clear now, offer Undo after" | | Hidden |
 | Icons | Module parts, resources, panes, links | `ICONS` and `decorate()` in `site.js` | | Not shown; every label is still text |

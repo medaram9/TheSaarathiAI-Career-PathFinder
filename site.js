@@ -429,6 +429,7 @@ if (trackKey) {
   const steps = $$('.step input');
   const strip = $('.track-top .strip');
 
+  let hoursLeft = 0;
   function showProgress() {
     modules.forEach(module => {
       const all = $$('.check:not(.step) input', module);
@@ -444,11 +445,17 @@ if (trackKey) {
     tally.textContent = count === boxes.length ? 'Every skill ticked. Time to apply.' : `${count} of ${boxes.length} skills ticked`;
     $('.clear').hidden = count === 0 && !steps.some(box => box.checked);
 
-    const next = modules.find(module => !module.classList.contains('complete'));
+    // A module rated Solid in the skill check counts as known (FDE m1a to m1c share the m1 rating).
+    const solid = new Set($$('.level fieldset').filter(f => saved.levels[$('input', f)?.name] === 'solid').map(f => f.dataset.module));
+    const known = module => module.classList.contains('complete') || solid.has(module.id) || solid.has(module.id.replace(/[a-z]$/, ''));
+    const hoursOf = module => { const t = $('.hours', module).textContent; return /minute/.test(t) ? parseFloat(t) / 60 : parseFloat(t); };
+    hoursLeft = Math.round(modules.filter(module => !known(module)).reduce((sum, module) => sum + hoursOf(module), 0));
+    if (count && count < boxes.length || solid.size) tally.textContent += `. ${hoursLeft} hours left`;
+    const next = modules.find(module => !known(module));
     const start = $('.start');
     start.href = next ? '#' + next.id : '#projects';
     $('span', start).textContent = next ? (count ? 'Continue with ' : 'Start with ') + $('.title', next).dataset.short : 'See the projects';
-    document.dispatchEvent(new CustomEvent('progress', { detail: { count, total: boxes.length } }));
+    document.dispatchEvent(new CustomEvent('progress', { detail: { count, total: boxes.length, left: hoursLeft } }));
   }
 
   function applySaved() {
@@ -463,6 +470,46 @@ if (trackKey) {
     showProgress();
   }));
   applySaved();
+
+  // Progress lives in one browser. A link carries it to another device; loading one always asks first.
+  const tallyBox = $('.tally');
+  if (tallyBox) {
+    const share = Object.assign(document.createElement('button'), { type: 'button', className: 'button quiet share-progress', textContent: 'Copy my progress link' });
+    tallyBox.append(share);
+    share.addEventListener('click', async () => {
+      const data = btoa(JSON.stringify({ t: Object.keys(saved.ticks), l: saved.levels }));
+      try {
+        await navigator.clipboard.writeText(location.href.split('#')[0] + '#progress=' + encodeURIComponent(data));
+        share.textContent = 'Link copied';
+      } catch { share.textContent = 'Copy did not work in this browser'; }
+      setTimeout(() => { share.textContent = 'Copy my progress link'; }, 3000);
+    });
+  }
+  if (location.hash.startsWith('#progress=')) {
+    let incoming = null;
+    try { incoming = JSON.parse(atob(decodeURIComponent(location.hash.slice('#progress='.length)))); } catch { /* not a progress link */ }
+    history.replaceState(null, '', location.pathname + location.search);
+    // A link is untrusted: keep only tick ids that exist on this page and ratings the skill check knows.
+    const ticks = Array.isArray(incoming?.t) ? incoming.t.filter(id => typeof id === 'string' && document.getElementById(id)?.matches('.check input')) : [];
+    const levels = Object.fromEntries(Object.entries(incoming?.l && typeof incoming.l === 'object' ? incoming.l : {})
+      .filter(([name, value]) => ['new', 'some', 'solid'].includes(value) && document.querySelector(`.level input[name="${CSS.escape(name)}"]`)));
+    if (tallyBox && (ticks.length || Object.keys(levels).length)) {
+      const ask = Object.assign(document.createElement('div'), { className: 'timeline-ask progress-ask' });
+      ask.setAttribute('role', 'group');
+      ask.setAttribute('aria-label', 'Load progress from a link');
+      const load = Object.assign(document.createElement('button'), { type: 'button', className: 'button secondary', textContent: 'Load it' });
+      const keep = Object.assign(document.createElement('button'), { type: 'button', className: 'button quiet', textContent: 'Keep mine' });
+      ask.append(Object.assign(document.createElement('p'), { textContent: `Load the progress from this link? ${ticks.length} skills ticked. It replaces what this browser saved for this track.` }), load, keep);
+      tallyBox.prepend(ask);
+      load.addEventListener('click', () => {
+        saved.ticks = Object.fromEntries(ticks.map(id => [id, 1]));
+        saved.levels = levels;
+        save();
+        location.reload();   // every part reads the new progress on a fresh start
+      });
+      keep.addEventListener('click', () => ask.remove());
+    }
+  }
 
   // Clear now, offer Undo after. Faster and safer than asking first.
   const toast = $('.toast');
@@ -558,6 +605,7 @@ if (trackKey) {
         saved.levels[input.name] = input.value;
         save();
         showAdvice();
+        showProgress();   // a Solid rating changes what to continue with and the hours left
       });
     });
     showAdvice();
@@ -799,7 +847,7 @@ if (trackKey) {
       const weeks = Number(pace.value);
       pace.style.setProperty('--fill', `${(weeks - 2) / 18 * 100}%`);
       paceOut.textContent = weeks;
-      const date = finishDate(weeksFor(hours, weeks));
+      const date = finishDate(weeksFor(hoursLeft || hours, weeks));
       finish.replaceChildren('You’d be done by', Object.assign(document.createElement('b'), { textContent: date }));
       railLinks.forEach(link => {
         const module = document.getElementById(link.hash.slice(1));

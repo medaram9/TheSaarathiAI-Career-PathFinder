@@ -34,7 +34,7 @@ Read the row before you change a feature; update it in the same commit.
 | Report a dead link, suggest a course | Homepage, every footer, README | `.github/ISSUE_TEMPLATE/dead-link.yml`, `better-course.yml` | | Links work |
 | Contributing guide | Homepage, README | `CONTRIBUTING.md` | | Links work |
 | New tab for external links | Every link that leaves the site | `target="_blank" rel="noopener"` in the HTML; `site.js` adds "(opens in a new tab)" for screen readers | | Opens in a new tab |
-| Link previews | When a page is shared | `og:` and `twitter:card` meta tags on every page | | Same |
+| Link previews | When a page is shared | `og:` and `twitter:card` meta tags on every page, with `og-image.png` (1200 by 630) | | Same |
 | Page not found | Any missing address | `404.html` | | Same |
 | Optional timeline | Progress panel, homepage planner | "Optional timeline" in `site.js`; `.tl` parts hide until shown | `pathfinder.timeline` | Everything shows |
 | Scroll effects | Track pages; homepage cards on touch screens | "Scroll effects" in `site.css`, CSS scroll timelines only | | Not needed |

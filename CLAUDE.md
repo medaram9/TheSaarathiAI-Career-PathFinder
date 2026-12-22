@@ -104,6 +104,7 @@ These rules cover pages, the README, commit messages and pull requests.
 | `docs/prompts/site-audit.md` | The prompt that runs that audit again |
 | `fonts/`, `icon.svg` | Typeface, its license and the site icon |
 | `404.html` | The page GitHub Pages shows for a missing address. Its `<base>` points at the live site |
+| `og-image.png`, `FDE-Pathfinder-OnePager_By_TheSaarathiai.png` | The link preview and the forward deployed one-pager, drawn from the planner data in `index.html`. Remake both when hours change |
 
 It is plain HTML, CSS and JavaScript. There is no framework, build step, package or tracking. Keep it that way.
 
@@ -206,5 +207,4 @@ SathishKumarAI said yes to the first three on 2026-12-21 (`docs/DECISIONS.md`, "
 - The homepage names Naresh Medaram and Akhila Kambhatla, taken from the Git history.
 - The Network page says "14 years of running production networks", carried over from the old site.
 - A few links still open a homepage on purpose, because the site is the tool itself: GNS3, EVE-NG, Batfish, Subnetting Practice, Play with Docker, dbt Learn, Datadog Learning Center and Automate the Boring Stuff.
-- `FDE-Pathfinder-OnePager_By_TheSaarathiai.png` still has the old design and the old hours.
 - Nothing has been tested in Safari or on a real phone.

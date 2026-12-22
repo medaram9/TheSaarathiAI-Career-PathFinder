@@ -1,0 +1,51 @@
+name: Report a dead link
+description: A course link is broken, asks you to pay, or opens the wrong thing.
+title: "Dead link: "
+labels: ["dead link"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options:
+        - Forward deployed engineer
+        - Network engineer
+        - DevOps engineer
+        - Full stack Python
+        - Data engineer
+        - Machine learning engineer
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      description: The module name as the page shows it.
+      placeholder: IP Addressing and Subnetting
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: The link
+      description: Copy the address of the link that fails.
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What happens
+      options:
+        - The page is gone (404 or the site is down)
+        - It asks you to pay
+        - It opens a homepage, not the lesson it names
+        - The content does not match the module
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: A free replacement, if you know one
+      placeholder: https://

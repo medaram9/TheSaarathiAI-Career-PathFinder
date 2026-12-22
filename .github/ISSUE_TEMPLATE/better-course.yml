@@ -1,0 +1,51 @@
+name: Suggest a better free course
+description: A free course, lab or doc page that teaches a module better than what is listed.
+title: "Better course: "
+labels: ["better course"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options:
+        - Forward deployed engineer
+        - Network engineer
+        - DevOps engineer
+        - Full stack Python
+        - Data engineer
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      placeholder: IP Addressing and Subnetting
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: The course
+      description: The page of the lesson itself, not the site's homepage.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: hours
+    attributes:
+      label: About how many hours it takes
+      placeholder: "3"
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is better
+      description: What it covers that the current links do not, or why it is clearer.
+    validations:
+      required: true
+  - type: checkboxes
+    id: free
+    attributes:
+      label: Free to use
+      options:
+        - label: It is free. A free account is fine, a paid plan or trial is not.
+          required: true

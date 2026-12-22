@@ -409,7 +409,7 @@ if (trackKey) {
 
     // Top bar: three facts that change what to do next.
     const facts = document.createElement('p');
-    facts.className = 'facts';
+    facts.className = 'top-facts';
     facts.setAttribute('aria-live', 'polite');
     $('.top .wrap').insertBefore(facts, $('.top .wrap > a[href^="https"]'));
 
@@ -533,4 +533,31 @@ if (trackKey) {
     }, { passive: true });
     showPlace();
   }
+}
+
+// --- Homepage: three panes ---------------------------------------------------
+// Left: the five tracks. Center: the planner. Right: the example module and who keeps this going.
+// Below 1100 px site.css lets the page scroll as one column again, in that order.
+
+if (planner) {
+  const main = $('main');
+  const columns = document.createElement('div');
+  columns.className = 'columns home-columns';
+  const pane = (label, ...sections) => {
+    const aside = document.createElement('aside');
+    aside.setAttribute('aria-label', label);
+    aside.append(...sections.filter(Boolean));
+    return aside;
+  };
+  const left = pane('Tracks', $('#tracks'));
+  left.className = 'home-left';
+  const right = pane('How it works', $('.example')?.closest('section'), $('.about')?.closest('section'));
+  right.className = 'home-right';
+  main.after(columns);
+  columns.append(main, left, right);
+  main.append($('.foot'));
+  document.body.classList.add('shell', 'home');
+  const measure = () => document.documentElement.style.setProperty('--top-h', header.offsetHeight + 'px');
+  measure();
+  addEventListener('resize', measure);
 }

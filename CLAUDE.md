@@ -110,6 +110,7 @@ All content lives in the HTML. If the script fails, every module and link must s
 - `site.js` turns each track page into the app screen by adding `shell` to the body. It builds the left pane from the modules and moves the strip, the tally and the start button into the right pane. Views are switched by the `#id` in the address, so a link to `#m5` or `#projects` opens that view. All of it is scoped to `.shell` in `site.css`, so the long page without the script is unchanged.
 - Progress is stored in the browser under those ids. **If you change an id, visitors lose their ticks.** Give new modules new ids and leave old ones alone.
 - The homepage example is a copy of Network module `m2`. Change both together.
+- On the homepage, `site.js` moves the track cards into a left pane and the example and about sections into a right pane, from 1100 px up. The rules are under `.home` in `site.css`.
 - The planner reads the JSON in `<script id="tracks-data">` near the end of `index.html`.
 - The planner strip holds 17 pieces. If a track goes over 17 modules, add empty `<i>` pieces to it.
 - `view-transition-name` links a card to its page header. The names must match, and each may appear only once on a page.

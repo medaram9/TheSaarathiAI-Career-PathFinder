@@ -179,6 +179,8 @@ The first two cards are wider than the other three. This fills the grid without 
 
 ## 10. The planner
 
+**Homepage layout.** At 1100 px and wider, the homepage is an app screen like the track pages. The page itself does not scroll. The left pane lists the five track cards. The center holds the title, the lead and the planner. The right pane holds the example module, then who keeps this going and what comes next. Each pane scrolls on its own. Below 1100 px it is one page again, in the order planner, tracks, example.
+
 The planner is the first thing people see and the reason to stay. It is a large panel in the color of the selected track.
 
 It contains, in this order:

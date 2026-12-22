@@ -425,7 +425,7 @@ a, li, label { overflow-wrap: anywhere; }
    three panes below it fill the rest, each with its own scroll. Left: every module.
    Center: one view. Right: progress. --top-h is the header's measured height. */
 
-.switch, .facts, .menu { display: none; }
+.switch, .top-facts, .menu { display: none; }
 .shell { height: 100dvh; overflow: hidden; }
 .shell .top { border-color: var(--line); }
 .shell .top .wrap { max-width: none; gap: 24px; padding: 0 24px; }
@@ -436,16 +436,16 @@ a, li, label { overflow-wrap: anywhere; }
 .shell .top .switch a:hover { background: var(--mist); color: var(--ink); }
 .shell .top .switch a[aria-current] { color: var(--ink); font-weight: 560; background: var(--mist); }
 .shell .top a[href$="#tracks"] { display: none; }
-.shell .facts { display: flex; gap: 20px; max-width: none; font-size: .9375rem; color: var(--ink-soft); white-space: nowrap; }
-.shell .facts b { color: var(--ink); font-weight: 560; }
+.shell .top-facts { display: flex; gap: 20px; max-width: none; font-size: .9375rem; color: var(--ink-soft); white-space: nowrap; }
+.shell .top-facts b { color: var(--ink); font-weight: 560; }
 
 .shell .columns {
   max-width: none; height: calc(100dvh - var(--top-h, 69px)); margin: 0; padding: 0;
   grid-template-columns: 280px minmax(0, 1fr) 340px; gap: 0;
 }
-.shell .side, .shell main, .rail-col { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.shell .side, .shell main, .rail-col, .home-left, .home-right { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .shell main { padding: 0 clamp(24px, 4vw, 64px); }
-.shell main > :not(.current, .pager, .next, .foot), .shell .phase:not(.current), .shell .module:not(.current) { display: none; }
+.shell:not(.home) main > :not(.current, .pager, .next, .foot), .shell:not(.home) .phase:not(.current), .shell:not(.home) .module:not(.current) { display: none; }
 .shell main > * { max-width: 860px; margin-inline: auto; }
 .shell .track-top { padding: 48px 0 0; }
 .shell .track-top .actions { margin: 32px 0 0; }
@@ -491,11 +491,43 @@ a, li, label { overflow-wrap: anywhere; }
 .pager .button:last-child { align-items: flex-end; text-align: right; margin-left: auto; }
 .pager small { font-size: .875rem; font-weight: 400; color: var(--ink-soft); }
 
+
+/* Homepage panes. main comes first in the DOM, so phones read the planner first. */
+.home .columns { grid-template-columns: 320px minmax(0, 1fr) 380px; }
+.home main { grid-column: 2; grid-row: 1; }
+.home-left { grid-column: 1; grid-row: 1; border-right: 1px solid var(--line); background: var(--mist); }
+.home-right { grid-column: 3; grid-row: 1; border-left: 1px solid var(--line); }
+.home .top a[href$="#tracks"] { display: none; }
+.home .hero { padding: 48px 0 48px; }
+.home .hero h1 { font-size: clamp(2.375rem, 3.6vw, 3.5rem); }
+.home .planner { margin-top: 32px; }
+.home .answer { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.home .result { flex-direction: column; align-items: stretch; gap: 16px; }
+.home .tabs { overflow-x: auto; scrollbar-width: none; }
+.home-left .section, .home-right .section { padding: 32px 20px; }
+.home .card { padding: 20px; }
+.home .card .facts { white-space: nowrap; }
+.home-left h2, .home-right h2 { font-size: 1.5rem; }
+.home .cards { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+.home .cards .card { grid-column: auto; }
+.home .card p { margin: 8px 0 20px; }
+.home .example { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 0; }
+.home .about { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 0; }
+.home .reasons { margin-top: 24px; }
+.home main > .foot .wrap, .home .hero .wrap { padding: 0; }
+
 @media (max-width: 1099px) {
   .shell .columns { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .shell .switch, .shell .facts { display: none; }
+  .shell .switch, .shell .top-facts { display: none; }
   .shell .top a[href$="#tracks"] { display: inline; }
   .shell .menu { display: inline-flex; margin-left: auto; }
+  .home { height: auto; overflow: visible; }
+  .home .columns { display: block; height: auto; }
+  .home main, .home-left, .home-right { height: auto; overflow: visible; border: 0; }
+  .home main { padding: 0; }
+  .home main > * { max-width: none; }
+  .home .hero .wrap, .home main > .foot .wrap { padding: 0 32px; }
+  .home .top a[href$="#tracks"] { display: inline; }
   .shell .brand { margin-right: 0; }
   .shell .side {
     position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(320px, 86vw); height: 100%; margin: 0;

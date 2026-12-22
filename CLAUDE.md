@@ -107,6 +107,7 @@ All content lives in the HTML. If the script fails, every module and link must s
 
 - `data-modules="network"` on a parent tells `site.js` which track it is on. It is also the key for saved progress.
 - A module is `<details class="module" id="m5">`. Its checkboxes are `m5-1`, `m5-2` and so on.
+- `site.js` turns each track page into the app screen by adding `shell` to the body. It builds the left pane from the modules and moves the strip, the tally and the start button into the right pane. Views are switched by the `#id` in the address, so a link to `#m5` or `#projects` opens that view. All of it is scoped to `.shell` in `site.css`, so the long page without the script is unchanged.
 - Progress is stored in the browser under those ids. **If you change an id, visitors lose their ticks.** Give new modules new ids and leave old ones alone.
 - The homepage example is a copy of Network module `m2`. Change both together.
 - The planner reads the JSON in `<script id="tracks-data">` near the end of `index.html`.

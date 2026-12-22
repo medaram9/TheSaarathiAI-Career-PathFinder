@@ -794,3 +794,23 @@ body:not(.shell) .top.away:not(:focus-within) { transform: translateY(-100%); }
 .top .wrap > :is(.pane-toggle, .settings-open) { min-height: 40px; border-radius: 10px; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast); }
 .top .wrap > :is(.pane-toggle, .settings-open):hover { background: var(--mist); color: var(--ink); }
 .top .wrap > :is(.pane-toggle, .settings-open) + :is(.pane-toggle, .settings-open) { margin-left: -8px; }
+
+/* ---------- Your progress view (site.js showProgressView) ---------- */
+/* Plain sentences and bars: no boxes of big numbers. */
+.see-progress { display: inline-block; margin: 4px 0 8px; font-size: .9375rem; color: var(--ink); text-underline-offset: .2em; }
+.phase-bars { display: grid; gap: 20px; margin: 32px 0; padding: 0; list-style: none; }
+.phase-bars li { display: grid; grid-template-columns: 9rem 1fr; gap: 6px 16px; align-items: center; }
+.phase-bars b { font-weight: 600; }
+.phase-bars .bar { height: 10px; border-radius: 3px; background: var(--mist); overflow: hidden; }
+.phase-bars .bar i { display: block; height: 100%; border-radius: 3px; background: var(--track); transition: width var(--slow) var(--out); }
+.phase-bars small { grid-column: 2; font-size: .875rem; color: var(--ink-soft); }
+.weeks-box { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.weeks-box h3 { margin: 0 0 8px; }
+.weeks { display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0 12px; padding: 0; list-style: none; }
+.weeks li { width: 16px; height: 16px; border: 1.5px solid var(--line-strong); border-radius: 3px; }
+.weeks .past { border-color: var(--track); background: var(--track); }
+.weeks .now { border: 2px solid var(--track); background: #fff; }
+@media (max-width: 600px) {
+  .phase-bars li { grid-template-columns: 1fr; }
+  .phase-bars small { grid-column: 1; }
+}

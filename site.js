@@ -3,6 +3,7 @@
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(Boolean)); return e; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const quiet = () => calm.matches || document.documentElement.classList.contains('motion-off');
 // Features register here so the Settings dialog can reach them.
@@ -75,6 +76,7 @@ const ICONS = {
   prev: 'M15 18l-6-6 6-6',
   next: 'M9 18l6-6-6-6',
   paneLeft: 'M3 4h18v16H3zM9 4v16',
+  bars: 'M3 20h18M6 20v-5M11 20V9M16 20v-8M21 20V4',
   gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   close: 'M18 6 6 18M6 6l12 12',
   calendar: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
@@ -153,7 +155,7 @@ const HEADING_ICONS = {
   'What it is': 'read', 'Why the job needs it': 'job', 'Key terms': 'term', 'Tick what you can already do': 'tick',
   'Free resources': 'link', 'Your study checklist': 'steps',
 };
-const SECTION_ICONS = { overview: 'home', level: 'gauge', skills: 'job', interview: 'talk', projects: 'folder', 'getting-in': 'compass' };
+const SECTION_ICONS = { overview: 'home', level: 'gauge', skills: 'job', interview: 'talk', projects: 'folder', 'getting-in': 'compass', 'your-progress': 'bars' };
 
 function decorate() {
   $$('.inside h4').forEach(h => {
@@ -454,6 +456,10 @@ if (trackKey) {
   const strip = $('.track-top .strip');
 
   let hoursLeft = 0;
+  // A module rated Solid in the skill check counts as known (FDE m1a to m1c share the m1 rating).
+  let solid = new Set();
+  const known = module => module.classList.contains('complete') || solid.has(module.id) || solid.has(module.id.replace(/[a-z]$/, ''));
+  const hoursOf = module => { const t = $('.hours', module).textContent; return /minute/.test(t) ? parseFloat(t) / 60 : parseFloat(t); };
   function showProgress() {
     modules.forEach(module => {
       const all = $$('.check:not(.step) input', module);
@@ -469,10 +475,7 @@ if (trackKey) {
     tally.textContent = count === boxes.length ? 'Every skill ticked. Time to apply.' : `${count} of ${boxes.length} skills ticked`;
     $('.clear').hidden = count === 0 && !steps.some(box => box.checked);
 
-    // A module rated Solid in the skill check counts as known (FDE m1a to m1c share the m1 rating).
-    const solid = new Set($$('.level fieldset').filter(f => saved.levels[$('input', f)?.name] === 'solid').map(f => f.dataset.module));
-    const known = module => module.classList.contains('complete') || solid.has(module.id) || solid.has(module.id.replace(/[a-z]$/, ''));
-    const hoursOf = module => { const t = $('.hours', module).textContent; return /minute/.test(t) ? parseFloat(t) / 60 : parseFloat(t); };
+    solid = new Set($$('.level fieldset').filter(f => saved.levels[$('input', f)?.name] === 'solid').map(f => f.dataset.module));
     hoursLeft = Math.round(modules.filter(module => !known(module)).reduce((sum, module) => sum + hoursOf(module), 0));
     if (count && count < boxes.length || solid.size) tally.textContent += `. ${hoursLeft} hours left`;
     const next = modules.find(module => !known(module));
@@ -715,9 +718,62 @@ if (trackKey) {
     top.classList.remove('panel');
     main.prepend(top);
 
+    // "Your progress" view, linked second in the left rail: each phase as a bar of the hours already
+    // known, the modules rated Solid and, with the timeline on, one cell per week from the start
+    // date to the projected finish. It reads the same ticks and ratings as the tally.
+    const progressView = el('section', { className: 'block progress-view', id: 'your-progress' });
+    main.append(progressView);
+    const roundH = h => Math.round(h * 10) / 10;
+    function showProgressView() {
+      const pace = memory.read('pace', 6);
+      const total = modules.reduce((sum, module) => sum + hoursOf(module), 0);
+      const ticked = boxes.filter(box => box.checked).length;
+      const bars = el('ul', { className: 'phase-bars' }, ...$$('.phase', moduleBlock).map(phase => {
+        const inPhase = $$('.module', phase);
+        const all = inPhase.reduce((sum, module) => sum + hoursOf(module), 0);
+        const done = inPhase.filter(known).reduce((sum, module) => sum + hoursOf(module), 0);
+        const skills = $$('.check:not(.step) input', phase);
+        return el('li', {}, el('b', { textContent: $('h3', phase).textContent }),
+          el('span', { className: 'bar' }, el('i', { style: `width: ${all ? done / all * 100 : 0}%` })),
+          el('small', { textContent: `${roundH(done)} of ${roundH(all)} hours, ${skills.filter(box => box.checked).length} of ${skills.length} skills` }));
+      }));
+      const rated = modules.filter(module => !module.classList.contains('complete') && known(module)).map(module => $('.title', module).dataset.short);
+
+      // Weeks: the ones behind you, this one, and the ones the hours left need at your pace.
+      let weeks;
+      if (timeline.on && timeline.consent === 'yes' && timeline.start) {
+        const begun = new Date(timeline.start + 'T00:00');
+        const now = Math.floor((Date.now() - begun) / (7 * 864e5)) + 1;
+        const left = weeksFor(hoursLeft, pace);
+        const last = Math.max(now, now - 1 + left);
+        const since = begun.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        weeks = el('div', { className: 'weeks-box' },
+          el('h3', { textContent: 'Your weeks' }),
+          el('p', { textContent: hoursLeft ? `Week ${now} since ${since}. At ${pace} hours a week, you finish around ${finishDate(left)}.` : `Week ${now} since ${since}. Every module is done or known.` }),
+          last <= 156 ? el('ol', { className: 'weeks', ariaLabel: `${now} weeks behind you, ${last - now} to go` },
+            ...Array.from({ length: last }, (_, i) => el('li', { className: i + 1 < now ? 'past' : i + 1 === now ? 'now' : '', title: `Week ${i + 1}` }))) : null,
+          el('p', { className: 'small soft', textContent: 'Filled: weeks behind you. Outlined: this week. Empty: weeks still to go.' }));
+      } else {
+        weeks = el('div', { className: 'weeks-box' },
+          el('h3', { textContent: 'Your weeks' }),
+          el('p', { className: 'soft', textContent: 'Turn on your timeline and save a start date in Settings to see each week here.' }),
+          el('button', { type: 'button', className: 'button secondary', textContent: 'Open settings', onclick: () => $('.settings-open')?.click() }));
+      }
+
+      progressView.replaceChildren(el('div', { className: 'wrap' },
+        el('h2', { textContent: 'Your progress', tabIndex: -1 }),
+        el('p', { className: 'lead', textContent: `${roundH(total - hoursLeft)} of ${roundH(total)} hours done. ${ticked} of ${boxes.length} skills ticked.` }),
+        bars,
+        rated.length ? el('p', { className: 'soft', textContent: `Rated Solid in the skill check, so counted as known: ${rated.join(', ')}.` }) : null,
+        weeks));
+    }
+    showProgressView();
+    ['progress', 'timeline'].forEach(type => document.addEventListener(type, showProgressView));
+    document.addEventListener('input', event => { if (event.target.matches('.pace')) showProgressView(); });
+
     // Views in reading order, for the left rail and for Previous and Next.
     const name = el => el === top ? 'Overview' : el.matches('.module') ? $('.title', el).dataset.short : $('h2', el).textContent;
-    const views = [top, ...modules, ...sections];
+    const views = [top, ...modules, ...sections, progressView];
 
     // Left rail: every module under its phase, then the sections.
     const list = document.createElement('ul');
@@ -729,7 +785,7 @@ if (trackKey) {
       li.append(a);
       return li;
     };
-    list.append(item(top, []));
+    list.append(item(top, []), item(progressView, []));
     $$('.phase', moduleBlock).forEach(phase => {
       const group = document.createElement('li');
       group.className = 'group';
@@ -797,7 +853,7 @@ if (trackKey) {
     const finish = document.createElement('p');
     finish.className = 'finish';
     [strip, paceRow, pace, finish].forEach(el => el.classList.add('tl'));
-    rail.append(heading, timelineControls(), strip, $('.tally'), paceRow, pace, finish, $('.start'));
+    rail.append(heading, timelineControls(), strip, $('.tally'), el('a', { href: '#your-progress', className: 'see-progress', textContent: 'See all your progress' }), paceRow, pace, finish, $('.start'));
     columns.append(railCol);
 
     // The track name stays on one line (owner): it keeps its size and shrinks only when it would wrap.
@@ -995,7 +1051,6 @@ autoHideBar();
 // feature exists: the homepage has no panes, plans or progress. Nothing leaves the browser.
 
 function buildSettings() {
-  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(Boolean)); return e; };
   const refresh = [];   // each control re-reads its live value when the dialog opens
 
   const row = (iconName, label, hint, control) =>

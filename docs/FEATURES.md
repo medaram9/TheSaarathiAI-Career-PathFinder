@@ -14,6 +14,7 @@ Read the row before you change a feature; update it in the same commit.
 | Left pane | Track pages | built in `site.js` from the modules | | The phase links in the side navigation |
 | Right pane, progress | Track pages | built in `site.js` | `pathfinder.pace` | The strip and start button stay in the header |
 | Hide modules, Hide progress | Track pages, top bar | `showPanes()` in `site.js` | `pathfinder.panes` | Not shown |
+| Your progress view | Track pages: second in the left pane, and "See all your progress" in the right pane | `showProgressView()` in `site.js`; "Your progress view" in `site.css` | Reads `pathfinder.<track>`, `pathfinder.pace`, `pathfinder.timeline` | Not shown |
 | Top bar steps aside | Every page | `autoHideBar()` in `site.js`; "Top bar that steps aside" in `site.css` | | The bar stays at the top |
 | Settings | Gear in the top bar, every page | `buildSettings()` in `site.js`; "Settings dialog" in `site.css` | `pathfinder.settings`, and the keys of the features it controls | Not shown |
 | Drawer | Track pages under 1100 px | `drawer()` in `site.js` | | Not shown |

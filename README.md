@@ -1,4 +1,4 @@
-# Career Pathfinder
+# TheSaarathiAI Career Pathfinder
 
 Five free tracks into a tech career, by TheSaarathiAI. Every module is in order, with its hours counted.
 

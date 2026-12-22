@@ -1,4 +1,4 @@
-# Career Pathfinder by TheSaarathiAI
+# TheSaarathiAI Career Pathfinder
 
 > A free website with five tech career tracks. Each track is an ordered list of free courses, docs and labs, with the hours of every module counted. Visitors pick a track, see how long it takes, and get a finish date for the hours they have each week.
 

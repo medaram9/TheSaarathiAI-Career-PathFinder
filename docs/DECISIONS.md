@@ -100,6 +100,7 @@ see `.github/CODEOWNERS`).
 | 78 | 2026-12-22 | Checkbox and week borders use a new Control color | They measured 1.53:1 against the page, under the 3:1 that WCAG 1.4.11 asks of controls. | Control on Paper 3.33, on white 3.53. |
 | 79 | 2026-12-22 | Calmer type: smaller display sizes, line height 1.65, three weights (400, 560, 620) | Six weights and a 76 px headline were louder than the content. | h1 36 to 64 px, h2 28 to 40 px; grep finds no 580, 600 or 640 weight. |
 | 80 | 2026-12-22 | The planner stays a solid track-color panel for now | The proposal makes it a white card, which goes against the spec. It waits for the owner. | Not built. |
+| 81 | 2026-12-22 | The top bar becomes words and a marker: no tray, thumb or track icons; a 2 px marker in the current track color slides between pages; a 1 px line draws in on hover; Settings and GitHub are equal 44 px buttons; two rows on phones | The owner said the bar looked machine made and said yes to the design. The segmented tray and six colored icons were a stock kit look and read as a rainbow. The marker is the swatch already in the HTML, so it shows without the script. Track icons stay in the drawer and on the cards. | Bar 57 px at 1440 and 1024, 102 px at 390 and 320; 0 overflow; 0 links under 44 px; switch 494 px wide (was 637). |
 
 ## Settled on 2026-12-21
 

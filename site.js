@@ -199,8 +199,9 @@ function decorate() {
   });
   const TRACKS = ['fde', 'network', 'devops', 'python', 'data', 'ml'];
   const trackOf = el => TRACKS.find(k => el.classList.contains(k));
-  // Track links show the track's icon in place of the plain swatch.
-  $$('.switch a, .side li.tracks a').forEach(a => {
+  // Drawer track links show the track's icon in place of the plain swatch. The top bar keeps
+  // words, and its swatch becomes the current track's marker (site.css "Top bar: words").
+  $$('.side li.tracks a').forEach(a => {
     const key = trackOf(a);
     if (!key || a.querySelector('.ico')) return;
     a.querySelector('i')?.remove();
@@ -208,7 +209,7 @@ function decorate() {
   });
   $$('.card').forEach(card => lead($('h3', card), trackOf(card)));
   const here = $('.switch a[aria-current]');
-  // Track names sit in a span, so a phone can show the other tracks as icons only.
+  // Track names sit in a span; the drawer copies use the same markup.
   $$('.switch a').forEach(link => [...link.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => n.replaceWith(Object.assign(document.createElement('span'), { className: 'label', textContent: n.textContent }))));
   const centre = () => {   // the current track sits in the middle when the switch has to scroll
     if (!here) return;
@@ -845,7 +846,7 @@ if (trackKey) {
     $('ul', side).replaceWith(list);
     const railLinks = $$('a', list);
 
-    // Phones hide the track switch, so the drawer starts with the five tracks.
+    // The drawer starts with the tracks, so changing track is one tap from the module list.
     const tracks = document.createElement('li');
     tracks.className = 'group tracks';
     tracks.textContent = 'Tracks';

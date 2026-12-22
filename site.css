@@ -30,6 +30,7 @@
   --slow: 420ms;
   --out: cubic-bezier(.2, .8, .2, 1);
   --in-out: cubic-bezier(.6, 0, .2, 1);
+  --in: cubic-bezier(.4, 0, 1, 1);   /* speeds up as it leaves: the top bar stepping aside */
 
   --raised: 0 1px 2px rgb(var(--shadow) / .06), 0 12px 28px -10px rgb(var(--shadow) / .16);
   --floating: 0 2px 6px rgb(var(--shadow) / .12), 0 18px 40px -12px rgb(var(--shadow) / .32);
@@ -49,7 +50,7 @@
 .ml      { --track: #4a4074; }   /* edo purple */
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--paper);
@@ -120,14 +121,14 @@ html.js:not(.timeline-on) .tl { display: none; }
 
 .top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color var(--base); }
 .top.scrolled { border-color: var(--line); }
-.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; max-width: none; padding: 0 24px; }   /* one bar, every page and width */
+.top .wrap { display: flex; align-items: center; gap: 4px; min-height: 56px; max-width: none; padding: 0 24px; }   /* one bar, every page and width */
 .top a { text-decoration: none; font-size: 1rem; padding: 11px 0; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
-.top a.brand { padding: 8px 0; }
-.brand img { flex: none; width: 28px; height: 28px; }
-.brand span { display: grid; line-height: 1.15; }
+.top a.brand { min-height: 44px; padding: 6px 0; }
+.brand img { flex: none; width: 24px; height: 24px; }
+.brand span { display: flex; align-items: baseline; gap: 8px; }   /* one line: the name, then what it is */
 .brand b { font-size: 1rem; font-weight: 620; letter-spacing: -.012em; }
-.brand small { font-size: .875rem; color: var(--ink-soft); }
+.brand small { font-size: .9375rem; color: var(--ink-soft); }
 
 /* ---------- The time strip ----------
    Each piece is a module. Its width is its hours. Its strength is its phase. */
@@ -422,7 +423,7 @@ a[target="_blank"] { position: relative; }   /* holds its .sr note, so the note 
 /* ---------- Hover, only where there is a real pointer ---------- */
 
 @media (hover: hover) {
-  .top a:hover, .foot a:hover, .quiet:hover { text-decoration: underline; }
+  .foot a:hover, .quiet:hover { text-decoration: underline; }   /* the top bar has its own hover */
   .primary:hover { background: var(--ink-hover); }
   .panel .primary:hover { background: #e9ebef; }
   .panel .secondary:hover { border-color: #fff; background: rgb(255 255 255 / .1); }
@@ -466,15 +467,12 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 /* Scroll effects. Each one says something about where you are, none plays for decoration.
    They need scroll timelines; a browser without them simply skips the lot. */
 @supports (animation-timeline: scroll()) {
-  /* The center pane's scroll drives the reading line and the top bar's depth. */
+  /* The center pane's scroll drives the reading line. */
   body { timeline-scope: --pane; }
   .shell main { scroll-timeline: --pane block; }
   /* How far through this view you are: a line in the track color under the top bar. */
-  .shell .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--track); transform-origin: left; animation: read linear both; animation-timeline: --pane; }
+  .shell .top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2px; background: var(--track); transform-origin: left; animation: read linear both; animation-timeline: --pane; }
   @keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  /* The top bar gains depth once the pane has moved under it. */
-  .shell .top { animation: depth linear both; animation-timeline: --pane; animation-range: 0 48px; }
-  @keyframes depth { to { box-shadow: 0 8px 18px -14px rgb(var(--shadow) / .35); } }
   /* The open module's title stays in view, with a soft edge once text slides under it. */
   .shell .module.current > summary { position: sticky; top: 0; z-index: 2; background: var(--surface); animation: stuck linear both; animation-timeline: --pane; animation-range: 64px 120px; }
   @keyframes stuck { to { box-shadow: 0 10px 16px -14px rgb(var(--shadow) / .4); } }
@@ -507,14 +505,14 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 
 @media (max-width: 1000px) {
   .columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .side { top: 68px; z-index: 5; padding: 0; margin: 0 -32px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .side { top: 57px; z-index: 5; padding: 0; margin: 0 -32px; background: var(--surface); border-bottom: 1px solid var(--line); }
   .side ul { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; border: 0; padding: 0 32px; }
   .side li { flex: none; }
   .side li a { padding: 8px 0; border-bottom: 2px solid transparent; }
   .side li a[aria-current] { border-color: var(--track); }
   .side .bar, .side .tally { display: none; }
   .block { padding-top: 72px; scroll-margin-top: -40px; }
-  html { scroll-padding-top: 130px; }
+  html { scroll-padding-top: 120px; }
   .cards .card, .cards .card:nth-child(-n+2) { grid-column: span 3; }
   .cards .card:last-child { grid-column: span 6; }
   .example { grid-template-columns: minmax(0, 1fr); gap: 48px; }
@@ -526,8 +524,9 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
   .wrap { padding: 0 20px; }
   .section { padding: 72px 0; }
   .lead { font-size: 1.125rem; }
-  .top .wrap { gap: 8px; min-height: 60px; }   /* four icon buttons and the switch share a phone width */
-  .side { top: 60px; margin: 0 -20px; }
+  .top .wrap { gap: 4px; min-height: 56px; }
+  .side { top: 102px; margin: 0 -20px; }   /* under the two-row phone bar */
+  html { scroll-padding-top: 175px; }
   .side ul { padding: 0 20px; }
 
   .hero { padding: 32px 0 72px; }
@@ -569,19 +568,19 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 .shell { height: 100dvh; overflow: hidden; }
 .shell .top { border-color: var(--line); }
 .top a, .menu { white-space: nowrap; overflow-wrap: normal; }
-.brand:has(+ .switch) { margin-right: 12px; }
-/* The tracks as one joined control, the current one on a white thumb, like the planner tabs. */
-.switch { display: flex; gap: 2px; margin-right: auto; padding: 3px; border-radius: 10px; background: var(--mist); min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.brand:has(+ .switch) { margin-right: 28px; }
+/* The tracks as plain words; the current one has an ink marker in its color (docs/DECISIONS.md row 81). */
+.switch { display: flex; gap: 4px; margin-right: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .switch a { flex: none; }
-.top .switch a { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 7px; font-size: .9375rem; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast), box-shadow var(--fast); }
-.switch i { width: 8px; height: 8px; border-radius: 2px; background: var(--track); }
-.switch .ico, .side .tracks .ico { width: 16px; height: 16px; color: var(--track); }   /* the track's icon replaces its swatch */
+.top .switch a { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; font-size: .9375rem; font-weight: 460; color: var(--ink-soft); transition: color var(--fast); }
+.switch i { display: none; }
+.side .tracks .ico { width: 16px; height: 16px; color: var(--track); }   /* the track's icon replaces its swatch */
 .card h3 .ico { width: 20px; height: 20px; margin-right: 8px; vertical-align: -2px; color: var(--track); }
 .track-top h1 .ico { width: .7em; height: .7em; margin-right: .2em; vertical-align: -.02em; color: var(--track); stroke-width: 2.2; }
-.top .switch a:hover { color: var(--ink); background: rgb(255 255 255 / .6); }
-.top .switch a[aria-current] { color: var(--ink); font-weight: 560; background: var(--surface); box-shadow: 0 1px 3px rgb(var(--shadow) / .18); }
+.top .switch a:hover { color: var(--ink); }
+.top .switch a[aria-current] { color: var(--ink); font-weight: 560; }
 .top a[href$="#tracks"] { display: none; }   /* the switch replaces it on wide screens */
-.top .wrap > a[href^="https"] { align-self: stretch; display: flex; align-items: center; padding: 0 0 0 20px; border-left: 1px solid var(--line); font-size: .9375rem; color: var(--ink-soft); }
+.top .wrap > a[href^="https"] { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 0 10px; color: var(--ink-soft); }
 .top .wrap > a[href^="https"]:hover { color: var(--ink); }
 
 .shell .columns {
@@ -672,7 +671,6 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 
 @media (max-width: 1099px) {
   .shell .columns { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .shell .brand { margin-right: 0; }
   .shell .side {
     position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(320px, 86vw); height: 100%; margin: 0;
     padding: 24px 12px; background: var(--surface); border: 0; box-shadow: var(--floating);
@@ -709,14 +707,6 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 }
 
 /* Under 480 px the brand shows its icon only, so the track switch keeps room; the name stays for screen readers. */
-@media (max-width: 480px) {
-  .switch a .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* other tracks: icon only */
-  .switch a { position: relative; }
-  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .brand { position: relative; }
-  .shell .pane-toggle, .settings-open { min-width: 40px; padding: 0 8px; }
-  .top .wrap > a[href^="https"] { padding-left: 12px; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .shell .top, .shell .top::after, .shell .module.current > summary, .card .strip i { animation: none; }
@@ -800,9 +790,8 @@ body:not(.shell) .top.away:not(:focus-within) { transform: translateY(-100%); }
 .shell:has(.top.away:not(:focus-within)) .columns { height: 100dvh; }
 
 /* The icon buttons read as one group: one size, a soft hover, the GitHub link set apart. */
-.top .wrap > :is(.pane-toggle, .settings-open) { min-height: 40px; border-radius: 10px; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast); }
-.top .wrap > :is(.pane-toggle, .settings-open):hover { background: var(--mist); color: var(--ink); }
-.top .wrap > :is(.pane-toggle, .settings-open) + :is(.pane-toggle, .settings-open) { margin-left: -8px; }
+.top .wrap > :is(.pane-toggle, .settings-open, a[href^="https"]) { min-height: 44px; border-radius: 10px; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast); }
+.top .wrap > :is(.pane-toggle, .settings-open, a[href^="https"]):hover { background: var(--mist); color: var(--ink); }
 
 /* ---------- Your progress view (site.js showProgressView) ---------- */
 /* Plain sentences and bars: no boxes of big numbers. */
@@ -826,7 +815,7 @@ body:not(.shell) .top.away:not(:focus-within) { transform: translateY(-100%); }
 
 /* Hour numbers, hidden until "Show hours" is on in Settings (site.js markHours, applySettings).
    The bars and strips stay: they show no numbers. Without the script every hour shows. */
-html.hours-off :is(.hrs, .module .hours, .phase-head .soft, .project-hours, .card .facts b, .planner .sums, .side a small, .plan .info) { display: none; }
+html.hours-off :is(.hrs, .module .hours, .phase-head .soft, .phase-list a > span, .project-hours, .card .facts b, .planner .sums, .side a small, .plan .info) { display: none; }
 
 /* ---------- Title that types itself (site.js typeTitle) ---------- */
 .typing .ch { opacity: 0; }
@@ -851,3 +840,40 @@ html:not(.timer-on) .timer { display: none; }
 .days li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; width: 28px; height: 100%; }
 .days i { display: block; width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--track); }
 .days small { font-size: .875rem; color: var(--ink-soft); }
+
+/* ---------- Top bar: words, a marker, a drawn line (docs/DECISIONS.md row 81) ---------- */
+/* Hover: a 1 px line in the track's color draws in from the left and leaves to the right. */
+.top .switch a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 8px; height: 1px; background: var(--track); transform: scaleX(0); transform-origin: right; transition: transform var(--fast) var(--in); }
+@media (hover: hover) {
+  .top .switch a:not([aria-current]):hover::after { transform: scaleX(1); transform-origin: left; transition: transform var(--base) var(--out); }
+}
+/* The current track's marker is its swatch <i>, so it shows without the script.
+   It travels between track pages as its own view transition group. */
+.switch a[aria-current] i { display: block; position: absolute; left: 10px; right: 10px; bottom: 7px; width: auto; height: 2px; border-radius: 1px; background: var(--track); view-transition-name: track-mark; }
+::view-transition-old(track-mark), ::view-transition-new(track-mark) { height: 100%; }
+::view-transition-new(track-mark):only-child { animation: mark-in var(--base) var(--out) 200ms both; transform-origin: left; }
+::view-transition-old(track-mark):only-child { animation-duration: var(--fast); }
+@keyframes mark-in { from { transform: scaleX(0); } }
+/* The bar leaves accelerating and returns decelerating. */
+.top.away { transition-timing-function: var(--in); }
+/* The brand's second name needs room. */
+@media (max-width: 1279px) {
+  .brand small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .brand { position: relative; }
+}
+/* Under 1100 px the Modules button sits first, on the side its drawer opens from. */
+@media (max-width: 1099px) {
+  .shell .top .pane-toggle.menu { order: -1; margin: 0 8px 0 -10px; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .shell .top .pane-toggle.menu .label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+/* Phone: brand and buttons on row 1, the tracks in words on row 2. */
+@media (max-width: 759px) {
+  .top .wrap { flex-wrap: wrap; row-gap: 0; }
+  .top a.brand { margin-right: auto; min-height: 56px; }
+  .top .switch { order: 10; flex: 0 0 calc(100% + 32px); margin: 0 -16px; padding: 0 6px; border-top: 1px solid var(--line); }
+}
+@media (max-width: 359px) {
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

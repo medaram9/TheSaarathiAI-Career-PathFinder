@@ -81,6 +81,7 @@ see `.github/CODEOWNERS`).
 | 59 | 2026-12-22 | From 1100 to 1359 px the pane buttons and GitHub show only their icons | Six tracks did not fit the top bar at 1100 px (1131 px of parts in 1100). The words stay for screen readers. | No top bar overflow at 1100, 1280, 1359, 1440 and 1920 px. |
 | 60 | 2026-12-22 | One top bar style on every page and at every width. Replaces rows 28, 34 and 59 where they differ | Owner did not want the bar to change style with the width. It had three forms (full labels, icon buttons from 1100 to 1359 px, no switch and a Tracks link under 1100) and a narrower bar on the homepage. Now: brand, a switch that scrolls inside itself, and icon buttons with tooltips, everywhere. Under 480 px the tracks are icons, because even the current name did not fit 121 px. | The same parts at 1920 to 320 px on the homepage and a track page; no bar overflow; the current track fully visible at 390 and 320 px on every track. |
 | 61 | 2026-12-22 | Next is a tonal button in the track color; Previous is a ghost | Owner asked for different styles for Next, Back and the other buttons. Forward is the expected step, so it leads. | Track text on the tint: 4.81:1 or more on hover for all six tracks. |
+| 62 | 2026-12-22 | In a column under 700 px the footer links show their icons only, by container query | The track page center pane at 1280 px is 548 px, and the footer needed about 660. The words stay as tooltips and spoken names. | Footer one line at 768 px and up on the homepage and track pages; 2 lines at 390, 3 at 320. |
 
 ## Settled on 2026-12-21
 

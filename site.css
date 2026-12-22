@@ -238,6 +238,12 @@ html.js:not(.timeline-on) .tl { display: none; }
 .foot a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 0; }
 .foot span + span { margin-right: auto; }
 .foot span, .foot a { white-space: nowrap; }
+/* In a narrow column (the center pane at 1280 px) the two links show their icons, so the footer stays one line. */
+.foot { container-type: inline-size; }
+@container (max-width: 700px) {
+  .foot a .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .foot a { position: relative; gap: 0; min-width: 44px; justify-content: center; }
+}
 .foot span:has(+ span) { margin-right: 0; }   /* the license and the checked date sit together; the links go right */
 
 /* ---------- Track page: header ---------- */

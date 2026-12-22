@@ -179,6 +179,12 @@ function decorate() {
   // The top bar's GitHub word sits in a span, so narrow screens can hide it and keep it for screen readers.
   const gh = $('.top .wrap > a[href^="https"]');
   if (gh) gh.title = 'GitHub';
+  // Footer link words sit in spans, so a narrow column can show the icons alone.
+  for (const link of document.querySelectorAll('.foot a')) {
+    if (link.querySelector('.label')) continue;
+    link.title = link.textContent.replace('(opens in a new tab)', '').trim();
+    [...link.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => n.replaceWith(Object.assign(document.createElement('span'), { className: 'label', textContent: n.textContent })));
+  }
   if (gh && !gh.querySelector('.label')) [...gh.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => n.replaceWith(Object.assign(document.createElement('span'), { className: 'label', textContent: n.textContent })));
   lead($('.actions a[href="#level"]'), 'gauge');
   lead($('.clear'), 'reset');

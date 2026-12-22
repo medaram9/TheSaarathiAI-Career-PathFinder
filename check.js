@@ -6,7 +6,7 @@ const problems = [];
 const report = (file, message) => problems.push(`${file}: ${message}`);
 
 const pages = fs.readdirSync('.').filter(name => name.endsWith('.html'));
-const tracks = pages.filter(name => name !== 'index.html');
+const tracks = pages.filter(name => name.endsWith('-Preview.html'));
 const read = name => fs.readFileSync(name, 'utf8');
 const all = (text, pattern) => [...text.matchAll(pattern)].map(match => match[1]);
 const sum = numbers => Math.round(numbers.reduce((total, n) => total + Number(n), 0) * 10) / 10;

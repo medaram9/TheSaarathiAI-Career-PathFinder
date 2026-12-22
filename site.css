@@ -310,6 +310,7 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
 .resources a > span:not(.kind) { flex: 1; }
 .shell .side li a .ico { width: 20px; height: 20px; color: var(--ink-soft); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+a[target="_blank"] { position: relative; }   /* holds its .sr note, so the note cannot hang off the page and make it scroll */
 .has-info { display: inline-block; }
 .info { display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -6px 0 -6px 2px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink-soft); cursor: pointer; vertical-align: middle; transition: background-color var(--fast), color var(--fast); }
 .info .ico { width: 16px; height: 16px; }

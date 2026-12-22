@@ -102,6 +102,7 @@ These rules cover pages, the README, commit messages and pull requests.
 | `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/` | How people report a dead link, suggest a better course or send a pull request |
 | `docs/prompts/site-audit.md` | The prompt that runs that audit again |
 | `fonts/`, `icon.svg` | Typeface, its license and the site icon |
+| `404.html` | The page GitHub Pages shows for a missing address. Its `<base>` points at the live site |
 
 It is plain HTML, CSS and JavaScript. There is no framework, build step, package or tracking. Keep it that way.
 
@@ -128,7 +129,7 @@ All content lives in the HTML. If the script fails, every module and link must s
 ### Fix or replace a course link
 
 1. Open the new link and make sure it is free and works.
-2. Edit the `<li>` inside `<ul class="resources">`. Update the name, the address and the source line.
+2. Edit the `<li>` inside `<ul class="resources">`. Update the name, the address and the source line. Keep `target="_blank" rel="noopener"` on the link: every link that leaves the site opens in a new tab.
 3. If it is in the forward deployed track, update the README too.
 
 ### Change the hours of a module

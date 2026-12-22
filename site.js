@@ -144,6 +144,10 @@ function decorate() {
     a.prepend(kind);
   });
   const lead = (el, name) => { if (el && !el.querySelector('.ico')) el.prepend(icon(name)); };
+  // A screen reader hears that a link leaves the site in a new tab; sighted readers see the arrow.
+  $$('a[target="_blank"]').forEach(link => {
+    if (!link.querySelector('.new-tab')) link.append(Object.assign(document.createElement('span'), { className: 'sr new-tab', textContent: ' (opens in a new tab)' }));
+  });
   const TRACKS = ['fde', 'network', 'devops', 'python', 'data'];
   const trackOf = el => TRACKS.find(k => el.classList.contains(k));
   // Track links show the track's icon in place of the plain swatch.

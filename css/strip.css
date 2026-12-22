@@ -1,0 +1,38 @@
+/* The time strip: one bar cut into modules. On the planner, the cards and every track page.
+   Also the label that follows the pointer along it (js/ui.js StripTip). */
+
+/* ---------- The time strip ----------
+   Each piece is a module. Its width is its hours. Its strength is its phase. */
+
+.strip { display: flex; gap: 2px; height: 10px; }
+.strip i {
+  flex: var(--h) 1 0; min-width: 0; border-radius: 2px;
+  background: color-mix(in srgb, var(--track) var(--p), #fff);
+}
+.strip .p1 { --p: 100%; } .strip .p2 { --p: 76%; } .strip .p3 { --p: 56%; } .strip .p4 { --p: 40%; } .strip .p5 { --p: 27%; }
+.strip .first:not(:first-child) { margin-left: 4px; }
+
+.panel { background: var(--track); color: #fff; }
+.panel .strip, .rail .strip { height: 72px; gap: 3px; cursor: pointer; }
+.panel .strip i, .rail .strip i {
+  position: relative; overflow: hidden; border-radius: 3px;
+  background: rgb(255 255 255 / var(--p));
+  transition: flex-grow var(--slow) var(--in-out), margin var(--slow) var(--in-out), background-color var(--slow), opacity var(--fast);
+}
+.panel .strip i[data-gone] { margin-left: -3px; }
+.panel .strip:has(.on) i:not(.on), .rail .strip:has(.on) i:not(.on) { opacity: .55; }
+/* how much of this module is ticked */
+.panel .strip i::after, .rail .strip i::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 8px; background: var(--ink);
+  transform: scaleX(var(--done, 0)); transform-origin: left; transition: transform var(--base) var(--out);
+}
+
+.tip {
+  position: absolute; left: 0; top: 0; z-index: 12; pointer-events: none;
+  max-width: min(300px, calc(100vw - 32px)); padding: 10px 14px; border-radius: 10px;
+  background: var(--surface); color: var(--ink); box-shadow: var(--floating);
+  font-size: .9375rem; line-height: 1.35; font-weight: 560;
+  opacity: 0; transition: opacity var(--fast), transform var(--base) var(--out);
+}
+.tip.show { opacity: 1; }
+.tip span { display: block; font-weight: 400; color: var(--ink-soft); }

@@ -1,0 +1,130 @@
+/* The app screen on a track page (js/app-screen.js): one view at a time, three panes. */
+
+/* ---------- Track page: one view at a time ----------
+   js/app-screen.js adds .shell. Without the script the track page stays one long page, so every rule
+   here is scoped to it. The page itself never scrolls: the top bar spans the screen and the
+   three panes below it fill the rest, each with its own scroll. Left: every module.
+   Center: one view. Right: progress. --top-h is the header's measured height. */
+
+.shell { height: 100dvh; overflow: hidden; }
+.shell .columns {
+  max-width: none; height: calc(100dvh - var(--top-h, 69px)); margin: 0; padding: 0;
+  grid-template-columns: 280px minmax(0, 1fr) 340px; gap: 0;
+}
+.shell .side, .shell main, .rail-col { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.shell main { padding: 0 clamp(24px, 4vw, 64px); }
+.shell main > :not(.current, .pager, .next, .foot), .shell .phase:not(.current), .shell .module:not(.current) { display: none; }
+.shell main > * { max-width: 860px; margin-inline: auto; }
+.shell .track-top { padding: 48px 0 0; }
+.shell .track-top .actions { margin: 32px 0 0; }
+.shell .track-top > .wrap { padding: 0; }
+.shell .track-top h1 { white-space: nowrap; }   /* js/app-screen.js shrinks it to fit one line */
+.shell .track-top .secondary { border-color: var(--line-strong); }   /* it only had a border on a colored panel */
+.shell .plan-date { display: none; }   /* the progress panel shows the date on wide screens */
+/* The overview lists the phases as rows, each opening its first module. */
+.phase-list { margin-top: 40px; border-top: 1px solid var(--line); }
+.phase-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 8px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color var(--fast); }
+.phase-list a:hover { background: var(--mist); }
+.phase-list b { font-weight: 620; }
+.phase-list span { font-size: .9375rem; color: var(--ink-soft); }
+.phase-list small { grid-column: 1 / -1; font-size: .9375rem; line-height: 1.45; color: var(--ink-soft); }
+.shell .block { padding: 40px 0 0; }
+.shell .block:last-child { padding-bottom: 0; }
+.shell .block-head { display: none; }
+.shell .phase { margin-top: 0; }
+.shell .module summary { cursor: default; min-height: 76px; }
+.shell .module summary:active { background: none; }
+.shell .module .chevron { display: none; }
+.shell .inside { padding: 8px 24px 24px 64px; }
+.shell [tabindex="-1"]:focus { outline: none; }
+.shell main > .next { display: none; }   /* owner: not needed in any view; the top bar switch reaches every track */
+.shell .side .tracks { display: none; }   /* the drawer shows them on phones */
+.shell main > .foot { margin-top: 24px; }
+.shell main > .foot .wrap { padding: 0; }
+
+.shell .side { position: static; padding: 24px 12px 48px; border-right: 1px solid var(--line); }
+.shell .side ul { border: 0; }
+.shell .side .group { margin: 24px 0 4px 8px; font-size: .9375rem; font-weight: 620; }
+.shell .side li a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 8px; border-radius: 10px; font-size: .9375rem; line-height: 1.3; transition: background-color var(--fast), color var(--fast); }
+.shell .side li a:hover { background: var(--mist); color: var(--ink); }
+.shell .side li a[aria-current] { background: var(--mist); color: var(--ink); font-weight: 560; }
+.shell .side small { margin-left: auto; padding-left: 8px; font-size: .875rem; color: var(--ink-soft); white-space: nowrap; }
+.shell .side .ring { width: 20px; height: 20px; }
+.shell .side .complete .arc { fill: var(--track); }
+.shell .side .complete .ring path { stroke-dashoffset: 0; }
+
+.rail-col { padding: 24px; border-left: 1px solid var(--line); background: var(--mist); }
+.rail { padding: 24px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--track) 22%, var(--paper)); background: color-mix(in srgb, var(--track) 7%, var(--paper)); color: var(--ink); }
+.rail .strip i { background: color-mix(in srgb, var(--track) var(--p), #fff); }
+.rail .primary { background: var(--track); color: #fff; }
+.rail .pace::-webkit-slider-runnable-track { background: linear-gradient(var(--track), var(--track)) 0 0 / var(--fill, 22%) 100% no-repeat, var(--line-strong); }
+.rail .pace::-moz-range-track { background: var(--line-strong); }
+.rail .pace::-moz-range-progress { background: var(--track); }
+.rail .pace::-webkit-slider-thumb { border: 2px solid var(--track); }
+.rail .pace::-moz-range-thumb { border: 2px solid var(--track); }
+.rail .pace:focus-visible::-webkit-slider-thumb { outline-color: var(--track); }
+.rail .pace:focus-visible::-moz-range-thumb { outline-color: var(--track); }
+.rail h2 { font-size: 1.0625rem; letter-spacing: 0; }
+.rail .strip { height: 56px; margin-top: 16px; }
+.rail .tally { margin-top: 12px; }
+.rail .clear { min-height: 32px; }
+.rail .pace-row { margin-top: 24px; font-size: .9375rem; }
+.rail .pace-row output { font-size: 1.0625rem; }
+.rail .finish { margin-top: 12px; font-size: .9375rem; }
+.rail .finish b { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 620; letter-spacing: -.02em; }
+.rail .start { width: 100%; margin-top: 24px; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 48px auto 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pager .button { flex-direction: column; align-items: flex-start; gap: 0; height: auto; min-height: 64px; padding: 10px 16px; max-width: 48%; text-align: left; }
+.pager .button:last-child { align-items: flex-end; text-align: right; margin-left: auto; }
+/* Forward is the expected step, so Next is tonal in the track color; Previous is a quiet ghost. */
+.pager .next-step { background: color-mix(in srgb, var(--track) 8%, #fff); border-color: color-mix(in srgb, var(--track) 24%, #fff); color: var(--track); }
+.pager .next-step small { color: var(--track); }
+.pager .next-step:hover { background: color-mix(in srgb, var(--track) 14%, #fff); }
+.pager .back-step { border-color: transparent; background: none; color: var(--ink-soft); }
+.pager .back-step:hover { background: var(--mist); color: var(--ink); }
+
+/* A folded pane gives its width to the center. Wide screens only; phones use the drawer. */
+.hide-rail .rail-col { display: none; }
+@media (min-width: 1100px) {
+  .hide-side .side { display: none; }
+  .shell.hide-side .columns { grid-template-columns: minmax(0, 1fr) 340px; }
+  .shell.hide-rail .columns { grid-template-columns: 280px minmax(0, 1fr); }
+  .shell.hide-side.hide-rail .columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1099px) {
+  .shell .columns { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .shell .side {
+    position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(320px, 86vw); height: 100%; margin: 0;
+    padding: 24px 12px; background: var(--surface); border: 0; box-shadow: var(--floating);
+    transform: translateX(-105%); visibility: hidden; transition: transform var(--base) var(--out), visibility var(--base);
+  }
+  .shell .side ul { display: block; padding: 0; overflow: visible; }
+  .shell .side li a { border: 0; padding: 6px 8px; }
+  .shell .side .tracks { display: block; }
+  .shell .plan-date { display: inline; }
+  .drawer .side { transform: none; visibility: visible; transition: transform var(--base) var(--out); }   /* visible at once, so focus can land */
+  .drawer::before { content: ""; position: fixed; inset: 0; z-index: 19; background: rgb(var(--shadow) / .3); }
+  .rail-col { grid-row: 1; height: auto; overflow: visible; padding: 12px 20px; border: 0; border-bottom: 1px solid var(--line); }
+  .rail { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding: 16px 20px; }
+  .rail h2, .rail .pace-row, .rail .pace, .rail .finish { display: none; }
+  .rail .strip { grid-column: 1 / -1; height: 32px; margin: 0; }
+  .rail .tally { margin: 0; }
+  .rail .start { width: auto; margin: 0; }
+  .shell main { grid-row: 2; }
+  .shell .track-top { padding-top: 32px; }
+  .shell .block { padding-top: 32px; }
+}
+
+@media (max-width: 760px) {
+  .shell main { padding: 0 20px; }
+  .rail-col { padding: 0; }
+  .rail { grid-template-columns: minmax(0, 1fr); border-radius: 0; padding: 12px 20px; }
+  .rail .strip { height: 24px; }
+  .rail .start { width: 100%; }
+  .shell .inside { padding: 8px 16px 20px; }
+  .info { width: 44px; height: 44px; margin: -12px -6px -12px -4px; }   /* 44 px touch target */
+  .shell:has(main > .block.current) .rail .start { display: none; }   /* the reader is already in a module */
+  .pager .button { max-width: 49%; }
+}

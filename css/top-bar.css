@@ -1,0 +1,100 @@
+/* The top bar on every page: brand, track switch, the pane and Settings buttons, GitHub.
+   It hides while you read and returns on a scroll up (js/top-bar.js). This file loads last,
+   so its rules come after every rule that shares an element with them. */
+
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color var(--base); }
+.top.scrolled { border-color: var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 4px; min-height: 56px; max-width: none; padding: 0 24px; }   /* one bar, every page and width */
+.top a { text-decoration: none; font-size: 1rem; padding: 11px 0; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.top a.brand { min-height: 44px; padding: 6px 0; }
+.brand img { flex: none; width: 24px; height: 24px; }
+.brand span { display: flex; align-items: baseline; gap: 8px; }   /* one line: the name, then what it is */
+.brand b { font-size: 1rem; font-weight: 620; letter-spacing: -.012em; }
+.brand small { font-size: .9375rem; color: var(--ink-soft); }
+.top .wrap > a[href^="https"] { gap: 0; }
+.top .wrap > a[href^="https"] .ico { width: 20px; height: 20px; }
+.top { view-transition-name: top; }
+@media (max-width: 760px) {
+  .top .wrap { gap: 4px; min-height: 56px; }
+}
+.pane-toggle { display: none; }
+.shell .pane-toggle { display: inline-flex; position: relative; min-width: 44px; padding: 0 10px; }
+.pane-toggle .label, .top .wrap > a[href^="https"] .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shell .top { border-color: var(--line); }
+.top a, .menu { white-space: nowrap; overflow-wrap: normal; }
+.brand:has(+ .switch) { margin-right: 28px; }
+/* The tracks as plain words; the current one has an ink marker in its color (docs/DECISIONS.md row 81). */
+.switch { display: flex; gap: 4px; margin-right: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.switch a { flex: none; }
+.top .switch a { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; font-size: .9375rem; font-weight: 460; color: var(--ink-soft); transition: color var(--fast); }
+.switch i { display: none; }
+.side .tracks .ico { width: 16px; height: 16px; color: var(--track); }   /* the track's icon replaces its swatch */
+.card h3 .ico { width: 20px; height: 20px; margin-right: 8px; vertical-align: -2px; color: var(--track); }
+.track-top h1 .ico { width: .7em; height: .7em; margin-right: .2em; vertical-align: -.02em; color: var(--track); stroke-width: 2.2; }
+.top .switch a:hover { color: var(--ink); }
+.top .switch a[aria-current] { color: var(--ink); font-weight: 560; }
+.top a[href$="#tracks"] { display: none; }   /* the switch replaces it on wide screens */
+.top .wrap > a[href^="https"] { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 0 10px; color: var(--ink-soft); }
+.top .wrap > a[href^="https"]:hover { color: var(--ink); }
+@media (max-width: 760px) {
+  .top .wrap { padding: 0 16px; }
+}
+.settings-open { display: inline-flex; position: relative; min-width: 44px; padding: 0 10px; }
+.settings-open .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The pane switches live in Settings only (owner, 2026-12-21). Under 1100 px the modules pane is a drawer,
+   so its switch hides and the Modules button stays in the top bar to open the drawer. */
+.shell .top .pane-toggle:not(.menu, .settings-open) { display: none; }
+@media (min-width: 1100px) { .shell .top .pane-toggle.menu { display: none; } }
+@media (max-width: 1099px) { .settings .wide-only { display: none; } }
+
+/* ---------- Top bar that steps aside (js/top-bar.js autoHideBar) ---------- */
+/* On the homepage the bar slides up; on track pages it gives its height to the panes. */
+.top { transition: border-color var(--base), transform var(--base) var(--out); }
+/* Keyboard focus inside the bar always keeps it shown. */
+body:not(.shell) .top.away:not(:focus-within) { transform: translateY(-100%); }
+.shell .top { position: relative; transition: border-color var(--base), margin-top var(--base) var(--out); }   /* the page never scrolls here, and sticky would pin it */
+.shell .top.away:not(:focus-within) { margin-top: calc(-1 * var(--top-h, 64px)); }
+.shell .columns { transition: height var(--base) var(--out); }
+.shell:has(.top.away:not(:focus-within)) .columns { height: 100dvh; }
+
+/* The icon buttons read as one group: one size, a soft hover, the GitHub link set apart. */
+.top .wrap > :is(.pane-toggle, .settings-open, a[href^="https"]) { min-height: 44px; border-radius: 10px; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast); }
+.top .wrap > :is(.pane-toggle, .settings-open, a[href^="https"]):hover { background: var(--mist); color: var(--ink); }
+
+/* ---------- Top bar: words, a marker, a drawn line (docs/DECISIONS.md row 81) ---------- */
+/* Hover: a 1 px line in the track's color draws in from the left and leaves to the right. */
+.top .switch a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 8px; height: 1px; background: var(--track); transform: scaleX(0); transform-origin: right; transition: transform var(--fast) var(--in); }
+@media (hover: hover) {
+  .top .switch a:not([aria-current]):hover::after { transform: scaleX(1); transform-origin: left; transition: transform var(--base) var(--out); }
+}
+/* The current track's marker is its swatch <i>, so it shows without the script.
+   It travels between track pages as its own view transition group. */
+.switch a[aria-current] i { display: block; position: absolute; left: 10px; right: 10px; bottom: 7px; width: auto; height: 2px; border-radius: 1px; background: var(--track); view-transition-name: track-mark; }
+::view-transition-old(track-mark), ::view-transition-new(track-mark) { height: 100%; }
+::view-transition-new(track-mark):only-child { animation: mark-in var(--base) var(--out) 200ms both; transform-origin: left; }
+::view-transition-old(track-mark):only-child { animation-duration: var(--fast); }
+@keyframes mark-in { from { transform: scaleX(0); } }
+/* The bar leaves accelerating and returns decelerating. */
+.top.away { transition-timing-function: var(--in); }
+/* The brand's second name needs room. */
+@media (max-width: 1279px) {
+  .brand small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .brand { position: relative; }
+}
+/* Under 1100 px the Modules button sits first, on the side its drawer opens from. */
+@media (max-width: 1099px) {
+  .shell .top .pane-toggle.menu { order: -1; margin: 0 8px 0 -10px; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .shell .top .pane-toggle.menu .label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+/* Phone: brand and buttons on row 1, the tracks in words on row 2. */
+@media (max-width: 759px) {
+  .top .wrap { flex-wrap: wrap; row-gap: 0; }
+  .top a.brand { margin-right: auto; min-height: 56px; }
+  .top .switch { order: 10; flex: 0 0 calc(100% + 32px); margin: 0 -16px; padding: 0 6px; border-top: 1px solid var(--line); }
+}
+@media (max-width: 359px) {
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

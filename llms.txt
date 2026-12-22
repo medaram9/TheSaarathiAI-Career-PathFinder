@@ -1,0 +1,44 @@
+# TheSaarathiAI Career Pathfinder
+
+> A free website with six tech career tracks. Each track is an ordered list of free courses, docs and labs, with the hours of every module counted. Visitors pick a track, see how long it takes, and get a finish date for the hours they have each week.
+
+The site is for someone with a job, a family or a degree in progress, and a few free hours a week. It answers two questions. Which track should I take? Can I really finish it?
+
+Each track is drawn as a time strip. It is one bar cut into modules, and the width of each piece is its hours. Progress is saved in the browser only. There are no accounts and no tracking.
+
+## Tracks
+
+- [Forward deployed engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/FDE-Pathfinder-By_TheSaarathiai-Preview.html): 183 hours, 16 modules. Python, APIs and SQL, then LLMs, RAG, agents and evals, then cloud, containers and AI platforms.
+- [Network engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Network-Pathfinder-By_TheSaarathiai-Preview.html): 66 hours, 14 modules. Addressing and protocols, routing and switching, firewalls and load balancers, then cloud networking and automation.
+- [DevOps engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/DevOps-Pathfinder-By_TheSaarathiai-Preview.html): 35 hours, 10 modules. Linux and Git, cloud and CI/CD, containers and infrastructure as code, then monitoring.
+- [Full stack Python](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Python-Pathfinder-By_TheSaarathiai-Preview.html): 35 hours, 8 modules. Basics, functions and classes, modules and errors, then decorators, generators and real applications.
+- [Data engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/DataEngineer-Pathfinder-By_TheSaarathiai-Preview.html): 69 hours, 12 modules. SQL and Python, Spark and Kafka, AWS and GCP, then Airflow, dbt and data quality.
+- [Machine learning engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/MLEngineer-Pathfinder-By_TheSaarathiai-Preview.html): 81 hours, 12 modules. Math and scikit-learn, PyTorch and fine tuning, then experiment tracking, serving, MLOps pipelines and monitoring.
+
+## What a track page holds
+
+- A header with the track, its hours, a finish date and the time strip.
+- Modules grouped by phase. Each module has its hours, a reading note, skills to tick, free resource links and a study checklist.
+- A skill check that shows which modules to skip.
+- What the job asks for, what the interview is like, four portfolio projects and how people get in.
+
+## Tech stack
+
+- Plain HTML, CSS and JavaScript. No framework, no build step, no packages and no tracking.
+- Hosted on GitHub Pages from the main branch.
+- Styles in `css/`, one file per concern, with design tokens in `css/tokens.css`. The script in `js/`, one file per feature, started by `site.js`. Each folder has a README with a change to file table.
+- Mona Sans, hosted in `fonts/`. No font service.
+- All content lives in the HTML, so every module and link works without JavaScript.
+- Progress and the weekly hours are kept in the browser's localStorage, under keys that start with `pathfinder.`.
+- `check.js` runs with `node check.js`. It checks the writing rules and that every hour count agrees.
+
+## For contributors and agents
+
+- [CLAUDE.md](https://github.com/medaram9/TheSaarathiAI-Career-PathFinder/blob/main/CLAUDE.md): project rules, how the pieces connect, and the steps to change hours, links or modules.
+- [Design spec](https://github.com/medaram9/TheSaarathiAI-Career-PathFinder/blob/main/docs/DESIGN-PROMPT.md): color, type, spacing, motion, components and the writing rules.
+- [README](https://github.com/medaram9/TheSaarathiAI-Career-PathFinder/blob/main/README.md): the tracks and the full forward deployed resource list.
+- [Source](https://github.com/medaram9/TheSaarathiAI-Career-PathFinder): MIT license. Report a dead link as an issue.
+
+## Optional
+
+- [Homepage](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/): the planner, the six track cards and an example module.

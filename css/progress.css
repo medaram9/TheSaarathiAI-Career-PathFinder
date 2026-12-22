@@ -1,0 +1,32 @@
+/* Your progress view (js/progress-view.js) and the study timer (js/study-timer.js). */
+
+/* Plain sentences and bars: no boxes of big numbers. */
+.see-progress { display: inline-block; margin: 4px 0 8px; font-size: .9375rem; color: var(--ink); text-underline-offset: .2em; }
+.phase-bars { display: grid; gap: 20px; margin: 32px 0; padding: 0; list-style: none; }
+.phase-bars li { display: grid; grid-template-columns: 9rem 1fr; gap: 6px 16px; align-items: center; }
+.phase-bars b { font-weight: 620; }
+.phase-bars .bar { height: 10px; border-radius: 3px; background: var(--mist); overflow: hidden; }
+.phase-bars .bar i { display: block; height: 100%; border-radius: 3px; background: var(--track); transition: width var(--slow) var(--out); }
+.phase-bars small { grid-column: 2; font-size: .875rem; color: var(--ink-soft); }
+.weeks-box { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.weeks-box h3 { margin: 0 0 8px; }
+.weeks { display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0 12px; padding: 0; list-style: none; }
+.weeks li { width: 16px; height: 16px; border: 1.5px solid var(--control); border-radius: 3px; }
+.weeks .past { border-color: var(--track); background: var(--track); }
+.weeks .now { border: 2px solid var(--track); background: var(--surface); }
+@media (max-width: 600px) {
+  .phase-bars li { grid-template-columns: 1fr; }
+  .phase-bars small { grid-column: 1; }
+}
+
+/* ---------- Study timer (js/study-timer.js) ---------- */
+html:not(.timer-on) .timer { display: none; }
+.timer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: var(--surface); }
+.timer-clock { display: block; min-width: 5ch; font-size: 1.25rem; font-weight: 620; }   /* no tabular figures: Mona Sans draws them with a slashed zero */
+.timer-module { display: block; font-size: .875rem; color: var(--ink-soft); }
+.timer-button { min-height: 40px; padding: 6px 14px; border-color: var(--line-strong); font-size: .9375rem; }
+.timer.running .timer-clock { color: var(--track); }
+.days { display: flex; align-items: flex-end; gap: 8px; height: 96px; margin: 16px 0 0; padding: 0; list-style: none; }
+.days li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; width: 28px; height: 100%; }
+.days i { display: block; width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--track); }
+.days small { font-size: .875rem; color: var(--ink-soft); }

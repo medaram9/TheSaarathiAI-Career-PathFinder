@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine learning engineer: a free 81 hour track from TheSaarathiAI</title>
+  <meta name="description" content="A free track from classical ML and PyTorch to serving, MLOps, monitoring and fine tuning LLMs. It assumes Python basics.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TheSaarathiAI Career Pathfinder">
+  <meta property="og:title" content="Machine learning engineer: a free 81 hour track from TheSaarathiAI">
+  <meta property="og:description" content="A free track from classical ML and PyTorch to serving, MLOps, monitoring and fine tuning LLMs. It assumes Python basics.">
+  <meta property="og:url" content="https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/MLEngineer-Pathfinder-By_TheSaarathiai-Preview.html">
+  <meta property="og:image" content="https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Six free tech career tracks, each drawn as a bar of modules with its hours">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/strip.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/track.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/app-screen.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/progress.css">
+  <link rel="stylesheet" href="css/title.css">
+  <link rel="stylesheet" href="css/top-bar.css">
+</head>
+<body class="ml">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="28" height="28"><span><b>TheSaarathiAI</b><small>Career Pathfinder</small></span></a>
+      <span class="switch"><a class="fde" href="FDE-Pathfinder-By_TheSaarathiai-Preview.html"><i></i>Forward Deployed</a><a class="network" href="Network-Pathfinder-By_TheSaarathiai-Preview.html"><i></i>Network</a><a class="devops" href="DevOps-Pathfinder-By_TheSaarathiai-Preview.html"><i></i>DevOps</a><a class="python" href="Python-Pathfinder-By_TheSaarathiai-Preview.html"><i></i>Python</a><a class="data" href="DataEngineer-Pathfinder-By_TheSaarathiai-Preview.html"><i></i>Data</a><a class="ml" href="MLEngineer-Pathfinder-By_TheSaarathiai-Preview.html" aria-current="page"><i></i>ML</a></span>
+      <a href="index.html#tracks">Tracks</a>
+      <a href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="panel track-top">
+    <div class="wrap">
+      <h1 style="view-transition-name: title-ml; width: fit-content">Machine Learning Engineer</h1>
+      <p class="lead">Math and scikit-learn first, then PyTorch and fine tuning, then the tools that ship and watch models in production.</p>
+      <p class="plan" data-hours="81">81 hours in 12 modules.</p>
+      <div class="actions">
+        <a class="button primary start" href="#m1"><span>Start with Math for ML</span><svg class="down" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="button secondary" href="#level">Skip what I know</a>
+      </div>
+      <div class="strip" aria-hidden="true" style="view-transition-name: strip-ml">
+        <i class="p1 first" style="--h: 7.5" data-module="m1" data-name="Math for ML: Linear Algebra and Probability" data-hours="7.5 hours"></i>
+        <i class="p1" style="--h: 7" data-module="m2" data-name="Classical ML with scikit-learn" data-hours="7 hours"></i>
+        <i class="p1" style="--h: 7" data-module="m3" data-name="Data Prep and Feature Engineering" data-hours="7 hours"></i>
+        <i class="p1" style="--h: 5" data-module="m4" data-name="Model Evaluation and Validation" data-hours="5 hours"></i>
+        <i class="p2 first" style="--h: 7.5" data-module="m5" data-name="Deep Learning with PyTorch" data-hours="7.5 hours"></i>
+        <i class="p2" style="--h: 9.5" data-module="m6" data-name="LLM Fine Tuning: Hugging Face and LoRA" data-hours="9.5 hours"></i>
+        <i class="p2" style="--h: 5" data-module="m7" data-name="LLM Evals" data-hours="5 hours"></i>
+        <i class="p3 first" style="--h: 6" data-module="m8" data-name="Experiment Tracking with MLflow" data-hours="6 hours"></i>
+        <i class="p3" style="--h: 6" data-module="m9" data-name="Model Serving: FastAPI, BentoML and Docker" data-hours="6 hours"></i>
+        <i class="p3" style="--h: 5" data-module="m10" data-name="MLOps Pipelines and CI and CD for Models" data-hours="5 hours"></i>
+        <i class="p4 first" style="--h: 6" data-module="m11" data-name="Monitoring and Drift" data-hours="6 hours"></i>
+        <i class="p4" style="--h: 9" data-module="m12" data-name="ML System Design" data-hours="9 hours"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap columns" data-modules="ml">
+    <nav class="side" aria-label="On this page">
+      <ul>
+        <li class="bar" aria-hidden="true"></li>
+        <li><a href="#phase-1">Foundations</a></li>
+        <li><a href="#phase-2">Deep learning and LLMs</a></li>
+        <li><a href="#phase-3">Shipping models</a></li>
+        <li><a href="#phase-4">Running models in production</a></li>
+        <li><a href="#level">Skill check</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#interview">Interview</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#getting-in">Getting in</a></li>
+      </ul>
+      <div class="tally">
+        <p class="tally-text" aria-live="polite"></p>
+        <button class="button quiet clear" type="button" hidden>Clear my progress</button>
+      </div>
+    </nav>
+
+    <main id="main">
+      <section class="block">
+        <div class="block-head">
+          <h2>Modules</h2>
+          <button class="button quiet toggle-all" type="button">Open all</button>
+        </div>
+
+        <div class="phase" id="phase-1">
+          <div class="phase-head"><h3>Foundations</h3><span class="soft small">26.5 hours</span></div>
+          <details class="module" id="m1">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="Math for ML">Math for ML: Linear Algebra and Probability</span>
+              <span class="hours">7.5 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>ML math is a small set of ideas. Vectors and matrices hold data. Gradients tell a model which way to change. Probability says how sure a prediction is.</p>
+                <h4>Why the job needs it</h4>
+                <p>You read these ideas in every model paper and every loss curve. They also help you debug a model that won't learn.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Vector</dt><dd>A list of numbers, such as one row of features for one example.</dd></div>
+                  <div><dt>Matrix multiplication</dt><dd>A way to apply one linear transform to many vectors at once.</dd></div>
+                  <div><dt>Gradient</dt><dd>The direction in which a function grows fastest, used to lower the loss.</dd></div>
+                  <div><dt>Probability distribution</dt><dd>A rule that gives how likely each possible value is.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m1-1"><span>Can you explain a matrix as a transform that moves and stretches vectors?</span></label>
+              <label class="check"><input type="checkbox" id="m1-2"><span>Can you compute a dot product and say what it tells you about two vectors?</span></label>
+              <label class="check"><input type="checkbox" id="m1-3"><span>Can you explain a gradient and why training follows it downhill?</span></label>
+              <label class="check"><input type="checkbox" id="m1-4"><span>Can you use Bayes' rule to update a probability after new evidence?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener"><span><b>Essence of linear algebra: chapters 1 to 9</b><small>YouTube, 3Blue1Brown, 1.5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener"><span><b>Seeing Theory: visual probability and statistics</b><small>seeing-theory.brown.edu, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://mml-book.github.io/" target="_blank" rel="noopener"><span><b>Mathematics for Machine Learning: chapters 2, 5 and 6</b><small>mml-book.github.io, free PDF, 4 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <h4>Go further</h4>
+              <ul class="resources more">
+                <li><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" target="_blank" rel="noopener"><span><b>Essence of calculus: chapters 1 to 4</b><small>YouTube, 3Blue1Brown, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m1-s1"><span>Watch the first nine videos of Essence of linear algebra.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s2"><span>Work through chapters 1 to 3 of Seeing Theory, then Bayes' theorem in chapter 5.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s3"><span>Skim chapters 2, 5 and 6 of Mathematics for Machine Learning.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s4"><span>Write gradient descent in NumPy to fit a line to random points.</span></label>
+              </div>
+            </div>
+          </details>
+          <details class="module" id="m2">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="scikit-learn">Classical ML with scikit-learn</span>
+              <span class="hours">7 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Classical ML learns patterns from tables of features. Linear models, trees and boosting handle many tabular problems well. scikit-learn gives them one shared fit and predict interface.</p>
+                <h4>Why the job needs it</h4>
+                <p>A simple scikit-learn model is often the baseline every deep model must beat. Tree models are a strong default for tabular data.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Estimator</dt><dd>A scikit-learn object with fit and predict methods.</dd></div>
+                  <div><dt>Overfitting</dt><dd>When a model learns noise in the training data and does worse on new data.</dd></div>
+                  <div><dt>Pipeline</dt><dd>A chain of preprocessing steps and a model that trains as one object.</dd></div>
+                  <div><dt>Gradient boosting</dt><dd>Many small trees trained in sequence, each one fixing the errors the earlier trees left.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m2-1"><span>Can you train a linear or logistic regression model and read its weights?</span></label>
+              <label class="check"><input type="checkbox" id="m2-2"><span>Can you explain overfitting and spot it from train and test scores?</span></label>
+              <label class="check"><input type="checkbox" id="m2-3"><span>Can you build a scikit-learn Pipeline that chains a scaler and a model?</span></label>
+              <label class="check"><input type="checkbox" id="m2-4"><span>Can you train a random forest or gradient boosting model on tabular data?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener"><span><b>Machine Learning Crash Course: Linear regression and Logistic regression</b><small>developers.google.com, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://scikit-learn.org/stable/getting_started.html" target="_blank" rel="noopener"><span><b>scikit-learn Getting Started</b><small>scikit-learn.org, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://www.kaggle.com/learn/intermediate-machine-learning" target="_blank" rel="noopener"><span><b>Kaggle Learn: Intermediate Machine Learning</b><small>kaggle.com, free account, 4 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m2-s1"><span>Do the Linear Regression and Logistic Regression modules of Machine Learning Crash Course.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s2"><span>Read scikit-learn Getting Started and run every code cell.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s3"><span>Finish Kaggle Intermediate Machine Learning, including the XGBoost lesson.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s4"><span>Train a boosted tree on a public dataset and beat a logistic regression baseline.</span></label>
+              </div>
+            </div>
+          </details>
+          <details class="module" id="m3">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="Feature engineering">Data Prep and Feature Engineering</span>
+              <span class="hours">7 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Raw data is rarely ready for a model. You fill gaps, scale numbers and turn categories into numbers. Good features often help more than a bigger model.</p>
+                <h4>Why the job needs it</h4>
+                <p>You'll spend much of a real project on the data. Leakage found after launch is one of the costliest bugs.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Imputation</dt><dd>Filling missing values with a mean, a median or a learned guess.</dd></div>
+                  <div><dt>One hot encoding</dt><dd>Turning a category into one column of zeros and ones per value.</dd></div>
+                  <div><dt>Data leakage</dt><dd>When training uses information that won't exist at prediction time.</dd></div>
+                  <div><dt>Mutual information</dt><dd>A score for how much a feature tells you about the target.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m3-1"><span>Can you impute missing values and say why your choice fits the data?</span></label>
+              <label class="check"><input type="checkbox" id="m3-2"><span>Can you encode categorical columns with one hot or target encoding?</span></label>
+              <label class="check"><input type="checkbox" id="m3-3"><span>Can you explain data leakage and give an example from preprocessing?</span></label>
+              <label class="check"><input type="checkbox" id="m3-4"><span>Can you create new features from dates, ratios or groups?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://www.kaggle.com/learn/feature-engineering" target="_blank" rel="noopener"><span><b>Kaggle Learn: Feature Engineering</b><small>kaggle.com, free account, 5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://scikit-learn.org/stable/modules/preprocessing.html" target="_blank" rel="noopener"><span><b>scikit-learn: Preprocessing data</b><small>scikit-learn.org, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener"><span><b>scikit-learn: Common pitfalls and recommended practices</b><small>scikit-learn.org, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m3-s1"><span>Finish the Kaggle Feature Engineering course.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s2"><span>Read the scikit-learn preprocessing guide sections on scaling and encoding.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s3"><span>Read the data leakage section of Common pitfalls twice.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s4"><span>Put all preprocessing inside a Pipeline and show the test score without leakage.</span></label>
+              </div>
+            </div>
+          </details>
+          <details class="module" id="m4">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="Evaluation">Model Evaluation and Validation</span>
+              <span class="hours">5 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Evaluation tells you how a model will do on data it hasn't seen. The right split and the right metric matter more than the model choice.</p>
+                <h4>Why the job needs it</h4>
+                <p>Your team decides to ship based on these numbers. A wrong split can make a weak model look good.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Precision</dt><dd>Of the items the model flagged, the share that were truly positive.</dd></div>
+                  <div><dt>Recall</dt><dd>Of the truly positive items, the share the model found.</dd></div>
+                  <div><dt>Cross validation</dt><dd>Training and testing on several splits to get a steadier score.</dd></div>
+                  <div><dt>AUC</dt><dd>The area under the ROC curve, a threshold free measure of ranking quality.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m4-1"><span>Can you pick between accuracy, precision, recall and F1 for a given problem?</span></label>
+              <label class="check"><input type="checkbox" id="m4-2"><span>Can you read an ROC curve and explain what AUC measures?</span></label>
+              <label class="check"><input type="checkbox" id="m4-3"><span>Can you set up k fold, stratified or time series cross validation?</span></label>
+              <label class="check"><input type="checkbox" id="m4-4"><span>Can you choose a decision threshold from the cost of each error?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://developers.google.com/machine-learning/crash-course/classification" target="_blank" rel="noopener"><span><b>Machine Learning Crash Course: Classification</b><small>developers.google.com, 70 minutes</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener"><span><b>scikit-learn: Cross-validation</b><small>scikit-learn.org, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener"><span><b>scikit-learn: Metrics and scoring</b><small>scikit-learn.org, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m4-s1"><span>Do the Classification module of Machine Learning Crash Course.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s2"><span>Read the scikit-learn cross validation guide, with the time series section.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s3"><span>Read 'Which scoring function should I use?' in Metrics and scoring.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s4"><span>Compare random and time based splits on one dataset and explain the gap.</span></label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="phase" id="phase-2">
+          <div class="phase-head"><h3>Deep learning and LLMs</h3><span class="soft small">22 hours</span></div>
+          <details class="module" id="m5">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="PyTorch">Deep Learning with PyTorch</span>
+              <span class="hours">7.5 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>A neural network is layers of weights trained by gradient descent. PyTorch gives you tensors, automatic gradients and building blocks for layers. You write the training loop yourself.</p>
+                <h4>Why the job needs it</h4>
+                <p>Vision, speech and language models are deep networks. PyTorch is common in research code and in production.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Tensor</dt><dd>A multi dimensional array that can run on a GPU and track gradients.</dd></div>
+                  <div><dt>Backpropagation</dt><dd>Using the chain rule to get the gradient of the loss for every weight.</dd></div>
+                  <div><dt>Optimizer</dt><dd>The rule that updates weights from gradients, such as SGD or Adam.</dd></div>
+                  <div><dt>Epoch</dt><dd>One full pass over the training data.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m5-1"><span>Can you explain backpropagation as the chain rule applied through a graph?</span></label>
+              <label class="check"><input type="checkbox" id="m5-2"><span>Can you build a model with nn.Module and train it with a loop you wrote?</span></label>
+              <label class="check"><input type="checkbox" id="m5-3"><span>Can you load data with Dataset and DataLoader in batches?</span></label>
+              <label class="check"><input type="checkbox" id="m5-4"><span>Can you save a trained model and load it back for prediction?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" target="_blank" rel="noopener"><span><b>Neural networks: chapters 1 to 4</b><small>YouTube, 3Blue1Brown, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://www.youtube.com/watch?v=VMj-3S1tku0" target="_blank" rel="noopener"><span><b>The spelled-out intro to neural networks and backpropagation: building micrograd</b><small>YouTube, Andrej Karpathy, 2.5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html" target="_blank" rel="noopener"><span><b>PyTorch: Learn the Basics</b><small>docs.pytorch.org, 4 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <h4>Go further</h4>
+              <ul class="resources more">
+                <li><a href="https://course.fast.ai/" target="_blank" rel="noopener"><span><b>Practical Deep Learning for Coders: lessons 1 and 2</b><small>course.fast.ai, fast.ai, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m5-s1"><span>Watch the first four videos of the 3Blue1Brown Neural networks playlist.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s2"><span>Code along with Karpathy's micrograd video until your engine trains.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s3"><span>Finish every page of PyTorch Learn the Basics.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s4"><span>Train an image classifier on FashionMNIST and plot train and validation loss.</span></label>
+              </div>
+            </div>
+          </details>
+          <details class="module" id="m6">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="Fine tuning">LLM Fine Tuning: Hugging Face and LoRA</span>
+              <span class="hours">9.5 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Fine tuning keeps training a pretrained model on your own examples. LoRA adds small trainable matrices and freezes the base weights. That cuts memory and lets one base model hold many adapters.</p>
+                <h4>Why the job needs it</h4>
+                <p>Teams fine tune when prompts can't fix tone, format or a narrow domain. You need to know the cost and when to skip it.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Tokenizer</dt><dd>The tool that splits text into the token ids a model reads.</dd></div>
+                  <div><dt>Transfer learning</dt><dd>Starting from a model trained on a large dataset and adapting it to yours.</dd></div>
+                  <div><dt>LoRA</dt><dd>A method that trains two small low rank matrices beside frozen weights.</dd></div>
+                  <div><dt>Adapter</dt><dd>A small set of trained weights that plugs into a base model.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m6-1"><span>Can you load a model and tokenizer from the Hugging Face Hub?</span></label>
+              <label class="check"><input type="checkbox" id="m6-2"><span>Can you fine tune a pretrained model on your own labeled dataset?</span></label>
+              <label class="check"><input type="checkbox" id="m6-3"><span>Can you explain how LoRA trains few weights and leaves the base frozen?</span></label>
+              <label class="check"><input type="checkbox" id="m6-4"><span>Can you say when fine tuning beats prompting and when it doesn't?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank" rel="noopener"><span><b>Hugging Face LLM Course: chapters 1 to 3</b><small>huggingface.co, 6 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://huggingface.co/learn/llm-course/chapter11/4" target="_blank" rel="noopener"><span><b>Hugging Face LLM Course: LoRA (Low-Rank Adaptation)</b><small>huggingface.co, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://www.deeplearning.ai/courses/finetuning-large-language-models" target="_blank" rel="noopener"><span><b>Finetuning Large Language Models</b><small>deeplearning.ai, free during the beta, 1.5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <p class="build"><b>Build this:</b> Fine tune a small open model with LoRA on a task of your choice, then compare it with the base model.</p>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m6-s1"><span>Do chapters 1 to 3 of the Hugging Face LLM Course.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s2"><span>Take the DeepLearning.AI Finetuning Large Language Models course.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s3"><span>Work through the LoRA chapter and run its SFTTrainer example.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s4"><span>Fine tune a small model with LoRA and report base versus tuned results.</span></label>
+              </div>
+            </div>
+          </details>
+          <details class="module" id="m7">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="LLM evals">LLM Evals</span>
+              <span class="hours">5 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>An eval is a repeatable test of model output quality. It can be a code check, a human rating or a second model acting as judge. It turns 'looks good' into a score you can track.</p>
+                <h4>Why the job needs it</h4>
+                <p>You can't tell if a fine tune or prompt change helped without one. Evals also catch regressions before users do.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Eval set</dt><dd>A fixed list of inputs with expected outputs or grading rules.</dd></div>
+                  <div><dt>LLM as a judge</dt><dd>Using a model to grade another model's output against a rubric.</dd></div>
+                  <div><dt>Regression</dt><dd>A change that makes a case that used to pass start failing.</dd></div>
+                  <div><dt>Benchmark</dt><dd>A public, shared eval set used to compare models.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m7-1"><span>Can you write unit test style checks for an LLM output?</span></label>
+              <label class="check"><input type="checkbox" id="m7-2"><span>Can you set up an LLM as a judge and check it against human labels?</span></label>
+              <label class="check"><input type="checkbox" id="m7-3"><span>Can you pick a metric that fits the task, such as extraction or summarization?</span></label>
+              <label class="check"><input type="checkbox" id="m7-4"><span>Can you explain why public benchmark scores may not predict your use case?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener"><span><b>Your AI Product Needs Evals</b><small>hamel.dev, Hamel Husain, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://eugeneyan.com/writing/evals/" target="_blank" rel="noopener"><span><b>Task-Specific LLM Evals that Do &amp; Don't Work</b><small>eugeneyan.com, Eugene Yan, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://github.com/huggingface/evaluation-guidebook" target="_blank" rel="noopener"><span><b>The LLM Evaluation Guidebook</b><small>GitHub, Hugging Face, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <h4>Go further</h4>
+              <ul class="resources more">
+                <li><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener"><span><b>AI Evals: Everything You Need to Know</b><small>hamel.dev, Hamel Husain, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m7-s1"><span>Read Your AI Product Needs Evals and list its three levels.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s2"><span>Read Eugene Yan's post for the task closest to your work.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s3"><span>Read the LLM as a judge section of the Evaluation Guidebook.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s4"><span>Build a 50 case eval set for your fine tuned model and score both versions.</span></label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="phase" id="phase-3">
+          <div class="phase-head"><h3>Shipping models</h3><span class="soft small">17 hours</span></div>
+          <details class="module" id="m8">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="Experiment tracking">Experiment Tracking with MLflow</span>
+              <span class="hours">6 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Experiment tracking records what you ran, with which data and settings, and what it scored. A model registry keeps the versions you might ship. MLflow does both and runs locally.</p>
+                <h4>Why the job needs it</h4>
+                <p>Without tracking, nobody can rebuild last month's best model. Reviews and audits ask which run made the model in production.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Run</dt><dd>One training attempt with its parameters, metrics and files.</dd></div>
+                  <div><dt>Artifact</dt><dd>A file saved from a run, such as a model or a plot.</dd></div>
+                  <div><dt>Model registry</dt><dd>A store of named model versions, each marked with an alias such as champion.</dd></div>
+                  <div><dt>Autologging</dt><dd>MLflow capturing parameters and metrics from a library without extra code.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m8-1"><span>Can you log parameters, metrics and models for every training run?</span></label>
+              <label class="check"><input type="checkbox" id="m8-2"><span>Can you compare runs in the MLflow UI and pick the best one?</span></label>
+              <label class="check"><input type="checkbox" id="m8-3"><span>Can you register a model version and give it a production alias?</span></label>
+              <label class="check"><input type="checkbox" id="m8-4"><span>Can you explain local tracking versus a shared tracking server?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://mlflow.org/docs/latest/ml/getting-started/quickstart/" target="_blank" rel="noopener"><span><b>MLflow Tracking Quickstart</b><small>mlflow.org, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://mlflow.org/docs/latest/ml/getting-started/" target="_blank" rel="noopener"><span><b>Getting Started with MLflow for ML: tuning and deep learning tutorials</b><small>mlflow.org, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://github.com/DataTalksClub/mlops-zoomcamp/tree/main/02-experiment-tracking" target="_blank" rel="noopener"><span><b>MLOps Zoomcamp module 2: Experiment Tracking and Model Management</b><small>GitHub, DataTalksClub, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m8-s1"><span>Run the MLflow Tracking Quickstart end to end.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s2"><span>Do the Hyperparameter Tuning tutorial from the MLflow getting started page.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s3"><span>Watch MLOps Zoomcamp lessons 2.1 to 2.6 and redo the homework.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s4"><span>Track your m5 PyTorch training in MLflow and register the best model.</span></label>
+              </div>
+            </div>
+          </details>
+          <details class="module" id="m9">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="Model serving">Model Serving: FastAPI, BentoML and Docker</span>
+              <span class="hours">6 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Serving makes a trained model answer requests. Online serving answers one request at a time over HTTP. Batch serving scores a whole table on a schedule.</p>
+                <h4>Why the job needs it</h4>
+                <p>A model only helps once other systems can call it. You will own its latency, memory and startup time.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Online inference</dt><dd>Predicting for one request at a time, usually over HTTP.</dd></div>
+                  <div><dt>Batch inference</dt><dd>Scoring many rows at once on a schedule and storing the results.</dd></div>
+                  <div><dt>Container image</dt><dd>A packaged app with its dependencies that runs the same anywhere.</dd></div>
+                  <div><dt>Latency</dt><dd>The time from request to response.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m9-1"><span>Can you wrap a model in an HTTP prediction endpoint?</span></label>
+              <label class="check"><input type="checkbox" id="m9-2"><span>Can you build a Docker image for a model service and run it?</span></label>
+              <label class="check"><input type="checkbox" id="m9-3"><span>Can you choose between batch, online and streaming prediction?</span></label>
+              <label class="check"><input type="checkbox" id="m9-4"><span>Can you load a specific model version from a registry at startup?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://fastapi.tiangolo.com/deployment/docker/" target="_blank" rel="noopener"><span><b>FastAPI in Containers: Docker</b><small>fastapi.tiangolo.com, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://github.com/bentoml/BentoML" target="_blank" rel="noopener"><span><b>BentoML: quickstart in the README</b><small>GitHub, BentoML, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://github.com/DataTalksClub/mlops-zoomcamp/tree/main/04-deployment" target="_blank" rel="noopener"><span><b>MLOps Zoomcamp module 4: Model Deployment</b><small>GitHub, DataTalksClub, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <h4>Go further</h4>
+              <ul class="resources more">
+                <li><a href="https://madewithml.com/courses/mlops/serving/" target="_blank" rel="noopener"><span><b>Made With ML: Model Serving</b><small>madewithml.com, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m9-s1"><span>Read FastAPI in Containers and build its example image.</span></label>
+                <label class="check step"><input type="checkbox" id="m9-s2"><span>Follow the BentoML README quickstart and containerize the service.</span></label>
+                <label class="check step"><input type="checkbox" id="m9-s3"><span>Watch MLOps Zoomcamp lessons 4.1 to 4.3.</span></label>
+                <label class="check step"><input type="checkbox" id="m9-s4"><span>Serve your registered model behind FastAPI in Docker and load test it.</span></label>
+              </div>
+            </div>
+          </details>
+          <details class="module" id="m10">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="MLOps pipelines">MLOps Pipelines and CI and CD for Models</span>
+              <span class="hours">5 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>An ML pipeline runs data prep, training, evaluation and registration as code. CI tests the code and the model on every change. CD ships a model that passes.</p>
+                <h4>Why the job needs it</h4>
+                <p>Models go stale and must retrain. A pipeline lets you retrain without a person running notebooks by hand.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Training pipeline</dt><dd>Code that runs each step from raw data to a registered model.</dd></div>
+                  <div><dt>Behavioral test</dt><dd>A test that checks a model's output for inputs with a known right answer.</dd></div>
+                  <div><dt>Continuous training</dt><dd>Retraining a model on a schedule or a trigger, with no manual steps.</dd></div>
+                  <div><dt>Orchestrator</dt><dd>A tool that schedules pipeline steps and retries the ones that fail.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m10-1"><span>Can you turn a training notebook into a script you can run on a schedule?</span></label>
+              <label class="check"><input type="checkbox" id="m10-2"><span>Can you write tests for code, data and model behavior?</span></label>
+              <label class="check"><input type="checkbox" id="m10-3"><span>Can you run training and tests in GitHub Actions on every pull request?</span></label>
+              <label class="check"><input type="checkbox" id="m10-4"><span>Can you describe MLOps levels 0, 1 and 2 and where your team sits?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning" target="_blank" rel="noopener"><span><b>MLOps: Continuous delivery and automation pipelines in machine learning</b><small>docs.cloud.google.com, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://madewithml.com/courses/mlops/testing/" target="_blank" rel="noopener"><span><b>Made With ML: Testing Machine Learning Systems</b><small>madewithml.com, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://madewithml.com/courses/mlops/cicd/" target="_blank" rel="noopener"><span><b>Made With ML: CI and CD for Machine Learning</b><small>madewithml.com, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <h4>Go further</h4>
+              <ul class="resources more">
+                <li><a href="https://github.com/DataTalksClub/mlops-zoomcamp/tree/main/03-orchestration" target="_blank" rel="noopener"><span><b>MLOps Zoomcamp module 3: Orchestration and ML Pipelines</b><small>GitHub, DataTalksClub, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m10-s1"><span>Read the Google MLOps levels article and place a past project on it.</span></label>
+                <label class="check step"><input type="checkbox" id="m10-s2"><span>Read Made With ML Testing and write three data tests and three model tests.</span></label>
+                <label class="check step"><input type="checkbox" id="m10-s3"><span>Read Made With ML CI and CD and copy its GitHub Actions workflow.</span></label>
+                <label class="check step"><input type="checkbox" id="m10-s4"><span>Make your repo retrain, test and register a model on every merge.</span></label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="phase" id="phase-4">
+          <div class="phase-head"><h3>Running models in production</h3><span class="soft small">15 hours</span></div>
+          <details class="module" id="m11">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="Monitoring">Monitoring and Drift</span>
+              <span class="hours">6 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>A model in production degrades when the world changes. Monitoring watches inputs, outputs and service health. Drift checks compare live data with training data.</p>
+                <h4>Why the job needs it</h4>
+                <p>Models often fail quietly, with no error in the logs. Monitoring is how you find out before the business does.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Data drift</dt><dd>A change in the distribution of input features since training.</dd></div>
+                  <div><dt>Concept drift</dt><dd>A change in how inputs relate to the right answer.</dd></div>
+                  <div><dt>Delayed labels</dt><dd>True outcomes that arrive long after the prediction was made.</dd></div>
+                  <div><dt>Reference window</dt><dd>The data you compare live traffic against, often the training set.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m11-1"><span>Can you tell data drift, target drift and concept drift apart?</span></label>
+              <label class="check"><input type="checkbox" id="m11-2"><span>Can you measure drift on one feature with a statistical test?</span></label>
+              <label class="check"><input type="checkbox" id="m11-3"><span>Can you monitor a model when true labels arrive weeks late?</span></label>
+              <label class="check"><input type="checkbox" id="m11-4"><span>Can you decide when drift should alert, retrain or do nothing?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://madewithml.com/courses/mlops/monitoring/" target="_blank" rel="noopener"><span><b>Made With ML: Monitoring Machine Learning Systems</b><small>madewithml.com, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://www.evidentlyai.com/ml-observability-course" target="_blank" rel="noopener"><span><b>Evidently AI: Open-source ML observability course, modules 1 and 2</b><small>evidentlyai.com, 4 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <h4>Go further</h4>
+              <ul class="resources more">
+                <li><a href="https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html" target="_blank" rel="noopener"><span><b>Data Distribution Shifts and Monitoring</b><small>huyenchip.com, Chip Huyen, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <p class="build"><b>Build this:</b> Add a drift report to your served model with Evidently and set one alert rule.</p>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m11-s1"><span>Read Made With ML Monitoring, from Intuition through Measuring drift.</span></label>
+                <label class="check step"><input type="checkbox" id="m11-s2"><span>Take modules 1 and 2 of the Evidently observability course.</span></label>
+                <label class="check step"><input type="checkbox" id="m11-s3"><span>Simulate drift by shifting one feature in your test data.</span></label>
+                <label class="check step"><input type="checkbox" id="m11-s4"><span>Generate an Evidently drift report for your served model and explain one alert.</span></label>
+              </div>
+            </div>
+          </details>
+          <details class="module" id="m12">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="System design">ML System Design</span>
+              <span class="hours">9 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>ML system design is planning the whole system around a model. You cover data, features, training, serving, monitoring and retraining. You also say what to build first.</p>
+                <h4>Why the job needs it</h4>
+                <p>Senior ML roles and interviews test this directly. It is also how you avoid building the wrong model well.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Training and serving skew</dt><dd>When features are computed differently in training than in production.</dd></div>
+                  <div><dt>Offline metric</dt><dd>A score measured on held out data before launch.</dd></div>
+                  <div><dt>Online metric</dt><dd>A business measure seen with real users, often from a live split test.</dd></div>
+                  <div><dt>Feature store</dt><dd>A shared service that serves the same features to training and serving.</dd></div>
+                </dl>
+              </div>
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m12-1"><span>Can you turn a business goal into an ML objective and a metric?</span></label>
+              <label class="check"><input type="checkbox" id="m12-2"><span>Can you sketch data, training, serving and monitoring for a new system?</span></label>
+              <label class="check"><input type="checkbox" id="m12-3"><span>Can you explain training and serving skew and how to prevent it?</span></label>
+              <label class="check"><input type="checkbox" id="m12-4"><span>Can you argue when a heuristic should ship before any model?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml" target="_blank" rel="noopener"><span><b>Rules of Machine Learning: Best Practices for ML Engineering</b><small>developers.google.com, Martin Zinkevich, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://stanford-cs329s.github.io/syllabus.html" target="_blank" rel="noopener"><span><b>CS 329S: Machine Learning Systems Design, lecture notes</b><small>stanford-cs329s.github.io, 5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://huyenchip.com/ml-interviews-book/" target="_blank" rel="noopener"><span><b>Introduction to Machine Learning Interviews Book</b><small>huyenchip.com, Chip Huyen, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <h4>Go further</h4>
+              <ul class="resources more">
+                <li><a href="https://www.evidentlyai.com/ml-system-design" target="_blank" rel="noopener"><span><b>ML and LLM system design: 800 case studies</b><small>evidentlyai.com, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+              <p class="build"><b>Build this:</b> Write a two page design doc for a recommender or fraud model, covering data, metric, serving and monitoring.</p>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m12-s1"><span>Read Rules of Machine Learning, rules 1 to 15 first.</span></label>
+                <label class="check step"><input type="checkbox" id="m12-s2"><span>Read the CS 329S notes on deployment and on drift and monitoring.</span></label>
+                <label class="check step"><input type="checkbox" id="m12-s3"><span>Read chapter 7 of the ML Interviews Book on ML workflows.</span></label>
+                <label class="check step"><input type="checkbox" id="m12-s4"><span>Write a design doc for one system and have a peer poke holes in it.</span></label>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="block" id="level">
+        <h2>Skip what you already know</h2>
+        <p class="soft">Rate yourself on each skill. The answers stay in this browser.</p>
+        <div class="level">
+          <div>
+            <fieldset data-module="m1" aria-label="Linear algebra and Probability">
+              <span class="skill">Linear algebra and Probability</span>
+              <div class="choice">
+                <label><input type="radio" name="math" value="new">New</label>
+                <label><input type="radio" name="math" value="some">Some</label>
+                <label><input type="radio" name="math" value="solid">Solid</label>
+              </div>
+            </fieldset>
+            <fieldset data-module="m2" aria-label="Scikit-learn">
+              <span class="skill">Scikit-learn</span>
+              <div class="choice">
+                <label><input type="radio" name="sklearn" value="new">New</label>
+                <label><input type="radio" name="sklearn" value="some">Some</label>
+                <label><input type="radio" name="sklearn" value="solid">Solid</label>
+              </div>
+            </fieldset>
+            <fieldset data-module="m4" aria-label="Model evaluation">
+              <span class="skill">Model evaluation</span>
+              <div class="choice">
+                <label><input type="radio" name="evaluation" value="new">New</label>
+                <label><input type="radio" name="evaluation" value="some">Some</label>
+                <label><input type="radio" name="evaluation" value="solid">Solid</label>
+              </div>
+            </fieldset>
+            <fieldset data-module="m5" aria-label="PyTorch">
+              <span class="skill">PyTorch</span>
+              <div class="choice">
+                <label><input type="radio" name="pytorch" value="new">New</label>
+                <label><input type="radio" name="pytorch" value="some">Some</label>
+                <label><input type="radio" name="pytorch" value="solid">Solid</label>
+              </div>
+            </fieldset>
+            <fieldset data-module="m6" aria-label="Fine tuning and LoRA">
+              <span class="skill">Fine tuning and LoRA</span>
+              <div class="choice">
+                <label><input type="radio" name="finetune" value="new">New</label>
+                <label><input type="radio" name="finetune" value="some">Some</label>
+                <label><input type="radio" name="finetune" value="solid">Solid</label>
+              </div>
+            </fieldset>
+            <fieldset data-module="m8" aria-label="MLflow and Experiment tracking">
+              <span class="skill">MLflow and Experiment tracking</span>
+              <div class="choice">
+                <label><input type="radio" name="tracking" value="new">New</label>
+                <label><input type="radio" name="tracking" value="some">Some</label>
+                <label><input type="radio" name="tracking" value="solid">Solid</label>
+              </div>
+            </fieldset>
+            <fieldset data-module="m9" aria-label="Model serving and Docker">
+              <span class="skill">Model serving and Docker</span>
+              <div class="choice">
+                <label><input type="radio" name="serving" value="new">New</label>
+                <label><input type="radio" name="serving" value="some">Some</label>
+                <label><input type="radio" name="serving" value="solid">Solid</label>
+              </div>
+            </fieldset>
+            <fieldset data-module="m11" aria-label="Monitoring and Drift">
+              <span class="skill">Monitoring and Drift</span>
+              <div class="choice">
+                <label><input type="radio" name="monitoring" value="new">New</label>
+                <label><input type="radio" name="monitoring" value="some">Some</label>
+                <label><input type="radio" name="monitoring" value="solid">Solid</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="advice" aria-live="polite"><h3>Your plan</h3><p class="soft small">Rate a skill and this shows which modules to start with, and which to skip.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="skills">
+        <h2>What the job asks for</h2>
+        <p class="soft">You need to train models that hold up on new data. You also need to ship them and keep them working. This track assumes Python basics, and the Python track covers them.</p>
+        <div class="pair">
+          <div>
+            <h3>The technical work</h3>
+            <ul class="bullets">
+              <li>Linear algebra, gradients and probability for reading models</li>
+              <li>scikit-learn pipelines for tabular models</li>
+              <li>Feature engineering without data leakage</li>
+              <li>Cross validation and the right metric for the task</li>
+              <li>PyTorch models and training loops</li>
+              <li>Fine tuning with Hugging Face and LoRA</li>
+              <li>Eval sets and LLM as a judge checks</li>
+              <li>MLflow runs and a model registry</li>
+              <li>Model APIs with FastAPI or BentoML in Docker</li>
+              <li>Training pipelines with tests in GitHub Actions</li>
+              <li>Drift checks and model monitoring</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Working with people</h3>
+            <ul class="bullets">
+              <li>Turn a business goal into a metric you can measure</li>
+              <li>Explain model errors to people who don't build models</li>
+              <li>Say no to ML when a simple rule will do</li>
+              <li>Agree on what a good result means before training</li>
+              <li>Write design docs others can review</li>
+              <li>Work with data engineers on the data the model needs</li>
+              <li>Hand models to the team that runs them, with a runbook</li>
+              <li>Own a model after launch, including its failures</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="interview">
+        <h2>What the interview is like</h2>
+        <p class="advice-note">Expect ML fundamentals first, such as bias and variance, metrics and overfitting. Then a coding round, often in Python with NumPy or PyTorch. An ML system design round asks you to plan a model from data to monitoring. Practice explaining one model you shipped, including what went wrong.</p>
+      </section>
+
+      <section class="block" id="projects">
+        <h2>Four projects to show for it</h2>
+        <p class="soft">One model taken from notebook to production is the best proof. Build it in four parts and write up each one.</p>
+        <div class="projects">
+          <div class="project" data-hours="12">
+            <h3>Tabular Model with Honest Evaluation</h3>
+            <p class="project-hours">About 12 hours</p>
+            <ul class="bullets">
+              <li>A scikit-learn Pipeline on a public tabular dataset</li>
+              <li>Features built with no data leakage</li>
+              <li>Cross validation that matches how the data arrives</li>
+              <li>A baseline, a tuned model and the gap between them</li>
+              <li>A README that explains the metric choice</li>
+            </ul>
+          </div>
+          <div class="project" data-hours="16">
+            <h3>PyTorch Model with Tracked Experiments</h3>
+            <p class="project-hours">About 16 hours</p>
+            <ul class="bullets">
+              <li>A PyTorch model trained with your own loop</li>
+              <li>Every run logged to MLflow</li>
+              <li>A comparison of runs with a short write up</li>
+              <li>The best model in the MLflow registry</li>
+            </ul>
+          </div>
+          <div class="project" data-hours="14">
+            <h3>Served and Monitored Model</h3>
+            <p class="project-hours">About 14 hours</p>
+            <ul class="bullets">
+              <li>A FastAPI or BentoML service in Docker</li>
+              <li>A GitHub Actions workflow that tests and retrains</li>
+              <li>An Evidently drift report on simulated shifted data</li>
+              <li>One alert rule with a note on what to do when it fires</li>
+            </ul>
+          </div>
+          <div class="project" data-hours="20">
+            <h3>Fine Tuned LLM with Evals</h3>
+            <p class="project-hours">About 20 hours</p>
+            <ul class="bullets">
+              <li>A small open model fine tuned with LoRA</li>
+              <li>An eval set of at least 50 cases</li>
+              <li>Scores for the base and tuned models side by side</li>
+              <li>A note on when prompting alone would have been enough</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="getting-in">
+        <h2>How people get in</h2>
+        <p class="soft">These roles already work with data or models. Shipping one model to production is the bridge.</p>
+        <div class="pair">
+          <div>
+            <h3>Roles people move from</h3>
+            <ul class="bullets">
+              <li>Data scientist who builds models in notebooks</li>
+              <li>Backend developer who builds APIs</li>
+              <li>Data engineer who runs pipelines</li>
+              <li>Data analyst who knows Python and statistics</li>
+              <li>Research engineer or graduate student who trains models</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Job titles to search</h3>
+            <ul class="bullets">
+              <li>Machine learning engineer</li>
+              <li>MLOps engineer</li>
+              <li>Applied scientist</li>
+              <li>AI engineer</li>
+              <li>ML platform engineer</li>
+              <li>Deep learning engineer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="extra">
+          <h3>Before you apply</h3>
+          <p>From a data science job, ship one of your own models behind an API with monitoring. That fills the gap between the two roles.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <a class="panel next fde" href="FDE-Pathfinder-By_TheSaarathiai-Preview.html">
+    <span class="wrap"><span><span>Another track, 183 hours</span><strong>Forward deployed engineer</strong></span><svg class="right" width="36" height="36" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+
+  <div class="toast" role="status">Progress cleared <button type="button">Undo</button></div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open source, MIT license.</span>
+      <span>Links checked Dec 22, 2026.</span>
+      <a href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder/issues/new?template=dead-link.yml" target="_blank" rel="noopener">Report a dead link</a>
+      <a href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder" target="_blank" rel="noopener">Source</a>
+    </div>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/decorate.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/top-bar.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/skill-check.js"></script>
+  <script src="js/project-plans.js"></script>
+  <script src="js/progress-view.js"></script>
+  <script src="js/study-timer.js"></script>
+  <script src="js/app-screen.js"></script>
+  <script src="js/side-nav.js"></script>
+  <script src="js/type-title.js"></script>
+  <script src="js/settings-dialog.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

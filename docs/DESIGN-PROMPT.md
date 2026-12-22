@@ -133,6 +133,7 @@ Rules:
 - Moving between views slides the center pane the way you went: Next in from the right, Previous in from the left. 160 ms out, 220 ms in.
 - Between pages the top bar stays still while the page under it changes.
 - An info note drops 4 px from its button in 120 ms.
+- Scrolling may drive four things, each a fact about where you are: a 2 px line in the track color under the top bar for how far through the view you are, a soft shadow under the top bar once the pane moves, the open module's title pinned with a soft edge, and on touch screens a card's strip rising as it reaches mid screen. They use scroll timelines; without them, nothing happens. Nothing fades in on scroll. (Owner, 2026-12-22.)
 - When the visitor asks for reduced motion, remove movement and keep color changes.
 
 ### The page change

@@ -37,6 +37,7 @@ Read the row before you change a feature; update it in the same commit.
 | Link previews | When a page is shared | `og:` and `twitter:card` meta tags on every page | | Same |
 | Page not found | Any missing address | `404.html` | | Same |
 | Optional timeline | Progress panel, homepage planner | "Optional timeline" in `site.js`; `.tl` parts hide until shown | `pathfinder.timeline` | Everything shows |
+| Scroll effects | Track pages; homepage cards on touch screens | "Scroll effects" in `site.css`, CSS scroll timelines only | | Not needed |
 | Page change animation | Between any two pages | `@view-transition` in `site.css`; the top bar keeps still, a card title becomes the track title | | Normal page load |
 | View slide | Previous, Next, left pane links | `showView()` with `startViewTransition` in `site.js`; "Motion" in `site.css` | | Not needed: one long page |
 | Module reveal | Opening a module | `reveal()` in `site.js` | | Not shown |

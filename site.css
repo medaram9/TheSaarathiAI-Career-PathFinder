@@ -446,6 +446,28 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 @keyframes out-right { to { opacity: 0; transform: translateX(24px); } }
 @keyframes in-left { from { opacity: 0; transform: translateX(-24px); } }
 
+/* Scroll effects. Each one says something about where you are, none plays for decoration.
+   They need scroll timelines; a browser without them simply skips the lot. */
+@supports (animation-timeline: scroll()) {
+  /* The center pane's scroll drives the reading line and the top bar's depth. */
+  body { timeline-scope: --pane; }
+  .shell main { scroll-timeline: --pane block; }
+  /* How far through this view you are: a line in the track color under the top bar. */
+  .shell .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--track); transform-origin: left; animation: read linear both; animation-timeline: --pane; }
+  @keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  /* The top bar gains depth once the pane has moved under it. */
+  .shell .top { animation: depth linear both; animation-timeline: --pane; animation-range: 0 48px; }
+  @keyframes depth { to { box-shadow: 0 8px 18px -14px rgb(16 19 24 / .35); } }
+  /* The open module's title stays in view, with a soft edge once text slides under it. */
+  .shell .module.current > summary { position: sticky; top: 0; z-index: 2; background: #fff; animation: stuck linear both; animation-timeline: --pane; animation-range: 64px 120px; }
+  @keyframes stuck { to { box-shadow: 0 10px 16px -14px rgb(16 19 24 / .4); } }
+  /* Touch screens have no hover, so a card's strip rises as the card reaches mid screen, as it does on hover. */
+  @media (hover: none) {
+    .card .strip i { animation: lift linear both; animation-timeline: view(); animation-range: entry 40% cover 45%; }
+    @keyframes lift { to { transform: scaleY(1); } }
+  }
+}
+
 /* Between pages the top bar stays still while the page under it changes. */
 .top { view-transition-name: top; }
 
@@ -674,6 +696,7 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .shell .top, .shell .top::after, .shell .module.current > summary, .card .strip i { animation: none; }
   .reveal > * { animation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after, *::details-content { transition-property: color, background-color, border-color, opacity !important; }

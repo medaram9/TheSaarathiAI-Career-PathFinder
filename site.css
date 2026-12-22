@@ -84,6 +84,7 @@ a, li, label { overflow-wrap: anywhere; }
   transition: background-color var(--fast), border-color var(--fast), transform var(--fast) var(--out);
 }
 .button:active { transform: scale(.975); transition-duration: var(--fast), var(--fast), 0ms; }
+.button[hidden] { display: none; }   /* .button sets display, which would beat the hidden attribute */
 .button:focus-visible { border-radius: 10px; }
 .button svg { flex: none; transition: transform var(--fast) var(--out); }
 .primary { background: var(--ink); color: #fff; }
@@ -97,7 +98,12 @@ a, li, label { overflow-wrap: anywhere; }
 .top.scrolled { border-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
 .top a { text-decoration: none; font-size: 1rem; padding: 11px 0; }
-.brand { margin-right: auto; font-weight: 640; letter-spacing: -.012em; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.top a.brand { padding: 8px 0; }
+.brand img { flex: none; width: 28px; height: 28px; }
+.brand span { display: grid; line-height: 1.15; }
+.brand b { font-size: 1rem; font-weight: 640; letter-spacing: -.012em; }
+.brand small { font-size: .875rem; color: var(--ink-soft); }
 
 /* ---------- The time strip ----------
    Each piece is a module. Its width is its hours. Its strength is its phase. */
@@ -416,6 +422,160 @@ a, li, label { overflow-wrap: anywhere; }
   .choice:has(label:nth-child(3) :checked)::before { transform: translateX(200%); }
   .advice { position: static; min-height: 0; }
   .advice-note { font-size: 1.1875rem; }
+}
+
+/* ---------- Track page: one view at a time ----------
+   site.js adds .shell. Without the script the track page stays one long page, so every rule
+   here is scoped to it. The page itself never scrolls: the top bar spans the screen and the
+   three panes below it fill the rest, each with its own scroll. Left: every module.
+   Center: one view. Right: progress. --top-h is the header's measured height. */
+
+.switch, .top-facts, .menu { display: none; }
+.shell { height: 100dvh; overflow: hidden; }
+.shell .top { border-color: var(--line); }
+.shell .top .wrap { max-width: none; min-height: 64px; gap: 20px; padding: 0 24px; }
+.shell .top a, .shell .menu { white-space: nowrap; overflow-wrap: normal; }
+.shell .brand { margin-right: 12px; }
+/* The tracks as one joined control, the current one on a white thumb, like the planner tabs. */
+.shell .switch { display: flex; gap: 2px; margin-right: auto; padding: 3px; border-radius: 10px; background: var(--mist); }
+.shell .top .switch a { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 7px; font-size: .9375rem; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast), box-shadow var(--fast); }
+.switch i { width: 8px; height: 8px; border-radius: 2px; background: var(--track); }
+.shell .top .switch a:hover { color: var(--ink); background: rgb(255 255 255 / .6); }
+.shell .top .switch a[aria-current] { color: var(--ink); font-weight: 560; background: #fff; box-shadow: 0 1px 3px rgb(21 24 30 / .18); }
+.shell .top a[href$="#tracks"] { display: none; }
+.shell .top-facts { display: flex; align-items: center; max-width: none; white-space: nowrap; }
+.top-facts > span { display: grid; padding: 0 16px; line-height: 1.25; border-left: 1px solid var(--line); }
+.top-facts > span:first-child { border-left: 0; }
+.top-facts small { font-size: .875rem; color: var(--ink-soft); }
+.shell .top-facts b { font-size: .9375rem; font-weight: 560; color: var(--ink); }
+.shell .top .wrap > a[href^="https"] { align-self: stretch; display: flex; align-items: center; padding: 0 0 0 20px; border-left: 1px solid var(--line); font-size: .9375rem; color: var(--ink-soft); }
+.shell .top .wrap > a[href^="https"]:hover { color: var(--ink); }
+
+.shell .columns {
+  max-width: none; height: calc(100dvh - var(--top-h, 69px)); margin: 0; padding: 0;
+  grid-template-columns: 280px minmax(0, 1fr) 340px; gap: 0;
+}
+.shell .side, .shell main, .rail-col, .home-left, .home-right { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.shell main { padding: 0 clamp(24px, 4vw, 64px); }
+.shell:not(.home) main > :not(.current, .pager, .next, .foot), .shell:not(.home) .phase:not(.current), .shell:not(.home) .module:not(.current) { display: none; }
+.shell main > * { max-width: 860px; margin-inline: auto; }
+.shell .track-top { padding: 48px 0 0; }
+.shell .track-top .actions { margin: 32px 0 0; }
+.shell .block { padding: 40px 0 0; }
+.shell .block:last-child { padding-bottom: 0; }
+.shell .block-head { display: none; }
+.shell .phase { margin-top: 0; }
+.shell .module summary { cursor: default; min-height: 76px; }
+.shell .module summary:active { background: none; }
+.shell .module .chevron { display: none; }
+.shell .inside { padding: 8px 24px 24px 64px; }
+.shell [tabindex="-1"]:focus { outline: none; }
+.shell main > .next { margin: 0 auto 0; border-radius: 14px; }
+.shell main > .next .wrap { padding: 0 24px; }
+.shell main > .foot { margin-top: 24px; }
+.shell main > .foot .wrap { padding: 0; }
+
+.shell .side { position: static; padding: 24px 12px 48px; border-right: 1px solid var(--line); }
+.shell .side ul { border: 0; }
+.shell .side .group { margin: 24px 0 4px 8px; font-size: .9375rem; font-weight: 620; }
+.shell .side li a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 8px; border-radius: 10px; font-size: .9375rem; line-height: 1.3; transition: background-color var(--fast), color var(--fast); }
+.shell .side li a:hover { background: var(--mist); color: var(--ink); }
+.shell .side li a[aria-current] { background: var(--mist); color: var(--ink); font-weight: 560; }
+.shell .side small { margin-left: auto; padding-left: 8px; font-size: .875rem; color: var(--ink-soft); white-space: nowrap; }
+.shell .side .ring { width: 20px; height: 20px; }
+.shell .side .complete .arc { fill: var(--track); }
+.shell .side .complete .ring path { stroke-dashoffset: 0; }
+
+.rail-col { padding: 24px; border-left: 1px solid var(--line); background: var(--mist); }
+.rail { padding: 24px; border-radius: 20px; }
+.rail h2 { font-size: 1.0625rem; letter-spacing: 0; }
+.rail .strip { height: 56px; margin-top: 16px; }
+.rail .tally { margin-top: 12px; }
+.rail .clear { min-height: 32px; }
+.rail .pace-row { margin-top: 24px; font-size: .9375rem; }
+.rail .pace-row output { font-size: 1.0625rem; }
+.rail .finish { margin-top: 12px; font-size: .9375rem; }
+.rail .finish b { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 640; letter-spacing: -.02em; }
+.rail .start { width: 100%; margin-top: 24px; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 48px auto 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pager .button { flex-direction: column; align-items: flex-start; gap: 0; height: auto; min-height: 64px; padding: 10px 16px; max-width: 48%; text-align: left; }
+.pager .button:last-child { align-items: flex-end; text-align: right; margin-left: auto; }
+.pager small { font-size: .875rem; font-weight: 400; color: var(--ink-soft); }
+
+
+/* Homepage panes. main comes first in the DOM, so phones read the planner first. */
+.home .columns { grid-template-columns: 320px minmax(0, 1fr) 380px; }
+.home main { grid-column: 2; grid-row: 1; }
+.home-left { grid-column: 1; grid-row: 1; border-right: 1px solid var(--line); background: var(--mist); }
+.home-right { grid-column: 3; grid-row: 1; border-left: 1px solid var(--line); }
+.home .top a[href$="#tracks"] { display: none; }
+.home .hero { padding: 48px 0 48px; }
+.home .hero h1 { font-size: clamp(2.375rem, 3.6vw, 3.5rem); }
+.home .planner { margin-top: 32px; }
+.home .answer { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.home .result { flex-direction: column; align-items: stretch; gap: 16px; }
+.home .tabs { overflow-x: auto; scrollbar-width: none; }
+.home-left .section, .home-right .section { padding: 32px 20px; }
+.home .card { padding: 20px; }
+.home .card .facts { white-space: nowrap; }
+.home-left h2, .home-right h2 { font-size: 1.5rem; }
+.home .cards { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+.home .cards .card { grid-column: auto; }
+.home .card p { margin: 8px 0 20px; }
+.home .example { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 0; }
+.home .about { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 0; }
+.home .reasons { margin-top: 24px; }
+.home main > .foot .wrap, .home .hero .wrap { padding: 0; }
+
+@media (max-width: 1099px) {
+  .shell .columns { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .shell .switch, .shell .top-facts { display: none; }
+  .shell .top a[href$="#tracks"] { display: inline; }
+  .shell .menu { display: inline-flex; margin-left: auto; }
+  .home { height: auto; overflow: visible; }
+  .home .columns { display: block; height: auto; }
+  .home main, .home-left, .home-right { height: auto; overflow: visible; border: 0; }
+  .home main { padding: 0; }
+  .home main > * { max-width: none; }
+  .home .hero .wrap, .home main > .foot .wrap { padding: 0 32px; }
+  .home .top a[href$="#tracks"] { display: inline; }
+  .shell .brand { margin-right: 0; }
+  .shell .side {
+    position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(320px, 86vw); height: 100%; margin: 0;
+    padding: 24px 12px; background: #fff; border: 0; box-shadow: var(--floating);
+    transform: translateX(-105%); visibility: hidden; transition: transform var(--base) var(--out), visibility var(--base);
+  }
+  .shell .side ul { display: block; padding: 0; overflow: visible; }
+  .shell .side li a { border: 0; padding: 6px 8px; }
+  .drawer .side { transform: none; visibility: visible; }
+  .drawer::before { content: ""; position: fixed; inset: 0; z-index: 19; background: rgb(21 24 30 / .3); }
+  .rail-col { grid-row: 1; height: auto; overflow: visible; padding: 12px 20px; border: 0; border-bottom: 1px solid var(--line); }
+  .rail { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding: 16px 20px; }
+  .rail h2, .rail .pace-row, .rail .pace, .rail .finish { display: none; }
+  .rail .strip { grid-column: 1 / -1; height: 32px; margin: 0; }
+  .rail .tally { margin: 0; }
+  .rail .start { width: auto; margin: 0; }
+  .shell main { grid-row: 2; }
+  .shell .track-top { padding-top: 32px; }
+  .shell .block { padding-top: 32px; }
+}
+
+@media (max-width: 760px) {
+  .shell .top .wrap { padding: 0 20px; }
+  .shell .top .wrap > a[href^="https"] { display: none; }
+  .shell main { padding: 0 20px; }
+  .rail-col { padding: 0; }
+  .rail { grid-template-columns: minmax(0, 1fr); border-radius: 0; padding: 12px 20px; }
+  .rail .strip { height: 24px; }
+  .rail .start { width: 100%; }
+  .shell .inside { padding: 8px 16px 20px; }
+  .pager .button { max-width: 49%; }
+}
+
+/* Brand, Tracks and Modules do not fit side by side under about 400 px; the brand already links home. */
+@media (max-width: 400px) {
+  .shell .top a[href$="#tracks"] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

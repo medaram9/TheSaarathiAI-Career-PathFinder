@@ -10,14 +10,14 @@
 }
 
 /* Registered so the panel color can animate between tracks. */
-@property --track { syntax: "<color>"; inherits: true; initial-value: #1f4fd8; }
+@property --track { syntax: "<color>"; inherits: true; initial-value: #2446c9; }
 
 :root {
-  --ink: #15181e;
-  --ink-soft: #555c68;
-  --line: #e1e4e9;
-  --line-strong: #c6cbd3;
-  --mist: #f4f5f7;
+  --ink: #101318;
+  --ink-soft: #50566a;
+  --line: #e4e6ea;
+  --line-strong: #cdd1d8;
+  --mist: #f2f3f5;
 
   --fast: 120ms;
   --base: 220ms;
@@ -34,11 +34,11 @@
   interpolate-size: allow-keywords;   /* lets the module cards animate to height: auto */
 }
 
-.fde     { --track: #1f4fd8; }
-.network { --track: #0b726d; }
-.devops  { --track: #bf3e17; }
-.python  { --track: #875a00; }
-.data    { --track: #a02a5b; }
+.fde     { --track: #2446c9; }
+.network { --track: #0d6b66; }
+.devops  { --track: #b23a14; }
+.python  { --track: #7d5300; }
+.data    { --track: #962653; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
@@ -121,16 +121,16 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
 .strip .first:not(:first-child) { margin-left: 4px; }
 
 .panel { background: var(--track); color: #fff; }
-.panel .strip { height: 72px; gap: 3px; cursor: pointer; }
-.panel .strip i {
+.panel .strip, .rail .strip { height: 72px; gap: 3px; cursor: pointer; }
+.panel .strip i, .rail .strip i {
   position: relative; overflow: hidden; border-radius: 3px;
   background: rgb(255 255 255 / var(--p));
   transition: flex-grow var(--slow) var(--in-out), margin var(--slow) var(--in-out), background-color var(--slow), opacity var(--fast);
 }
 .panel .strip i[data-gone] { margin-left: -3px; }
-.panel .strip:has(.on) i:not(.on) { opacity: .55; }
+.panel .strip:has(.on) i:not(.on), .rail .strip:has(.on) i:not(.on) { opacity: .55; }
 /* how much of this module is ticked */
-.panel .strip i::after {
+.panel .strip i::after, .rail .strip i::after {
   content: ""; position: absolute; inset: auto 0 0; height: 8px; background: var(--ink);
   transform: scaleX(var(--done, 0)); transform-origin: left; transition: transform var(--base) var(--out);
 }
@@ -578,7 +578,16 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 .shell .side .complete .ring path { stroke-dashoffset: 0; }
 
 .rail-col { padding: 24px; border-left: 1px solid var(--line); background: var(--mist); }
-.rail { padding: 24px; border-radius: 20px; }
+.rail { padding: 24px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--track) 22%, #fff); background: color-mix(in srgb, var(--track) 7%, #fff); color: var(--ink); }
+.rail .strip i { background: color-mix(in srgb, var(--track) var(--p), #fff); }
+.rail .primary { background: var(--track); color: #fff; }
+.rail .pace::-webkit-slider-runnable-track { background: linear-gradient(var(--track), var(--track)) 0 0 / var(--fill, 22%) 100% no-repeat, var(--line-strong); }
+.rail .pace::-moz-range-track { background: var(--line-strong); }
+.rail .pace::-moz-range-progress { background: var(--track); }
+.rail .pace::-webkit-slider-thumb { border: 2px solid var(--track); }
+.rail .pace::-moz-range-thumb { border: 2px solid var(--track); }
+.rail .pace:focus-visible::-webkit-slider-thumb { outline-color: var(--track); }
+.rail .pace:focus-visible::-moz-range-thumb { outline-color: var(--track); }
 .rail h2 { font-size: 1.0625rem; letter-spacing: 0; }
 .rail .strip { height: 56px; margin-top: 16px; }
 .rail .tally { margin-top: 12px; }

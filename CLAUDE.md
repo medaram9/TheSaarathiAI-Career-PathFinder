@@ -42,15 +42,15 @@ If you are unsure about an idea, ask: does it help someone choose a track or fin
 
 ## Style and theme, in short
 
-**Color.** White, Mist `#f4f5f7`, Ink `#15181e` and Ink soft `#555c68` carry the interface. Color only ever means "this belongs to a track".
+**Color.** White, Mist `#f2f3f5`, Ink `#101318` and Ink soft `#50566a` carry the interface. Color only ever means "this belongs to a track".
 
 | Track | Class | Color |
 |---|---|---|
-| Forward deployed engineer | `fde` | `#1f4fd8` |
-| Network engineer | `network` | `#0b726d` |
-| DevOps engineer | `devops` | `#bf3e17` |
-| Full stack Python | `python` | `#875a00` |
-| Data engineer | `data` | `#a02a5b` |
+| Forward deployed engineer | `fde` | `#2446c9` |
+| Network engineer | `network` | `#0d6b66` |
+| DevOps engineer | `devops` | `#b23a14` |
+| Full stack Python | `python` | `#7d5300` |
+| Data engineer | `data` | `#962653` |
 
 Put the class on a parent and use `var(--track)` inside. Never write a track color anywhere else.
 

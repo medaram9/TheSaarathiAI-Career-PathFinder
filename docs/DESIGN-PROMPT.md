@@ -45,26 +45,26 @@ Neutral colors carry the interface.
 
 | Name | Value | Use |
 |---|---|---|
-| Ink | `#15181E` | Headings, body text, dark buttons |
-| Ink soft | `#555C68` | Secondary text. At least 4.5:1 on white and on Mist |
-| Line | `#E1E4E9` | Card borders and dividers |
-| Line strong | `#C6CBD3` | Borders on hover, empty checkboxes |
-| Mist | `#F4F5F7` | Alternate sections, hover fill on rows |
+| Ink | `#101318` | Headings, body text, dark buttons |
+| Ink soft | `#50566A` | Secondary text. At least 4.5:1 on white and on Mist |
+| Line | `#E4E6EA` | Card borders and dividers |
+| Line strong | `#CDD1D8` | Borders on hover, empty checkboxes |
+| Mist | `#F2F3F5` | Alternate sections, hover fill on rows |
 | White | `#FFFFFF` | Page and cards |
 
 Each track owns one color. All five pass 4.5:1 with white text on top.
 
 | Track | Color | Value |
 |---|---|---|
-| Forward deployed engineer | Cobalt | `#1F4FD8` |
-| Network engineer | Teal | `#0B726D` |
-| DevOps engineer | Vermilion | `#BF3E17` |
-| Full stack Python | Bronze | `#875A00` |
-| Data engineer | Berry | `#A02A5B` |
+| Forward deployed engineer | Cobalt | `#2446C9` |
+| Network engineer | Teal | `#0D6B66` |
+| DevOps engineer | Vermilion | `#B23A14` |
+| Full stack Python | Bronze | `#7D5300` |
+| Data engineer | Berry | `#962653` |
 
 On a white surface, phases step down in strength by mixing the track color with white: 100%, 76%, 56%, 40%, 27%. On a colored surface, phases are white at 100%, 76%, 56%, 40% and 27% opacity. The order never changes, so the strip always reads from strong to light.
 
-There are no gradients anywhere. There is no second accent.
+There are no gradients anywhere. There is no second accent. The homepage planner is the one solid panel of track color. On a track page the progress panel is a 7% tint of the track with a 22% hairline, ink text and one solid track-colored button.
 
 ## 5. Type
 

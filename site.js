@@ -635,7 +635,7 @@ if (trackKey) {
     railCol.className = 'rail-col';
     railCol.setAttribute('aria-label', 'Your progress');
     const rail = document.createElement('div');
-    rail.className = 'rail panel';
+    rail.className = 'rail';   // a light tint, not a solid block: the planner is the one loud panel
     railCol.append(rail);
     const heading = Object.assign(document.createElement('h2'), { textContent: 'Your progress' });
     const pace = Object.assign(document.createElement('input'), { type: 'range', min: 2, max: 20, step: 1, className: 'pace', id: 'rail-pace' });

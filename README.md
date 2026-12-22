@@ -6,7 +6,7 @@ Five free tracks into a tech career, by TheSaarathiAI. Every module is in order,
 
 | Track | Hours | Modules | Who it is for |
 |---|---:|---:|---|
-| [Forward deployed engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/FDE-Pathfinder-By_TheSaarathiai-Preview.html) | 190 | 15 | For people who like talking to customers as much as writing code. |
+| [Forward deployed engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/FDE-Pathfinder-By_TheSaarathiai-Preview.html) | 194 | 15 | For people who like talking to customers as much as writing code. |
 | [Network engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Network-Pathfinder-By_TheSaarathiai-Preview.html) | 66 | 14 | For people who want to know why the packet never arrived. |
 | [DevOps engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/DevOps-Pathfinder-By_TheSaarathiai-Preview.html) | 35 | 10 | For people who would rather automate a job than do it twice. |
 | [Full stack Python](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Python-Pathfinder-By_TheSaarathiai-Preview.html) | 21 | 8 | For people starting from zero who want one language they know well. |
@@ -92,9 +92,9 @@ You need depth in the technical work and range with people. Most candidates only
 - [ ] Can you use systemd, cron, manage processes (ps, kill, top)?
 - [ ] Can you use Git branching, merging, rebasing, and squashing confidently?
 
-- [Linux Journey: interactive, browser-based, free](https://linuxjourney.com), 5 hours
+- [Linux Journey](https://labex.io/linuxjourney), 5 hours
 - [OverTheWire: Bandit, gamified Linux learning](https://overthewire.org/wargames/bandit/), 3 hours
-- [GitHub Skills: interactive Git and GitHub courses](https://skills.github.com), 4 hours
+- [Introduction to GitHub (GitHub Skills)](https://github.com/skills/introduction-to-github), 4 hours
 
 </details>
 
@@ -110,7 +110,7 @@ You need depth in the technical work and range with people. Most candidates only
 
 - [Prompt Engineering for Developers (DeepLearning.AI + OpenAI)](https://deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/), 2 hours
 - [Building Systems with the ChatGPT API (DeepLearning.AI)](https://deeplearning.ai/short-courses/building-systems-with-chatgpt/), 2 hours
-- [Introduction to RAG (LangChain Academy: official)](https://academy.langchain.com/courses/foundation-introduction-to-langchain-python), 3 hours
+- [Retrieval and RAG (LangChain docs)](https://docs.langchain.com/oss/python/langchain/retrieval), 3 hours
 - [Building and Evaluating Advanced RAG (DeepLearning.AI)](https://deeplearning.ai/short-courses/building-evaluating-advanced-rag/), 2 hours
 - [Knowledge Graphs for RAG: Neo4j (DeepLearning.AI)](https://deeplearning.ai/short-courses/knowledge-graphs-rag/), 2 hours
 - [Pinecone Learning Center: vector DB fundamentals](https://docs.pinecone.io/guides/get-started/overview), 3 hours
@@ -144,9 +144,9 @@ You need depth in the technical work and range with people. Most candidates only
 - [ ] Can you monitor latency and cost-per-request in a production dashboard?
 - [ ] Can you detect and fix a prompt regression after a provider model update?
 
-- [Introduction to LangSmith (LangChain Academy, official)](https://academy.langchain.com/collections), 3 hours
+- [Agent observability and evals with LangSmith (LangChain Academy)](https://academy.langchain.com/courses/intro-to-langsmith), 3 hours
 - [Evaluating and Debugging with Weights & Biases (DeepLearning.AI)](https://deeplearning.ai/short-courses/evaluating-debugging-generative-ai/), 2 hours
-- [Production-Ready AI with GCP: full free learning path (Google)](https://cloud.google.com/blog/topics/developers-practitioners/production-ready-ai-with-google-cloud-learning-path), 5 hours
+- [Generative AI evaluation labs (Google Cloud)](https://cloud.google.com/blog/topics/developers-practitioners/master-generative-ai-evaluation-from-single-prompts-to-complex-agents), 5 hours
 
 </details>
 
@@ -159,13 +159,13 @@ You need depth in the technical work and range with people. Most candidates only
 - [ ] Can you use docker-compose to run a multi-container application locally?
 - [ ] Can you debug a failed container build (inspect, logs, exec)?
 
-- [Play with Docker: browser-based labs, no install required](https://training.play-with-docker.com/), 4 hours
+- [Docker for developers, stage 1 (Play with Docker)](https://training.play-with-docker.com/dev-stage1), 4 hours
 - [Docker Full Course: freeCodeCamp (Eissa, DolfinED, 7hrs, June 2026)](https://www.freecodecamp.org/news/docker-full-course/), 7 hours
 
 </details>
 
 <details>
-<summary><strong>Cloud Fundamentals: GCP, AWS, Azure</strong> (16 hours)</summary>
+<summary><strong>Cloud Fundamentals: GCP, AWS, Azure</strong> (20 hours)</summary>
 
 - [ ] Can you create a VPC with subnets, security groups, and a load balancer?
 - [ ] Can you set up IAM roles with least-privilege policies?
@@ -174,7 +174,7 @@ You need depth in the technical work and range with people. Most candidates only
 
 - [GCP Associate Cloud Engineer learning path (Skills Boost)](https://cloudskillsboost.google/paths/11), 20 hours
 - [Claude with Google Cloud Vertex AI (Anthropic official)](https://anthropic.skilljar.com/claude-with-google-vertex), 3 hours
-- [AWS Skill Builder: 600+ free digital training courses](https://skillbuilder.aws), 15 hours
+- [AWS Cloud Practitioner Essentials (Skill Builder)](https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7), 15 hours
 - [Microsoft Learn: AZ-900 Azure Fundamentals path](https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/), 3 hours
 - [AZ-900 Azure Fundamentals Full Course: freeCodeCamp (3hrs)](https://www.youtube.com/watch?v=NKEFWyIE3MU), 3 hours
 
@@ -192,7 +192,7 @@ You need depth in the technical work and range with people. Most candidates only
 - [Kubernetes.io: official interactive tutorials](https://kubernetes.io/docs/tutorials/), 5 hours
 - [Docker & Kubernetes Fundamentals: freeCodeCamp (Guy Barrette, 6hrs hands-on)](https://www.youtube.com/watch?v=kTp5xUtcalw), 6 hours
 - [HashiCorp Learn: official Terraform tutorials](https://developer.hashicorp.com/terraform/tutorials), 2.5 hours
-- [GitHub Skills: GitHub Actions course (interactive)](https://skills.github.com), 2 hours
+- [Hello GitHub Actions (GitHub Skills)](https://github.com/skills/hello-github-actions), 2 hours
 - [Terraform Full Course: freeCodeCamp (2.5hrs)](https://www.youtube.com/watch?v=SLB_c_ayRMo), 2.5 hours
 
 </details>
@@ -227,7 +227,7 @@ You need depth in the technical work and range with people. Most candidates only
 - [Develop generative AI apps on Microsoft Foundry (MS Learn, free path)](https://learn.microsoft.com/en-us/training/paths/develop-generative-ai-apps/), 4 hours
 - [Develop AI Agents on Azure: Foundry Agent Service (MS Learn, free path)](https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure/), 4 hours
 - [AI Agent Fundamentals with Azure AI Foundry (Microsoft/Coursera, free audit)](https://www.coursera.org/learn/microsoft-ai-agent-fundamentals), 4 hours
-- [Azure AI Foundry Walkthrough: Microsoft Developer (official YouTube)](https://www.youtube.com/@MicrosoftDeveloper), 1 hour
+- [Inside Microsoft Foundry (Microsoft Developer)](https://www.youtube.com/playlist?list=PLlrxD0HtieHj61bBwrAqd5yHvwjB8s_oz), 1 hour
 
 </details>
 
@@ -241,7 +241,7 @@ You need depth in the technical work and range with people. Most candidates only
 
 - [MCP official documentation + quickstart (Anthropic)](https://modelcontextprotocol.io/introduction), 3 hours
 - [A2A: Agent2Agent Protocol (DeepLearning.AI + Google + IBM)](https://deeplearning.ai/short-courses/a2a-the-agent2agent-protocol/), 2 hours
-- [MCP Toolbox for Databases: GCP lab](https://cloud.google.com/blog/topics/developers-practitioners/production-ready-ai-with-google-cloud-learning-path), 3 hours
+- [MCP Toolbox for Databases: Python quickstart](https://mcp-toolbox.dev/documentation/getting-started/local_quickstart/), 3 hours
 - [OAuth 2.0 official guide and spec](https://oauth.net/2/), 0.25 hours
 - [OAuth 2.0 Explained: Fireship (concise, trusted)](https://www.youtube.com/watch?v=KT8ybowdyr0), 0.25 hours
 
@@ -258,8 +258,8 @@ You need depth in the technical work and range with people. Most candidates only
 - [ ] Can you explain to a customer's CTO why their AI bill was 3x higher than forecasted?
 - [ ] Do you know the 10-20-70 rule for AI project cost allocation?
 
-- [FinOps for Generative AI: AWS Skill Builder (official, 1hr)](https://skillbuilder.aws), 1 hour
-- [FinOps Fundamentals & Strategies Part 1 + Part 2: AWS Skill Builder](https://skillbuilder.aws), 2 hours
+- [FinOps for generative AI (AWS Skill Builder)](https://skillbuilder.aws/learn/734D31EWVY/aws-flash--cloud-financial-management-finops-for-genai/HK3JYVTZCB), 1 hour
+- [FinOps fundamentals and strategies, part 1 (AWS Skill Builder)](https://skillbuilder.aws/learn/YZYAV9M2UB/cloud-financial-management-finops-fundamentals--strategies-part-1/JG1XFPZQG1), 2 hours
 - [FinOps for AI Overview: FinOps Foundation (official free guide)](https://www.finops.org/wg/finops-for-ai-overview/), 2 hours
 - [How to Forecast AI Services Costs in Cloud: FinOps Foundation](https://www.finops.org/wg/how-to-forecast-ai-services-costs-in-cloud/), 1 hour
 - [Optimize LLM Costs & Streamline Processes: Coursera (free audit)](https://www.coursera.org/learn/optimize-llm-costs-and-streamline-processes), 3 hours
@@ -315,7 +315,7 @@ You need depth in the technical work and range with people. Most candidates only
 - [ ] Have you applied to FDE roles at OpenAI, Anthropic, Palantir, Google, Scale AI, Databricks?
 
 - [GitHub: writing good READMEs (official guide)](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes), 1 hour
-- [Loom: screen recording for project walkthroughs](https://www.loom.com), 30 minutes
+- [How to record your first video (Loom)](https://www.loom.com/learn/how-to-record-your-first-video), 30 minutes
 - [2026 FDE complete career guide (research-backed, free article)](https://hashnode.com/blog/a-complete-2026-guide-to-the-forward-deployed-engineer), 1 hour
 
 </details>

@@ -35,7 +35,7 @@ function checkWriting(file) {
     if (words > 25) report(file, `${words} word sentence: ${sentence.trim().slice(0, 70)}...`);
   });
 }
-[...pages, 'README.md'].forEach(checkWriting);
+[...pages, 'README.md', 'llms.txt'].forEach(checkWriting);
 
 // --- Links and ids ---------------------------------------------------------
 
@@ -87,6 +87,9 @@ tracks.forEach(file => {
   });
   const row = read('README.md').split('\n').find(line => line.startsWith('| [') && line.includes(file));
   same('README hours', row.split('|')[2].trim(), total);
+  const llms = read('llms.txt').split('\n').find(line => line.includes(`/${file})`));
+  same('llms.txt hours', llms?.match(/: (\d+) hours/)?.[1], total);
+  same('llms.txt modules', llms?.match(/hours, (\d+) modules/)?.[1], new Set(all(html, /data-module="(m\d+)/g)).size);   // m1a, m1b and m1c count as module 1
 });
 
 // --- Style -----------------------------------------------------------------

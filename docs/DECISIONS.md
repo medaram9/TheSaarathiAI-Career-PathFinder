@@ -49,6 +49,7 @@ see `.github/CODEOWNERS`).
 | 26 | 2026-12-21 | Add `llms.txt` in the llmstxt.org format | An agent had to parse six HTML pages to learn what the site is. | Served with status 200 by a local server. |
 | 27 | 2026-12-21 | `check.js` checks the hours and module counts in `llms.txt` | A copied number drifts. | Armed run with a long dash, 60 hours and 13 modules on the Network line: all three reported. |
 | 29 | 2026-12-22 | FDE Module 7 is 20 hours, not 16, and says to pick one cloud | Its links are one path per cloud. The GCP path alone is 20 hours, so 16 could not be finished. The FDE total becomes 194. | Resources listed: 20 + 3 + 3 + 3 hours plus AWS, as alternatives. |
+| 30 | 2026-12-22 | Add FDE Module 16, "Deploying in the Customer's Environment", in phase 4 | A forward deployed engineer often has to run the system inside the customer's estate. The track covered discovery (m12), security (m15) and cloud (m7), but not private networking, workload identity, security questionnaires or self-hosted models. | 9 hours, 5 resources, each opened: Private Service Connect, GKE workload identity, vLLM Docker, CSA CAIQ v4.1, SRE Workbook on-call. FDE total 203 hours, 16 modules. |
 
 ## Settled on 2026-12-21
 

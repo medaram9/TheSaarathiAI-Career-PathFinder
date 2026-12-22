@@ -113,7 +113,7 @@ All content lives in the HTML. If the script fails, every module and link must s
 - The homepage example is a copy of Network module `m2`. Change both together.
 - On the homepage, `site.js` moves the track cards into a left pane and the example and about sections into a right pane, from 1100 px up. The rules are under `.home` in `site.css`.
 - The planner reads the JSON in `<script id="tracks-data">` near the end of `index.html`.
-- The planner strip holds 17 pieces. If a track goes over 17 modules, add empty `<i>` pieces to it.
+- The planner strip holds 18 pieces, the length of the longest track. If a track goes over 18 modules, add empty `<i>` pieces to it.
 - `view-transition-name` links a card to its page header. The names must match, and each may appear only once on a page.
 
 ## How to make changes

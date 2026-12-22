@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Forward deployed engineer: a free 194 hour track</title>
+  <title>Forward deployed engineer: a free 203 hour track</title>
   <meta name="description" content="Join a customer’s team and get their AI system running in production.">
   <link rel="icon" href="icon.svg">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,7 @@
     <div class="wrap">
       <h1 style="view-transition-name: title-fde; width: fit-content">Forward deployed engineer</h1>
       <p class="lead">Join a customer’s team and get their AI system running in production.</p>
-      <p class="plan" data-hours="194">194 hours in 15 modules.</p>
+      <p class="plan" data-hours="203">203 hours in 16 modules.</p>
       <div class="actions">
         <a class="button primary start" href="#m1a"><span>Start with Python Fundamentals</span><svg class="down" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="button secondary" href="#level">Skip what I know</a>
@@ -46,6 +46,7 @@
         <i class="p4" style="--h: 9" data-module="m11" data-name="MCP, A2A and Enterprise Integration" data-hours="9 hours"></i>
         <i class="p4" style="--h: 8" data-module="m14" data-name="AI Cost Management: FinOps for LLM Deployments" data-hours="8 hours"></i>
         <i class="p4" style="--h: 10" data-module="m15" data-name="AI Security: OWASP LLM Top 10, Prompt Injection, MCP Security" data-hours="10 hours"></i>
+        <i class="p4" style="--h: 9" data-module="m16" data-name="Deploying in the Customer's Environment: Private Networking, Identity, Compliance, Self-Hosted Models" data-hours="9 hours"></i>
         <i class="p5 first" style="--h: 15" data-module="m12" data-name="FDE Execution: Discovery, Design, Delivery" data-hours="15 hours"></i>
         <i class="p5" style="--h: 5" data-module="m13" data-name="Portfolio Strategy: GitHub and LinkedIn" data-hours="5 hours"></i>
       </div>
@@ -338,7 +339,7 @@
         </div>
 
         <div class="phase" id="phase-4">
-          <div class="phase-head"><h3>Production</h3><span class="soft small">54 hours</span></div>
+          <div class="phase-head"><h3>Production</h3><span class="soft small">63 hours</span></div>
           <details class="module" id="m9">
             <summary>
               <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
@@ -499,6 +500,29 @@
                   <li>Write a one page report for a security team</li>
                 </ul>
               </div>
+            </div>
+          </details>
+          <details class="module" id="m16">
+            <summary>
+              <svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle class="arc" cx="14" cy="14" r="12" pathLength="100"/><path d="M9 14.5l3.5 3.5L19 11"/></svg>
+              <span class="title" data-short="Customer Environment">Deploying in the Customer's Environment: Private Networking, Identity, Compliance, Self-Hosted Models</span>
+              <span class="hours">9 hours</span>
+              <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="inside">
+              <h4>Tick what you can already do</h4>
+              <label class="check"><input type="checkbox" id="m16-1"><span>Can you expose your AI service to a customer's VPC over Private Service Connect or PrivateLink, with no public IP?</span></label>
+              <label class="check"><input type="checkbox" id="m16-2"><span>Can you give a pod access to cloud APIs through workload identity, with no service account key file?</span></label>
+              <label class="check"><input type="checkbox" id="m16-3"><span>Can you answer a vendor security questionnaire and point each answer at real evidence?</span></label>
+              <label class="check"><input type="checkbox" id="m16-4"><span>Can you run an open model with vLLM in a container and hand over a runbook the customer's team can follow?</span></label>
+              <h4>Free resources</h4>
+              <ul class="resources">
+                <li><a href="https://docs.cloud.google.com/vpc/docs/private-service-connect"><span><b>Private Service Connect overview (Google Cloud)</b><small>docs.cloud.google.com, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity"><span><b>Workload Identity Federation for GKE (Google Cloud)</b><small>docs.cloud.google.com, 1.5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://docs.vllm.ai/en/latest/deployment/docker.html"><span><b>vLLM: Using Docker</b><small>docs.vllm.ai, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://cloudsecurityalliance.org/artifacts/star-level-1-security-questionnaire-caiq-v4"><span><b>STAR Level 1 Security Questionnaire, CAIQ v4.1 (Cloud Security Alliance)</b><small>cloudsecurityalliance.org, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://sre.google/workbook/on-call/"><span><b>Google SRE Workbook, Chapter 8: On-Call</b><small>sre.google, 1.5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
             </div>
           </details>
         </div>

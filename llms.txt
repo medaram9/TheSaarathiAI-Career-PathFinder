@@ -8,7 +8,7 @@ Each track is drawn as a time strip. It is one bar cut into modules, and the wid
 
 ## Tracks
 
-- [Forward deployed engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/FDE-Pathfinder-By_TheSaarathiai-Preview.html): 194 hours, 15 modules. Python, APIs and SQL, then LLMs, RAG, agents and evals, then cloud, containers and AI platforms.
+- [Forward deployed engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/FDE-Pathfinder-By_TheSaarathiai-Preview.html): 203 hours, 16 modules. Python, APIs and SQL, then LLMs, RAG, agents and evals, then cloud, containers and AI platforms.
 - [Network engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Network-Pathfinder-By_TheSaarathiai-Preview.html): 66 hours, 14 modules. Addressing and protocols, routing and switching, firewalls and load balancers, then cloud networking and automation.
 - [DevOps engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/DevOps-Pathfinder-By_TheSaarathiai-Preview.html): 35 hours, 10 modules. Linux and Git, cloud and CI/CD, containers and infrastructure as code, then monitoring.
 - [Full stack Python](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Python-Pathfinder-By_TheSaarathiai-Preview.html): 21 hours, 8 modules. Basics, functions and classes, modules and errors, then decorators, generators and real applications.

@@ -6,7 +6,7 @@ Five free tracks into a tech career, by TheSaarathiAI. Every module is in order,
 
 | Track | Hours | Modules | Who it is for |
 |---|---:|---:|---|
-| [Forward deployed engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/FDE-Pathfinder-By_TheSaarathiai-Preview.html) | 194 | 15 | For people who like talking to customers as much as writing code. |
+| [Forward deployed engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/FDE-Pathfinder-By_TheSaarathiai-Preview.html) | 203 | 16 | For people who like talking to customers as much as writing code. |
 | [Network engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Network-Pathfinder-By_TheSaarathiai-Preview.html) | 66 | 14 | For people who want to know why the packet never arrived. |
 | [DevOps engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/DevOps-Pathfinder-By_TheSaarathiai-Preview.html) | 35 | 10 | For people who would rather automate a job than do it twice. |
 | [Full stack Python](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Python-Pathfinder-By_TheSaarathiai-Preview.html) | 21 | 8 | For people starting from zero who want one language they know well. |
@@ -285,6 +285,22 @@ You need depth in the technical work and range with people. Most candidates only
 - [AI/ML Free Resources for Security and Prompt Injection: GitHub (curated)](https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection), 3 hours
 - [Google SAIF: Secure AI Framework (official Google)](https://safety.google/cybersecurity-advancements/saif/), 1 hour
 - [Generative AI and LLM Security: Coursera/Edureka (free audit)](https://www.coursera.org/learn/generative-ai-llm-security), 3 hours
+
+</details>
+
+<details>
+<summary><strong>Deploying in the Customer's Environment: Private Networking, Identity, Compliance, Self-Hosted Models</strong> (9 hours)</summary>
+
+- [ ] Can you expose your AI service to a customer's VPC over Private Service Connect or PrivateLink, with no public IP?
+- [ ] Can you give a pod access to cloud APIs through workload identity, with no service account key file?
+- [ ] Can you answer a vendor security questionnaire and point each answer at real evidence?
+- [ ] Can you run an open model with vLLM in a container and hand over a runbook the customer's team can follow?
+
+- [Private Service Connect overview (Google Cloud)](https://docs.cloud.google.com/vpc/docs/private-service-connect), 2 hours
+- [Workload Identity Federation for GKE (Google Cloud)](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity), 1.5 hours
+- [vLLM: Using Docker](https://docs.vllm.ai/en/latest/deployment/docker.html), 2 hours
+- [STAR Level 1 Security Questionnaire, CAIQ v4.1 (Cloud Security Alliance)](https://cloudsecurityalliance.org/artifacts/star-level-1-security-questionnaire-caiq-v4), 2 hours
+- [Google SRE Workbook, Chapter 8: On-Call](https://sre.google/workbook/on-call/), 1.5 hours
 
 </details>
 

@@ -1,0 +1,51 @@
+/* Tokens: the typeface, colors, motion timings and shadows. Change a value here, never at a use.
+   Owns the six track colors: put the track class on a parent and use var(--track) inside.
+   Every stylesheet below reads these. Update docs/DESIGN-PROMPT.md in the same commit. */
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+/* Registered so the panel color can animate between tracks. */
+@property --track { syntax: "<color>"; inherits: true; initial-value: #3267ab; }
+
+:root {
+  /* Warm paper and sumi ink (docs/DECISIONS.md row 77). Paper is the page; surface is a card on it. */
+  --paper: #faf8f4;
+  --surface: #ffffff;
+  --ink: #1c1b19;
+  --ink-soft: #57544d;
+  --ink-hover: #34322e;
+  --line: #e6e2da;
+  --line-strong: #cbc5b9;
+  --control: #8d887d;   /* checkbox and week-square borders: 3:1 or better on paper, surface and mist */
+  --mist: #f1eee8;
+  --shadow: 28 27 25;   /* ink as RGB, for shadow tints */
+
+  --fast: 120ms;
+  --base: 220ms;
+  --slow: 420ms;
+  --out: cubic-bezier(.2, .8, .2, 1);
+  --in-out: cubic-bezier(.6, 0, .2, 1);
+  --in: cubic-bezier(.4, 0, 1, 1);   /* speeds up as it leaves: the top bar stepping aside */
+
+  --raised: 0 1px 2px rgb(var(--shadow) / .06), 0 12px 28px -10px rgb(var(--shadow) / .16);
+  --floating: 0 2px 6px rgb(var(--shadow) / .12), 0 18px 40px -12px rgb(var(--shadow) / .32);
+
+  /* 62 characters a line. Mona Sans prose averages about 0.7ch a character, so 62ch would allow about 78. */
+  --measure: 42ch;
+
+  interpolate-size: allow-keywords;   /* lets the module cards animate to height: auto */
+}
+
+/* Muted traditional dye colors, each at a planned lightness so all six stay apart for color-blind readers. */
+.fde     { --track: #3267ab; }   /* gunjo blue */
+.network { --track: #1a6e6f; }   /* nando teal */
+.devops  { --track: #863f2c; }   /* bengara red */
+.python  { --track: #8a5e0f; }   /* odo ochre */
+.data    { --track: #72233c; }   /* jaju plum */
+.ml      { --track: #4a4074; }   /* edo purple */

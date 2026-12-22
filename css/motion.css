@@ -1,0 +1,84 @@
+/* Hover and motion. Hover only where there is a real pointer. Every move answers "what changed?"
+   or "where did that go?", and reduced motion removes it. Also the page change animation:
+   the card title becomes the page title, and the small strip becomes the big one. */
+
+/* ---------- Hover, only where there is a real pointer ---------- */
+
+@media (hover: hover) {
+  .foot a:hover, .quiet:hover { text-decoration: underline; }   /* the top bar has its own hover */
+  .primary:hover { background: var(--ink-hover); }
+  .panel .primary:hover { background: #e9ebef; }
+  .panel .secondary:hover { border-color: #fff; background: rgb(255 255 255 / .1); }
+  .button:hover .right { transform: translateX(3px); }
+  .button:hover .down { transform: translateY(3px); }
+  .card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+  .card:hover::before { opacity: 1; }
+  .card:hover .strip i { transform: none; }
+  .module:hover { border-color: var(--line-strong); }
+  .module summary:hover { background: var(--mist); }
+  .check:hover input:not(:checked) { border-color: var(--track); }
+  .resources a:hover { background: var(--mist); }
+  .resources a:hover svg { transform: translate(2px, -2px); color: var(--ink); }
+  .side li a:hover, .choice label:hover { color: var(--ink); }
+  .toast button:hover { background: var(--ink-hover); }
+  .next:hover svg { transform: translateX(6px); }
+}
+.card:active { transform: none; transition-duration: 0ms, var(--fast); }
+
+/* ---------- Motion ----------
+   Every move answers "what changed?" or "where did that go?", and reduced motion removes it. */
+
+/* A module's parts arrive in reading order when it opens (js/ui.js reveal). */
+.reveal > * { animation: rise var(--base) var(--out) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+/* Moving between views slides the center pane the way you went. */
+.shell main { view-transition-name: view; }
+html[data-dir="next"]::view-transition-old(view) { animation: 160ms var(--in-out) both out-left; }
+html[data-dir="next"]::view-transition-new(view) { animation: 220ms var(--out) both in-right; }
+html[data-dir="prev"]::view-transition-old(view) { animation: 160ms var(--in-out) both out-right; }
+html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) both in-left; }
+@keyframes out-left { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes in-right { from { opacity: 0; transform: translateX(24px); } }
+@keyframes out-right { to { opacity: 0; transform: translateX(24px); } }
+@keyframes in-left { from { opacity: 0; transform: translateX(-24px); } }
+
+/* Scroll effects. Each one says something about where you are, none plays for decoration.
+   They need scroll timelines; a browser without them simply skips the lot. */
+@supports (animation-timeline: scroll()) {
+  /* The center pane's scroll drives the reading line. */
+  body { timeline-scope: --pane; }
+  .shell main { scroll-timeline: --pane block; }
+  /* How far through this view you are: a line in the track color under the top bar. */
+  .shell .top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2px; background: var(--track); transform-origin: left; animation: read linear both; animation-timeline: --pane; }
+  @keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  /* The open module's title stays in view, with a soft edge once text slides under it. */
+  .shell .module.current > summary { position: sticky; top: 0; z-index: 2; background: var(--surface); animation: stuck linear both; animation-timeline: --pane; animation-range: 64px 120px; }
+  @keyframes stuck { to { box-shadow: 0 10px 16px -14px rgb(var(--shadow) / .4); } }
+  /* Touch screens have no hover, so a card's strip rises as the card reaches mid screen, as it does on hover. */
+  @media (hover: none) {
+    .card .strip i { animation: lift linear both; animation-timeline: view(); animation-range: entry 40% cover 45%; }
+    @keyframes lift { to { transform: scaleY(1); } }
+  }
+}
+
+/* Between pages the top bar stays still while the page under it changes. */
+
+/* An info note drops in from its button. */
+.info-pop { transition: opacity var(--fast) var(--out), transform var(--fast) var(--out), overlay var(--fast) allow-discrete, display var(--fast) allow-discrete; }
+.info-pop:not(:popover-open) { opacity: 0; transform: translateY(-4px); }
+@starting-style { .info-pop:popover-open { opacity: 0; transform: translateY(-4px); } }
+
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+::view-transition-old(root) { animation-duration: 120ms; }
+::view-transition-new(root) { animation-duration: 220ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shell .top, .shell .top::after, .shell .module.current > summary, .card .strip i { animation: none; }
+  .reveal > * { animation: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, *::details-content { transition-property: color, background-color, border-color, opacity !important; }
+  .card:hover, .button:active, .check:active input { transform: none; }
+  @view-transition { navigation: none; }
+}

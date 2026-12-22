@@ -1,0 +1,56 @@
+/* Small screens: the long track page, the homepage and the cards under 1000 and 760 px.
+   The app screen's own breakpoints are in css/app-screen.css, the top bar's in css/top-bar.css. */
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1000px) {
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .side { top: 57px; z-index: 5; padding: 0; margin: 0 -32px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .side ul { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; border: 0; padding: 0 32px; }
+  .side li { flex: none; }
+  .side li a { padding: 8px 0; border-bottom: 2px solid transparent; }
+  .side li a[aria-current] { border-color: var(--track); }
+  .side .bar, .side .tally { display: none; }
+  .block { padding-top: 72px; scroll-margin-top: -40px; }
+  html { scroll-padding-top: 120px; }
+  .cards .card, .cards .card:nth-child(-n+2) { grid-column: span 3; }
+  .cards .card:last-child { grid-column: span 6; }
+  .example { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .answer { gap: 32px; }
+  .legend { min-height: 54px; }
+}
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; }
+  .section { padding: 72px 0; }
+  .lead { font-size: 1.125rem; }
+  .side { top: 102px; margin: 0 -20px; }   /* under the two-row phone bar */
+  html { scroll-padding-top: 175px; }
+  .side ul { padding: 0 20px; }
+
+  .hero { padding: 32px 0 72px; }
+  .planner { margin: 32px -20px 0; padding: 20px 20px 32px; border-radius: 0; }
+  .tabs { margin: 0 -20px 20px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .panel .strip { height: 56px; gap: 2px; }
+  .panel .strip i[data-gone] { margin-left: -2px; }
+  .legend { gap: 4px 16px; min-height: 80px; }
+  .answer { grid-template-columns: minmax(0, 1fr); margin-top: 20px; padding-top: 24px; }
+
+  .cards .card, .cards .card:nth-child(n) { grid-column: 1 / -1; }
+  .cards { margin-top: 32px; gap: 12px; }
+  .about, .pair, .projects { grid-template-columns: minmax(0, 1fr); }
+  .about, .pair { gap: 40px; }
+
+  .track-top { padding: 40px 0 32px; }
+  .actions { flex-direction: column; margin-bottom: 48px; }
+  .module summary { gap: 12px; padding: 12px 16px; }
+  .inside { padding: 8px 16px 20px; }
+  .level { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .level fieldset { flex-direction: column; align-items: stretch; gap: 8px; padding: 14px 0; }
+  .choice { grid-template-columns: repeat(3, 1fr); }
+  .choice::before { width: calc((100% - 6px) / 3); }
+  .choice:has(label:nth-child(2) :checked)::before { transform: translateX(100%); }
+  .choice:has(label:nth-child(3) :checked)::before { transform: translateX(200%); }
+  .advice { position: static; min-height: 0; }
+  .advice-note { font-size: 1.1875rem; }
+}

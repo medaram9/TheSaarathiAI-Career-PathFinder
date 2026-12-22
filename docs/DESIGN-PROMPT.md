@@ -220,7 +220,7 @@ As skills are ticked, a thin dark line fills along the bottom of the matching pi
 
 **Skill check.** Each row has a skill and three choices: New, Some, Solid. The choices are one joined control with a white thumb that slides to the answer. Results appear in a panel beside the list and stay in view as you scroll. Before the first answer, the panel says what will appear there. Every result is a link that opens the right module.
 
-**Skills, interview and projects.** These are for reading. Give them space, short lines and no effects. The interview note is set larger than body text, because it is the advice people come back for.
+**Skills, interview, projects and getting in.** These are for reading. Give them space, short lines and no effects. The interview note is set larger than body text, because it is the advice people come back for.
 
 **Next track.** End the page with a link to another track. A page should never end in a dead end.
 
@@ -300,6 +300,7 @@ These are hard rules. Break one and the work goes back.
 - Skills title: "What the job asks for"
 - Interview title: "What the interview is like"
 - Projects title: "Four projects to show for it"
+- Getting in title: "How people get in". Two lists: "Roles people move from" and "Job titles to search", then one "Before you apply" tip. Plain advice only, no numbers or claims.
 - When every skill is ticked: "Every skill ticked. Time to apply."
 
 ## 16. Check before you ship

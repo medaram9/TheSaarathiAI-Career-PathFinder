@@ -93,6 +93,7 @@ These rules cover pages, the README, commit messages and pull requests.
 | `site.css` | All styling. Tokens are at the top |
 | `site.js` | Planner, saved progress, skill check, side navigation |
 | `check.js` | Checks the writing rules and that all hours agree |
+| `llms.txt` | A short map of the site for AI agents: tracks, hours, page parts and tech stack |
 | `docs/DESIGN-PROMPT.md` | The full design spec |
 | `fonts/`, `icon.svg` | Typeface, its license and the site icon |
 
@@ -138,6 +139,7 @@ In `index.html`:
 Elsewhere:
 1. The "Another track" link on the page before it. The order is forward deployed, Network, DevOps, Python, Data, then back to the start.
 2. The table in `README.md`.
+3. The track line in `llms.txt`.
 
 Then run `node check.js`. It finds most mismatches, but not the planner's starting HTML.
 
@@ -147,7 +149,7 @@ Then run `node check.js`. It finds most mismatches, but not the planner's starti
 2. Give it and its checkboxes new ids.
 3. Add a strip piece with the right phase class, `p1` to `p5`. The first piece in each phase also has the class `first`.
 4. Add it to the card strip and to the JSON in `index.html`.
-5. Update `data-skills` on the card, and the module count on the card, in the `plan` line and in the README.
+5. Update `data-skills` on the card, and the module count on the card, in the `plan` line, in the README and in `llms.txt`.
 6. Follow every step in "Change the hours of a module".
 
 ### Change a color, size or timing
@@ -191,6 +193,6 @@ The owner has not confirmed these yet. Do not treat them as settled.
 - Forward deployed shows 190 hours, which is the sum of its modules. The old site said 168.
 - The homepage names Naresh Medaram and Akhila Kambhatla, taken from the Git history.
 - The Network page says "14 years of running production networks", carried over from the old site.
-- Most Network links open a homepage or a channel, not a specific lesson. Better links are welcome.
+- A few links still open a homepage on purpose, because the site is the tool itself: GNS3, EVE-NG, Batfish, Subnetting Practice, Play with Docker, dbt Learn, Datadog Learning Center and Automate the Boring Stuff.
 - `FDE-Pathfinder-OnePager_By_TheSaarathiai.png` still has the old design and the old hours.
 - Nothing has been tested in Safari or on a real phone.

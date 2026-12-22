@@ -191,6 +191,6 @@ The owner has not confirmed these yet. Do not treat them as settled.
 - Forward deployed shows 190 hours, which is the sum of its modules. The old site said 168.
 - The homepage names Naresh Medaram and Akhila Kambhatla, taken from the Git history.
 - The Network page says "14 years of running production networks", carried over from the old site.
-- Most Network links open a homepage or a channel, not a specific lesson. Better links are welcome.
+- A few links still open a homepage on purpose, because the site is the tool itself: GNS3, EVE-NG, Batfish, Subnetting Practice, Play with Docker, dbt Learn, Datadog Learning Center and Automate the Boring Stuff.
 - `FDE-Pathfinder-OnePager_By_TheSaarathiai.png` still has the old design and the old hours.
 - Nothing has been tested in Safari or on a real phone.

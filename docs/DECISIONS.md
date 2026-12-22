@@ -39,7 +39,7 @@ see `.github/CODEOWNERS`).
 | # | Date | Decision | Why | Evidence |
 |---|---|---|---|---|
 | 18 | 2026-12-21 | The FDE track shows 190 hours, not 168 | 190 is the sum of its module hours. The gap is old: at commit `babbb59` the header said 150 while the modules summed to 172. | `check.js` compares every total with the module data. |
-| 19 | 2026-12-21 | FDE is 15 modules, not 17 | Modules 1a, 1b and 1c are parts of Module 1. | `check.js` counts `m1a`, `m1b` and `m1c` as one. |
+| 19 | 2026-12-21 | FDE is 15 modules, not 17. Row 30 makes it 16 | Modules 1a, 1b and 1c are parts of Module 1. | `check.js` counts `m1a`, `m1b` and `m1c` as one. |
 | 20 | 2026-12-21 | A link opens the lesson its text names, not a homepage or a channel | The text promised a course and the link opened a front page. | Before: 66 of 189 links generic and 2 dead. After: 0 dead and 8 homepages kept on purpose. |
 | 21 | 2026-12-21 | Keep 8 homepages: GNS3, EVE-NG, Batfish, Subnetting Practice, Play with Docker, dbt Learn, Datadog Learning Center, Automate the Boring Stuff | The site itself is the tool or the free course catalog. | |
 | 22 | 2026-12-21 | Change the provider when the original has no free page on the topic | NetworkChuck has no videos on VLANs, NAT or VPNs, so those links go to Jeremy's IT Lab. KodeKloud has no free Jenkins course, so the link goes to its free course notes. | Every new URL fetched, YouTube title and channel confirmed through oEmbed. |
@@ -49,7 +49,7 @@ see `.github/CODEOWNERS`).
 | 26 | 2026-12-21 | Add `llms.txt` in the llmstxt.org format | An agent had to parse six HTML pages to learn what the site is. | Served with status 200 by a local server. |
 | 27 | 2026-12-21 | `check.js` checks the hours and module counts in `llms.txt` | A copied number drifts. | Armed run with a long dash, 60 hours and 13 modules on the Network line: all three reported. |
 | 29 | 2026-12-22 | FDE Module 7 is 20 hours, not 16, and says to pick one cloud | Its links are one path per cloud. The GCP path alone is 20 hours, so 16 could not be finished. The FDE total becomes 194. | Resources listed: 20 + 3 + 3 + 3 hours plus AWS, as alternatives. |
-| 30 | 2026-12-22 | Add FDE Module 16, "Deploying in the Customer's Environment", in phase 4 | A forward deployed engineer often has to run the system inside the customer's estate. The track covered discovery (m12), security (m15) and cloud (m7), but not private networking, workload identity, security questionnaires or self-hosted models. | 9 hours, 5 resources, each opened: Private Service Connect, GKE workload identity, vLLM Docker, CSA CAIQ v4.1, SRE Workbook on-call. FDE total 203 hours, 16 modules. |
+| 30 | 2026-12-22 | Add FDE Module 16, "Deploying in the customer's environment", in phase 4 | A forward deployed engineer often has to run the system inside the customer's estate. The track covered discovery (m12), security (m15) and cloud (m7), but not private networking, workload identity, security questionnaires or self-hosted models. | 9 hours, 5 resources, each opened: Private Service Connect, GKE workload identity, vLLM Docker, CSA CAIQ v4.1, SRE Workbook on-call. FDE total 203 hours, 16 modules. |
 | 31 | 2026-12-22 | Every module opens with a reading note and ends with a study checklist | Owner asked for more to read and understand, and a checklist. The skill ticks say what you can do; nothing said what the topic is or in what order to study it. | 62 modules and the homepage example, all with both. node check.js holds the new text to the writing rules. |
 | 32 | 2026-12-22 | Checklist ticks are saved with skill ticks but never counted as skills | A study step is not a skill. Counting it would change "12 of 64 skills" and the rings. Sharing the saved object means Clear and Undo cover both with no new code. | Ticking a step: tally stays 0 of 64, ring stays 0, Clear shows, reload keeps it, Clear unticks it. |
 | 33 | 2026-12-22 | The homepage goes back to one page with one scrollbar. Replaces the homepage part of row 10, and row 16 | A full UI check found the three homepage panes hid 900 px of cards and 1,090 px of the example, and put the footer mid page on phones. | Footer last at 1024, 1180 and 390 px. The planner button stays inside the panel for all five tracks at 1024 and 1180 px. |
@@ -67,6 +67,7 @@ see `.github/CODEOWNERS`).
 | 45 | 2026-12-22 | TheSaarathiAI leads the brand; Career Pathfinder sits under it | Owner: TheSaarathiAI is the main title. The repo name and the GitHub account agree. | All six pages, page titles, README and llms.txt headings. |
 | 46 | 2026-12-22 | Each track has one icon, drawn in its own color: a rocket, linked nodes, an infinity loop, braces, a database | Owner asked for icons on the track names. Color already means track; the shape now says which track without reading. | Top bar switch, drawer, homepage cards and the overview title. No tinted tiles. |
 | 47 | 2026-12-22 | One sentence about issues becomes three actions, each with its own GitHub issue form or guide | Owner asked for separate lines. "Open an issue" left people to work out what to write; a form asks for the track, module and link, which is all a fix needs. | Two issue forms, CONTRIBUTING.md, homepage, every footer and the README. |
+| 48 | 2026-12-22 | A full copy edit: sentence case titles, no serial comma, US spelling, vendor product names, and 37 technical fixes | Owner asked for a book editor's check of every text and format. docs/STYLE.md holds the rules so new text matches. | 600 edits, each applied only where its original text occurred once: 600 of 600. node check.js exits 0; the hour sync is unchanged. |
 
 ## Settled on 2026-12-21
 
@@ -75,7 +76,7 @@ too, because medaram9 maintains the repo.
 
 | Item | Answer |
 |---|---|
-| FDE shows 190 hours | Yes. It became 194 on 2026-12-22, see row 29 |
+| FDE shows 190 hours | Yes. It became 194 on 2026-12-22 (row 29), then 203 (row 30) |
 | The homepage names Naresh Medaram and Akhila Kambhatla | Yes, keep the names |
 | The Network page says "14 years of running production networks" | Yes, keep the line |
 | Push the local branches and open the PRs | Yes |

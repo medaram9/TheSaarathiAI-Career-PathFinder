@@ -98,6 +98,7 @@ These rules cover pages, the README, commit messages and pull requests.
 | `docs/DECISIONS.md` | Every design and content choice, with the reason and the number behind it. Read a row before undoing it |
 | `docs/AUDIT.md` | The last site audit: each finding and where it stands |
 | `docs/FEATURES.md` | Every feature and HTML field: where it lives, what it saves, what happens without the script |
+| `docs/STYLE.md` | The text style: case, commas, numbers, spelling, product names |
 | `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/` | How people report a dead link, suggest a better course or send a pull request |
 | `docs/prompts/site-audit.md` | The prompt that runs that audit again |
 | `fonts/`, `icon.svg` | Typeface, its license and the site icon |
@@ -199,7 +200,7 @@ If you can't do one of these, say so. Never report a check you didn't run.
 
 SathishKumarAI said yes to the first three on 2026-12-21 (`docs/DECISIONS.md`, "Settled"). medaram9 has not confirmed them yet, so they stay listed.
 
-- Forward deployed shows 190 hours, which is the sum of its modules. The old site said 168.
+- Forward deployed shows 203 hours, which is the sum of its modules. The old site said 168.
 - The homepage names Naresh Medaram and Akhila Kambhatla, taken from the Git history.
 - The Network page says "14 years of running production networks", carried over from the old site.
 - A few links still open a homepage on purpose, because the site is the tool itself: GNS3, EVE-NG, Batfish, Subnetting Practice, Play with Docker, dbt Learn, Datadog Learning Center and Automate the Boring Stuff.

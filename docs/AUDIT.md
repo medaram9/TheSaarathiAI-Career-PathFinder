@@ -1,6 +1,6 @@
 # Site audit, December 2026
 
-An agent ran `docs/prompts/site-audit.md` on 2026-12-21 and found 23 issues: 3 high, 10 medium, 10
+An agent ran `docs/prompts/site-audit.md` on 2026-12-21 and found 24 issues: 3 high, 10 medium, 11
 low. It audited commit `90c0afa` (main after PR #3), so some findings were already fixed on later
 branches. Each row says where it stands now. Rerun the prompt after a large change.
 

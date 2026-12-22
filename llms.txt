@@ -17,7 +17,7 @@ Each track is drawn as a time strip. It is one bar cut into modules, and the wid
 ## What a track page holds
 
 - A header with the track, its hours, a finish date and the time strip.
-- Modules grouped by phase. Each module has its hours, skills to tick and free resource links.
+- Modules grouped by phase. Each module has its hours, a reading note, skills to tick, free resource links and a study checklist.
 - A skill check that shows which modules to skip.
 - What the job asks for, what the interview is like, four portfolio projects and how people get in.
 

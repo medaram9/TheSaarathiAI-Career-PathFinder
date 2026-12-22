@@ -191,12 +191,14 @@ if (trackKey) {
   saved.ticks ??= {};
   saved.levels ??= {};
   const save = () => memory.write(trackKey, saved);
-  const boxes = $$('.check input');
+  // Skills count toward progress. Study steps (.step) are saved the same way but are not skills.
+  const boxes = $$('.check:not(.step) input');
+  const steps = $$('.step input');
   const strip = $('.track-top .strip');
 
   function showProgress() {
     modules.forEach(module => {
-      const all = $$('.check input', module);
+      const all = $$('.check:not(.step) input', module);
       const done = all.filter(box => box.checked).length / all.length;
       module.style.setProperty('--done', done);
       module.classList.toggle('complete', done === 1);
@@ -207,20 +209,21 @@ if (trackKey) {
     if (!tally) return;
     const count = boxes.filter(box => box.checked).length;
     tally.textContent = count === boxes.length ? 'Every skill ticked. Time to apply.' : `${count} of ${boxes.length} skills ticked`;
-    $('.clear').hidden = count === 0;
+    $('.clear').hidden = count === 0 && !steps.some(box => box.checked);
 
-    const next = modules.find(module => !module.classList.contains('complete')) ?? modules[0];
+    const next = modules.find(module => !module.classList.contains('complete'));
     const start = $('.start');
-    start.href = '#' + next.id;
-    $('span', start).textContent = (count ? 'Continue with ' : 'Start with ') + $('.title', next).dataset.short;
+    start.href = next ? '#' + next.id : '#projects';
+    $('span', start).textContent = next ? (count ? 'Continue with ' : 'Start with ') + $('.title', next).dataset.short : 'See the projects';
+    document.dispatchEvent(new CustomEvent('progress', { detail: { count, total: boxes.length } }));
   }
 
   function applySaved() {
-    boxes.forEach(box => { box.checked = Boolean(saved.ticks[box.id]); });
+    [...boxes, ...steps].forEach(box => { box.checked = Boolean(saved.ticks[box.id]); });
     showProgress();
   }
 
-  boxes.forEach(box => box.addEventListener('change', () => {
+  [...boxes, ...steps].forEach(box => box.addEventListener('change', () => {
     if (box.checked) saved.ticks[box.id] = 1;
     else delete saved.ticks[box.id];
     save();
@@ -249,9 +252,11 @@ if (trackKey) {
 
   // --- Track page: finding a module ----------------------------------------
 
+  let showView = null;   // set by the one view layout below
   function openModule(id) {
     const module = document.getElementById(id);
     if (!module?.matches('.module')) return false;
+    if (showView) return showView(id, true);
     module.open = true;
     module.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
     return true;
@@ -318,16 +323,248 @@ if (trackKey) {
     showAdvice();
   }
 
-  // --- Track page: side navigation and plan --------------------------------
+  // --- Track page: plan ------------------------------------------------------
 
   const plan = $('.plan');
-  if (plan) {
+  const planText = plan?.textContent;
+  function showPlan() {
+    if (!plan) return;
     const pace = memory.read('pace', 6);
-    const weeks = weeksFor(Number(plan.dataset.hours), pace);
-    plan.textContent += ` At ${pace} hours a week, you’d finish by ${finishDate(weeks)}.`;
+    const date = Object.assign(document.createElement('span'), { className: 'plan-date', textContent: ` At ${pace} hours a week, you’d finish by ${finishDate(weeksFor(Number(plan.dataset.hours), pace))}.` });
+    plan.replaceChildren(planText, date);
+  }
+  showPlan();
+
+  // --- Track page: one view at a time ----------------------------------------
+  // Without this the track page is one long document. With it, the center shows one module or
+  // one section, the left rail lists all of them and the right rail keeps progress in view.
+
+  const columns = $('.columns');
+  const top = $('.track-top');
+  if (columns && top && strip) {
+    document.body.classList.add('shell');
+    const main = $('main');
+    const side = $('.side');
+    const moduleBlock = $('main > .block:not([id])');
+    const sections = $$('main > .block[id]');
+    top.id = 'overview';
+    top.classList.remove('panel');
+    main.prepend(top);
+
+    // Views in reading order, for the left rail and for Previous and Next.
+    const name = el => el === top ? 'Overview' : el.matches('.module') ? $('.title', el).dataset.short : $('h2', el).textContent;
+    const views = [top, ...modules, ...sections];
+
+    // Left rail: every module under its phase, then the sections.
+    const list = document.createElement('ul');
+    const item = (view, extra) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + view.id;
+      a.append(...extra, Object.assign(document.createElement('span'), { textContent: name(view) }));
+      li.append(a);
+      return li;
+    };
+    list.append(item(top, []));
+    $$('.phase', moduleBlock).forEach(phase => {
+      const group = document.createElement('li');
+      group.className = 'group';
+      group.textContent = $('h3', phase).textContent;
+      list.append(group, ...$$('.module', phase).map(module => {
+        const li = item(module, [$('.ring', module).cloneNode(true)]);
+        const hours = document.createElement('small');
+        hours.textContent = $('.hours', module).textContent.replace(' hours', ' h').replace(' hour', ' h').replace(' minutes', ' min');
+        $('a', li).append(hours);
+        return li;
+      }));
+    });
+    const more = document.createElement('li');
+    more.className = 'group';
+    more.textContent = 'Before you apply';
+    list.append(more, ...sections.map(section => item(section, [])));
+    $('ul', side).replaceWith(list);
+    const railLinks = $$('a', list);
+
+    // Phones hide the track switch, so the drawer starts with the five tracks.
+    const tracks = document.createElement('li');
+    tracks.className = 'group tracks';
+    tracks.textContent = 'Tracks';
+    list.prepend(tracks, ...$$('.switch a').map(link => {
+      const li = document.createElement('li');
+      li.className = 'tracks';
+      li.append(link.cloneNode(true));
+      return li;
+    }));
+
+    // The overview lists the phases, each linking to its first module.
+    const phaseList = document.createElement('ol');
+    phaseList.className = 'phase-list';
+    phaseList.append(...$$('.phase', moduleBlock).map(phase => {
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { href: '#' + $('.module', phase).id });
+      a.append(Object.assign(document.createElement('b'), { textContent: $('h3', phase).textContent }),
+        Object.assign(document.createElement('span'), { textContent: $('.phase-head .soft', phase).textContent }),
+        Object.assign(document.createElement('small'), { textContent: $$('.module .title', phase).map(t => t.dataset.short).join(', ') }));
+      li.append(a);
+      return li;
+    }));
+    top.querySelector('.wrap').append(phaseList);
+
+    // The start button now opens a view instead of scrolling down.
+    const arrow = $('.start svg');
+    arrow?.classList.replace('down', 'right');
+    $('path', arrow)?.setAttribute('d', 'M4 10h12M11 5l5 5-5 5');
+
+    // Right rail: the strip, the tally, the weekly hours and the next step.
+    const railCol = document.createElement('aside');
+    railCol.className = 'rail-col';
+    railCol.setAttribute('aria-label', 'Your progress');
+    const rail = document.createElement('div');
+    rail.className = 'rail panel';
+    railCol.append(rail);
+    const heading = Object.assign(document.createElement('h2'), { textContent: 'Your progress' });
+    const pace = Object.assign(document.createElement('input'), { type: 'range', min: 2, max: 20, step: 1, className: 'pace', id: 'rail-pace' });
+    pace.value = memory.read('pace', 6);
+    const paceRow = document.createElement('div');
+    paceRow.className = 'pace-row';
+    const paceLabel = Object.assign(document.createElement('label'), { htmlFor: 'rail-pace', textContent: 'Hours I have each week' });
+    const paceOut = document.createElement('output');
+    paceRow.append(paceLabel, paceOut);
+    const finish = document.createElement('p');
+    finish.className = 'finish';
+    rail.append(heading, strip, $('.tally'), paceRow, pace, finish, $('.start'));
+    columns.append(railCol);
+
+    // The panes fill the screen under the header, so the header's real height sets theirs.
+    const measure = () => document.documentElement.style.setProperty('--top-h', header.offsetHeight + 'px');
+    measure();
+    addEventListener('resize', measure);
+
+    // Below the breakpoint the left rail is a drawer.
+    // Both side panes fold away, so a reader can give the module the whole width. On wide screens
+    // each button hides or shows its pane and the choice is remembered. Below the breakpoint
+    // "Modules" opens the drawer instead.
+    const narrow = matchMedia('(max-width: 1099px)');
+    const paneButton = (controls, extra) => {
+      const button = Object.assign(document.createElement('button'), { type: 'button', className: 'button quiet pane-toggle' + extra });
+      button.setAttribute('aria-controls', controls);
+      $('.top .wrap').insertBefore(button, $('.top .wrap > a[href^="https"]'));
+      return button;
+    };
+    side.id = 'side';
+    railCol.id = 'progress';
+    const menu = paneButton('side', ' menu');
+    const progressButton = paneButton('progress', '');
+    const panes = memory.read('panes', {});
+    function showPanes() {
+      const sideOpen = narrow.matches ? document.body.classList.contains('drawer') : panes.side !== false;
+      document.body.classList.toggle('hide-side', !narrow.matches && panes.side === false);
+      document.body.classList.toggle('hide-rail', panes.rail === false);
+      menu.textContent = narrow.matches ? 'Modules' : panes.side === false ? 'Show modules' : 'Hide modules';
+      menu.setAttribute('aria-expanded', String(sideOpen));
+      progressButton.textContent = panes.rail === false ? 'Show progress' : 'Hide progress';
+      progressButton.setAttribute('aria-expanded', String(panes.rail !== false));
+    }
+    const drawer = open => {
+      document.body.classList.toggle('drawer', open);
+      if (narrow.matches) menu.setAttribute('aria-expanded', String(open));
+      // the drawer is visibility: hidden until the class applies, so focus on the next frame
+      if (open) requestAnimationFrame(() => $('li:not(.tracks) > a[aria-current]', side)?.focus());
+    };
+    menu.addEventListener('click', () => {
+      if (narrow.matches) return drawer(!document.body.classList.contains('drawer'));
+      panes.side = panes.side === false;
+      memory.write('panes', panes);
+      showPanes();
+    });
+    progressButton.addEventListener('click', () => {
+      panes.rail = panes.rail === false;
+      memory.write('panes', panes);
+      showPanes();
+    });
+    narrow.addEventListener('change', () => { drawer(false); showPanes(); });
+    showPanes();
+    addEventListener('keydown', event => { if (event.key === 'Escape' && document.body.classList.contains('drawer')) { drawer(false); menu.focus(); } });
+    document.addEventListener('click', event => {
+      if (document.body.classList.contains('drawer') && !side.contains(event.target) && event.target !== menu) drawer(false);
+    });
+
+    const hours = Number(plan.dataset.hours);
+    function showFacts() {
+      const weeks = Number(pace.value);
+      pace.style.setProperty('--fill', `${(weeks - 2) / 18 * 100}%`);
+      paceOut.textContent = weeks;
+      const date = finishDate(weeksFor(hours, weeks));
+      finish.replaceChildren('You’d be done by', Object.assign(document.createElement('b'), { textContent: date }));
+      railLinks.forEach(link => {
+        const module = document.getElementById(link.hash.slice(1));
+        if (!module.matches('.module')) return;
+        link.style.setProperty('--done', getComputedStyle(module).getPropertyValue('--done') || 0);
+        link.classList.toggle('complete', module.classList.contains('complete'));
+      });
+    }
+    pace.addEventListener('input', () => { memory.write('pace', Number(pace.value)); showFacts(); showPlan(); });
+    document.addEventListener('progress', showFacts);
+    showFacts();
+
+    // Previous and Next under every view.
+    const pager = document.createElement('nav');
+    pager.className = 'pager';
+    pager.setAttribute('aria-label', 'Previous and next');
+    main.append(pager, ...[$('.panel.next'), $('.foot')].filter(Boolean));   // the center pane is the only one that reaches the end
+
+    // A module stays open in this layout; its summary is a title, not a toggle.
+    modules.forEach(module => $('summary', module).addEventListener('click', event => event.preventDefault()));
+
+    showView = (id, focus) => {
+      const target = document.getElementById(id);
+      let view = views.find(v => v.id === id)
+        ?? (target?.matches('.phase') ? $('.module', target) : null)
+        ?? (target && views.find(v => v.contains(target)))
+        ?? top;
+      views.forEach(v => v.classList.toggle('current', v === view));
+      moduleBlock.classList.toggle('current', view.matches('.module'));
+      $$('.phase', moduleBlock).forEach(phase => phase.classList.toggle('current', phase.contains(view)));
+      if (view.matches('.module')) view.open = true;
+      railLinks.forEach(link => link.toggleAttribute('aria-current', link.hash === '#' + view.id));
+      $('li:not(.tracks) > a[aria-current]', side)?.scrollIntoView({ block: 'nearest' });
+
+      const at = views.indexOf(view);
+      const step = (v, label, cls) => {
+        if (!v) return document.createElement('span');
+        const a = Object.assign(document.createElement('a'), { href: '#' + v.id, className: 'button ' + cls });
+        a.append(Object.assign(document.createElement('small'), { textContent: label }), name(v));
+        return a;
+      };
+      pager.replaceChildren(step(views[at - 1], 'Previous', 'secondary'), step(views[at + 1], 'Next', 'secondary'));
+
+      drawer(false);
+      main.scrollTop = 0;
+      requestAnimationFrame(() => { main.scrollTop = 0; });   // after the browser's own jump to a #hash
+      if (focus) (view.matches('.module') ? $('summary', view) : $('h1, h2', view))?.focus({ preventScroll: true });
+      return true;
+    };
+
+    // Every same-page link becomes a view change, so links in the skill check and the pager work too.
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || link.hash === '#main' || !document.getElementById(link.hash.slice(1))) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      showView(link.hash.slice(1), true);
+    }, true);
+    addEventListener('popstate', () => showView(location.hash.slice(1), false));
+    $$('h1, h2', main).forEach(h => h.setAttribute('tabindex', '-1'));
+    showView(location.hash.slice(1), false);
+    // The browser jumps to a #module after load, which would hide the view's top under the fold.
+    history.scrollRestoration = 'manual';
+    addEventListener('load', () => { measure(); requestAnimationFrame(() => { scrollTo(0, 0); main.scrollTop = 0; }); }, { once: true });
   }
 
-  const links = $$('.side li a');
+  // --- Track page: side navigation (long page only) -------------------------
+
+  const links = document.body.classList.contains('shell') ? [] : $$('.side li a');
   const bar = $('.side .bar');
   if (links.length) {
     const targets = links.map(link => $(link.hash));

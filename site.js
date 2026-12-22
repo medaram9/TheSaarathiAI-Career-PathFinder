@@ -650,6 +650,18 @@ if (trackKey) {
     rail.append(heading, strip, $('.tally'), paceRow, pace, finish, $('.start'));
     columns.append(railCol);
 
+    // The track name stays on one line (owner): it keeps its size and shrinks only when it would wrap.
+    const title = $('h1', top);
+    const fitTitle = () => {
+      title.style.fontSize = '';
+      const full = parseFloat(getComputedStyle(title).fontSize);
+      const room = title.parentElement.clientWidth;   // the h1 is fit-content for the page change morph, so measure its column
+      if (title.scrollWidth > room) title.style.fontSize = Math.max(20, full * room / title.scrollWidth) + 'px';
+    };
+    fitTitle();
+    addEventListener('resize', fitTitle);
+    document.fonts?.ready.then(fitTitle);   // Mona Sans is wider than the fallback, so measure again once it loads
+
     // The panes fill the screen under the header, so the header's real height sets theirs.
     const measure = () => document.documentElement.style.setProperty('--top-h', header.offsetHeight + 'px');
     measure();

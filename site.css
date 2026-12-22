@@ -222,10 +222,11 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
 .about p + p { margin-top: 16px; }
 
 .foot { border-top: 1px solid var(--line); }
-.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; min-height: 96px; padding-top: 16px; padding-bottom: 16px; font-size: .9375rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: .875rem; min-height: 96px; padding-top: 16px; padding-bottom: 16px; font-size: .9375rem; }
 .foot span { margin-right: auto; color: var(--ink-soft); }
 .foot a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 0; }
 .foot span + span { margin-right: auto; }
+.foot span, .foot a { white-space: nowrap; }
 .foot span:has(+ span) { margin-right: 0; }   /* the license and the checked date sit together; the links go right */
 
 /* ---------- Track page: header ---------- */
@@ -542,7 +543,8 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 .shell main > * { max-width: 860px; margin-inline: auto; }
 .shell .track-top { padding: 48px 0 0; }
 .shell .track-top .actions { margin: 32px 0 0; }
-.shell .track-top > .wrap { padding: 0; }   /* line up with every other view */
+.shell .track-top > .wrap { padding: 0; }
+.shell .track-top h1 { white-space: nowrap; }   /* site.js shrinks it to fit one line */   /* line up with every other view */
 .shell .track-top .secondary { border-color: var(--line-strong); }   /* it only had a border on a colored panel */
 .shell .plan-date { display: none; }   /* the progress panel shows the date on wide screens */
 /* The overview lists the phases as rows, each opening its first module. */

@@ -183,6 +183,52 @@ function decorate() {
   if (plan && !plan.querySelector('.info')) plan.append(' ', infoButton('About the hours', 'Hours are the time to finish each module\'s free resources, added up and rounded.'));
 }
 
+// --- Optional timeline -------------------------------------------------------
+// Off by default: dates, the hours slider and the strip appear only when the learner asks.
+// The first time it is turned on, it asks before saving today as a start date, with the
+// browser's time zone. Nothing leaves the browser. Stored as pathfinder.timeline.
+
+const timeline = memory.read('timeline', {});
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your time zone';
+const showTimeline = () => document.documentElement.classList.toggle('timeline-on', timeline.on === true);
+showTimeline();
+
+function timelineControls() {
+  const box = Object.assign(document.createElement('div'), { className: 'timeline' });
+  const toggle = Object.assign(document.createElement('button'), { type: 'button', className: 'button quiet timeline-toggle' });
+  const ask = Object.assign(document.createElement('div'), { className: 'timeline-ask' });
+  ask.setAttribute('role', 'group');
+  ask.setAttribute('aria-label', 'Save a start date');
+  const question = Object.assign(document.createElement('p'), { textContent: `Save today as your start date? It stays in this browser, with your time zone, ${zone}.` });
+  const yes = Object.assign(document.createElement('button'), { type: 'button', className: 'button secondary', textContent: 'Save start date' });
+  const no = Object.assign(document.createElement('button'), { type: 'button', className: 'button quiet', textContent: 'Not now' });
+  ask.append(question, yes, no);
+  const started = Object.assign(document.createElement('p'), { className: 'timeline-start' });
+  const forget = Object.assign(document.createElement('button'), { type: 'button', className: 'button quiet', textContent: 'Forget my start date' });
+  box.append(toggle, ask, started, forget);
+  const save = () => { memory.write('timeline', timeline); render(); document.dispatchEvent(new Event('timeline')); };
+  function render() {
+    showTimeline();
+    toggle.replaceChildren(timeline.on ? 'Hide my timeline' : 'Show my timeline');
+    toggle.setAttribute('aria-expanded', String(timeline.on === true));
+    ask.hidden = !(timeline.on && !timeline.consent);
+    const has = timeline.on && timeline.consent === 'yes' && timeline.start;
+    started.hidden = forget.hidden = !has;
+    if (has) {
+      const week = Math.floor((Date.now() - new Date(timeline.start + 'T00:00')) / (7 * 864e5)) + 1;
+      const date = new Date(timeline.start + 'T00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      started.textContent = `Started ${date}, in ${timeline.zone}. This is week ${week}.`;
+    }
+  }
+  toggle.addEventListener('click', () => { timeline.on = !timeline.on; save(); if (timeline.on && !timeline.consent) yes.focus(); });
+  yes.addEventListener('click', () => { Object.assign(timeline, { consent: 'yes', start: new Date().toLocaleDateString('en-CA'), zone }); save(); toggle.focus(); });
+  no.addEventListener('click', () => { timeline.consent = 'no'; save(); toggle.focus(); });
+  forget.addEventListener('click', () => { delete timeline.start; delete timeline.zone; timeline.consent = 'no'; save(); toggle.focus(); });
+  document.addEventListener('timeline', render);
+  render();
+  return box;
+}
+
 // --- Dates -----------------------------------------------------------------
 
 const weeksFor = (hours, pace) => Math.ceil(hours / pace);
@@ -254,6 +300,8 @@ if (planner) {
   const marker = $('.marker', planner);
   const slider = $('.pace', planner);
   const open = $('.open-track', planner);
+  $$('.answer > div:first-child, .result .date, .result .weeks, .result > div > p:first-child', planner).forEach(el => el.classList.add('tl'));
+  $('.answer', planner).before(timelineControls());
   const shownHours = $('.total', planner);
   const hideTip = addTip(strip);
   let track = tracks[0];
@@ -501,10 +549,10 @@ if (trackKey) {
   if (projects.length) {
     if (typeof saved.plan !== 'object' || saved.plan === null) saved.plan = {};
     saved.plan.dates ??= {};
-    const toggle = Object.assign(document.createElement('button'), { type: 'button', className: 'button secondary plan-toggle', textContent: 'Plan my projects' });
+    const toggle = Object.assign(document.createElement('button'), { type: 'button', className: 'button secondary plan-toggle tl', textContent: 'Plan my projects' });
     $('#projects > p')?.after(toggle);
     const rows = projects.map((project, i) => {
-      const row = Object.assign(document.createElement('div'), { className: 'plan-row' });
+      const row = Object.assign(document.createElement('div'), { className: 'plan-row tl' });
       const weeks = Object.assign(document.createElement('p'), { className: 'plan-weeks' });
       const label = Object.assign(document.createElement('label'), { textContent: 'Finish by' });
       const date = Object.assign(document.createElement('input'), { type: 'date', min: new Date().toISOString().slice(0, 10), value: saved.plan.dates[i + 1] ?? '' });
@@ -549,7 +597,7 @@ if (trackKey) {
   function showPlan() {
     if (!plan) return;
     const pace = memory.read('pace', 6);
-    const date = Object.assign(document.createElement('span'), { className: 'plan-date', textContent: ` At ${pace} hours a week, you’d finish by ${finishDate(weeksFor(Number(plan.dataset.hours), pace))}.` });
+    const date = Object.assign(document.createElement('span'), { className: 'plan-date tl', textContent: ` At ${pace} hours a week, you’d finish by ${finishDate(weeksFor(Number(plan.dataset.hours), pace))}.` });
     plan.replaceChildren(planText, date, ...[...plan.querySelectorAll('.info')].flatMap(info => [' ', info]));   // keep its info button
   }
   showPlan();
@@ -651,7 +699,8 @@ if (trackKey) {
     paceRow.append(paceLabel, paceOut);
     const finish = document.createElement('p');
     finish.className = 'finish';
-    rail.append(heading, strip, $('.tally'), paceRow, pace, finish, $('.start'));
+    [strip, paceRow, pace, finish].forEach(el => el.classList.add('tl'));
+    rail.append(heading, timelineControls(), strip, $('.tally'), paceRow, pace, finish, $('.start'));
     columns.append(railCol);
 
     // The track name stays on one line (owner): it keeps its size and shrinks only when it would wrap.

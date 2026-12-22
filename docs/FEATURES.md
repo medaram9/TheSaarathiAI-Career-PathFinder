@@ -13,7 +13,8 @@ Read the row before you change a feature; update it in the same commit.
 | App screen | Track pages | `site.js` "Track page: one view at a time" | | One long page with every module and link |
 | Left pane | Track pages | built in `site.js` from the modules | | The phase links in the side navigation |
 | Right pane, progress | Track pages | built in `site.js` | `pathfinder.pace` | The strip and start button stay in the header |
-| Hide modules, Hide progress | Track pages, top bar | `showPanes()` in `site.js` | `pathfinder.panes` | Not shown |
+| Hide modules, Hide progress | Track pages, top bar | `showPanes()` in `site.js` | `pathfinder.timeline` | `{ on: true, consent: "yes" or "no", start: "2026-12-21", zone: "America/Chicago" }`. The start date and zone are saved only after "Save start date" | Show my timeline, the start date question |
+| `pathfinder.panes` | Not shown |
 | Drawer | Track pages under 1100 px | `drawer()` in `site.js` | | Not shown |
 | Track switch | Top bar, 1100 px and wider; drawer on phones | `.switch` in each page's header | | Links work |
 | Overview phase rows | Track page overview | built in `site.js` | | The phases are on the long page |
@@ -35,6 +36,7 @@ Read the row before you change a feature; update it in the same commit.
 | New tab for external links | Every link that leaves the site | `target="_blank" rel="noopener"` in the HTML; `site.js` adds "(opens in a new tab)" for screen readers | | Opens in a new tab |
 | Link previews | When a page is shared | `og:` and `twitter:card` meta tags on every page | | Same |
 | Page not found | Any missing address | `404.html` | | Same |
+| Optional timeline | Progress panel, homepage planner | "Optional timeline" in `site.js`; `.tl` parts hide until shown | `pathfinder.timeline` | Everything shows |
 | Page change animation | Between any two pages | `@view-transition` in `site.css`; the top bar keeps still, a card title becomes the track title | | Normal page load |
 | View slide | Previous, Next, left pane links | `showView()` with `startViewTransition` in `site.js`; "Motion" in `site.css` | | Not needed: one long page |
 | Module reveal | Opening a module | `reveal()` in `site.js` | | Not shown |

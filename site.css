@@ -96,6 +96,16 @@ a, li, label { overflow-wrap: anywhere; }
    and the planner tab would be ink on the track color at 2.68:1 (audit A1). */
 html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions a[href="#level"], .planner .tabs, .planner .pace-row, .planner .pace) { display: none; }
 
+/* Optional timeline (site.js). With the script on, its parts hide until the learner shows them. */
+html.js:not(.timeline-on) .tl { display: none; }
+.timeline { display: grid; gap: 8px; margin: 8px 0 4px; justify-items: start; }
+.timeline-toggle { min-height: 40px; }
+.timeline-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); font-size: .9375rem; }
+.timeline-ask p { flex-basis: 100%; }
+.timeline-ask[hidden], .timeline-start[hidden], .timeline .button[hidden] { display: none; }
+.timeline-start { font-size: .9375rem; color: var(--ink-soft); }
+.panel .timeline-start { color: rgb(255 255 255 / .85); }
+
 /* ---------- Page header ---------- */
 
 .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid transparent; transition: border-color var(--base); }

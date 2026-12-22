@@ -13,8 +13,8 @@ Read the row before you change a feature; update it in the same commit.
 | App screen | Track pages | `site.js` "Track page: one view at a time" | | One long page with every module and link |
 | Left pane | Track pages | built in `site.js` from the modules | | The phase links in the side navigation |
 | Right pane, progress | Track pages | built in `site.js` | `pathfinder.pace` | The strip and start button stay in the header |
-| Hide modules, Hide progress | Track pages, top bar | `showPanes()` in `site.js` | `pathfinder.timeline` | `{ on: true, consent: "yes" or "no", start: "2026-12-21", zone: "America/Chicago" }`. The start date and zone are saved only after "Save start date" | Show my timeline, the start date question |
-| `pathfinder.panes` | Not shown |
+| Hide modules, Hide progress | Track pages, top bar | `showPanes()` in `site.js` | `pathfinder.panes` | Not shown |
+| Settings | Gear in the top bar, every page | `buildSettings()` in `site.js`; "Settings dialog" in `site.css` | `pathfinder.settings`, and the keys of the features it controls | Not shown |
 | Drawer | Track pages under 1100 px | `drawer()` in `site.js` | | Not shown |
 | Track switch | Top bar, 1100 px and wider; drawer on phones | `.switch` in each page's header | | Links work |
 | Overview phase rows | Track page overview | built in `site.js` | | The phases are on the long page |
@@ -44,6 +44,22 @@ Read the row before you change a feature; update it in the same commit.
 | View slide | Previous, Next, left pane links | `showView()` with `startViewTransition` in `site.js`; "Motion" in `site.css` | | Not needed: one long page |
 | Module reveal | Opening a module | `reveal()` in `site.js` | | Not shown |
 
+## Settings
+
+The gear in the top bar opens one dialog with every default. Each control writes the same key as the control on the page, so the two always agree. A row shows only where its feature exists.
+
+| Section | Setting | Default | Same as |
+|---|---|---|---|
+| Layout | Modules pane, Progress pane (1100 px and up only) | On, On | The two pane buttons in the top bar |
+| Timeline | Show my timeline | Off | "Show my timeline" in the progress pane |
+| Timeline | Hours each week, 2 to 20 | 6 | Every hours slider on the page |
+| Timeline | Start date: Save today, or Forget | None | The start date question |
+| Study | Plan my projects | Off | "Plan my projects" |
+| Study | Reading notes, Study checklists | On, On | Nothing else: hides `.reading` or `.steps` |
+| Reading | Text size A, A+, A++ (100, 112.5, 125 percent of the root size) | A | Nothing else |
+| Reading | Motion: Device or Off | Device | Off adds `html.motion-off`, which stops every animation and transition; `quiet()` in `site.js` checks it with the device setting |
+| Your data | Copy link, Clear | | "Copy my progress link", "Clear my progress" |
+
 ## Fields in the HTML
 
 | Field | Where | What it holds | Who reads it |
@@ -70,6 +86,8 @@ All keys start with `pathfinder.` and live in `localStorage`. Nothing is sent an
 | `pathfinder.<track>` | `{ ticks: { id: 1 }, levels: { skill: "new" or "some" or "solid" }, plan: { on: true, dates: { 1: "2027-03-01" } } }` | Ticks, checklist steps, skill check, project plan |
 | `pathfinder.pace` | Hours a week, 2 to 20 | Planner and progress slider |
 | `pathfinder.track` | Last track picked in the planner | Planner tabs |
-| `pathfinder.panes` | `{ side: false, rail: false }` when a pane is folded | Hide modules, Hide progress |
+| `pathfinder.panes` | `{ side: false, rail: false }` when a pane is folded | Hide modules, Hide progress, Settings |
+| `pathfinder.timeline` | `{ on: true, consent: "yes" or "no", start: "2026-12-21", zone: "America/Chicago" }`. The start date and zone are saved only after a press on "Save start date" or "Save today" | Show my timeline, the start date question, Settings |
+| `pathfinder.settings` | `{ motion: "off", text: "large" or "larger", notes: false, steps: false }`. A missing key means the default | Settings |
 
 A value of the wrong shape is ignored, so a bad saved value cannot stop the script (`docs/AUDIT.md` B2).

@@ -4,6 +4,9 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const quiet = () => calm.matches || document.documentElement.classList.contains('motion-off');
+// Features register here so the Settings dialog can reach them.
+const app = {};
 document.documentElement.classList.add('js');   // site.css hides script-only controls without this
 
 const memory = {
@@ -19,6 +22,21 @@ const memory = {
     catch { /* Private window or full storage. The page still works. */ }
   },
 };
+
+// --- Settings that apply at once ---------------------------------------------
+// pathfinder.settings: { motion: "off", text: "large" | "larger", notes: false, steps: false }.
+// A missing key means the default.
+
+const settings = memory.read('settings', {});
+function applySettings() {
+  const root = document.documentElement;
+  root.classList.toggle('motion-off', settings.motion === 'off');
+  root.style.fontSize = { large: '112.5%', larger: '125%' }[settings.text] ?? '';
+  root.classList.toggle('hide-notes', settings.notes === false);
+  root.classList.toggle('hide-steps', settings.steps === false);
+}
+applySettings();
+const saveSettings = () => { memory.write('settings', settings); applySettings(); dispatchEvent(new Event('resize')); };
 
 // --- Page header -----------------------------------------------------------
 
@@ -57,6 +75,12 @@ const ICONS = {
   prev: 'M15 18l-6-6 6-6',
   next: 'M9 18l6-6-6-6',
   paneLeft: 'M3 4h18v16H3zM9 4v16',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  close: 'M18 6 6 18M6 6l12 12',
+  calendar: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
+  clock: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6v6l4 2',
+  text: 'M4 7V4h16v3M9 20h6M12 4v16',
+  motion: 'M5 12h14M13 6l6 6-6 6M5 6h4M5 18h4',
   paneRight: 'M3 4h18v16H3zM15 4v16',
   // one per track, drawn in the track's color: color means track, and the shape says which
   fde: 'M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5',
@@ -81,7 +105,7 @@ function icon(name) {
 // When a module opens, its parts arrive in reading order: what it is, terms, skills, resources.
 // Once per open, at most 8 steps of 40 ms. Reduced motion skips it.
 function reveal(box) {
-  if (!box || calm.matches) return;
+  if (!box || quiet()) return;
   [...box.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 8)));
   box.classList.remove('reveal');
   void box.offsetWidth;   // restart the animation on a second open
@@ -338,7 +362,7 @@ if (planner) {
   function countTo(target) {
     cancelAnimationFrame(counting);
     const from = Number(shownHours.textContent);
-    if (calm.matches || from === target) { shownHours.textContent = target; return; }
+    if (quiet() || from === target) { shownHours.textContent = target; return; }
     const start = performance.now();
     const step = now => {
       const time = Math.min((now - start) / 420, 1);
@@ -392,7 +416,7 @@ if (planner) {
     memory.write('track', event.target.value);
     // Keep the chosen tab in view on a phone, without moving the page.
     const row = event.currentTarget, label = event.target.parentElement;
-    row.scrollTo({ left: label.offsetLeft - (row.clientWidth - label.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+    row.scrollTo({ left: label.offsetLeft - (row.clientWidth - label.offsetWidth) / 2, behavior: quiet() ? 'auto' : 'smooth' });
   });
   slider.addEventListener('input', () => { memory.write('pace', Number(slider.value)); showPace(); });
   addEventListener('resize', moveMarker);
@@ -476,6 +500,7 @@ if (trackKey) {
   if (tallyBox) {
     const share = Object.assign(document.createElement('button'), { type: 'button', className: 'button quiet share-progress', textContent: 'Copy my progress link' });
     tallyBox.append(share);
+    app.share = () => share.click();
     share.addEventListener('click', async () => {
       const data = btoa(JSON.stringify({ t: Object.keys(saved.ticks), l: saved.levels }));
       try {
@@ -514,6 +539,7 @@ if (trackKey) {
   // Clear now, offer Undo after. Faster and safer than asking first.
   const toast = $('.toast');
   let hiding;
+  app.clear = () => $('.clear')?.click();
   $('.clear')?.addEventListener('click', () => {
     const before = saved.ticks;
     saved.ticks = {};
@@ -543,7 +569,7 @@ if (trackKey) {
       return showView(id, true);
     }
     module.open = true;
-    module.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+    module.scrollIntoView({ behavior: quiet() ? 'auto' : 'smooth' });
     return true;
   }
   document.addEventListener('click', event => {
@@ -656,6 +682,7 @@ if (trackKey) {
       });
     }
     toggle.addEventListener('click', () => { saved.plan.on = saved.plan.on !== true; save(); showPlans(); });
+    app.plan = { get: () => saved.plan.on === true, set: on => { saved.plan.on = on; save(); showPlans(); } };
     document.addEventListener('input', event => { if (event.target.matches('.pace')) showPlans(); });
     showPlans();
   }
@@ -837,6 +864,7 @@ if (trackKey) {
     });
     narrow.addEventListener('change', () => { drawer(false); showPanes(); });
     showPanes();
+    app.pane = { get: key => panes[key] !== false, set: (key, open) => { panes[key] = open; memory.write('panes', panes); showPanes(); } };
     addEventListener('keydown', event => { if (event.key === 'Escape' && document.body.classList.contains('drawer')) { drawer(false); menu.focus(); } });
     document.addEventListener('click', event => {
       if (document.body.classList.contains('drawer') && !side.contains(event.target) && event.target !== menu) drawer(false);
@@ -879,7 +907,7 @@ if (trackKey) {
       const from = views.indexOf(shown), to = views.indexOf(view);
       shown = view;
       // Motion says where you went: Next slides in from the right, Previous from the left.
-      if (focus && from >= 0 && from !== to && document.startViewTransition && !calm.matches) {
+      if (focus && from >= 0 && from !== to && document.startViewTransition && !quiet()) {
         document.documentElement.dataset.dir = to > from ? 'next' : 'prev';
         document.startViewTransition(() => applyView(view, focus)).finished.finally(() => delete document.documentElement.dataset.dir);
       } else applyView(view, focus);
@@ -944,7 +972,7 @@ if (trackKey) {
       links[index].setAttribute('aria-current', 'true');
       bar.style.transform = `translateY(${links[index].offsetTop}px)`;
       const row = links[index].closest('ul');
-      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: links[index].offsetLeft - 20, behavior: calm.matches ? 'auto' : 'smooth' });
+      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: links[index].offsetLeft - 20, behavior: quiet() ? 'auto' : 'smooth' });
     };
     let waiting = false;
     addEventListener('scroll', () => {
@@ -958,3 +986,102 @@ if (trackKey) {
 
 // Icons and info buttons go on last, after the app screen has moved things into place.
 decorate();
+buildSettings();
+
+// --- Settings dialog ---------------------------------------------------------
+// One place for every default. Each control writes the same stored value its feature already
+// uses, so a change here and a change on the page always agree. Rows show only where the
+// feature exists: the homepage has no panes, plans or progress. Nothing leaves the browser.
+
+function buildSettings() {
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(Boolean)); return e; };
+  const refresh = [];   // each control re-reads its live value when the dialog opens
+
+  const row = (iconName, label, hint, control) =>
+    el('div', { className: 'setting' }, icon(iconName), el('div', { className: 'setting-text' }, el('span', { textContent: label }), hint && el('small', { textContent: hint })), control);
+  const toggle = (label, get, set) => {
+    const input = el('input', { type: 'checkbox' });
+    input.setAttribute('role', 'switch');
+    input.setAttribute('aria-label', label);
+    input.addEventListener('change', () => set(input.checked));
+    refresh.push(() => { input.checked = get(); });
+    return el('label', { className: 'switcher' }, input);
+  };
+  const choice = (name, label, options, get, set) => {
+    const box = el('div', { className: 'seg', role: 'radiogroup' });
+    box.setAttribute('aria-label', label);
+    const inputs = options.map(([value, text]) => {
+      const input = el('input', { type: 'radio', name: 'setting-' + name, value });
+      input.addEventListener('change', () => set(value));
+      box.append(el('label', {}, input, el('span', { textContent: text })));
+      return input;
+    });
+    refresh.push(() => inputs.forEach(input => { input.checked = input.value === get(); }));
+    return box;
+  };
+  const section = (title, ...rows) => rows.some(Boolean) ? el('section', { className: 'settings-' + title.split(' ').pop().toLowerCase() }, el('h3', { textContent: title }), ...rows) : null;
+
+  // Timeline: the same stored value as the "Show my timeline" button, which re-renders on the event.
+  const setTimeline = changes => { Object.assign(timeline, changes); memory.write('timeline', timeline); showTimeline(); document.dispatchEvent(new Event('timeline')); };
+
+  // Hours per week moves every slider on the page, so every finish date follows.
+  const pace = el('input', { type: 'range', min: 2, max: 20, step: 1, className: 'pace' });
+  pace.setAttribute('aria-label', 'Hours I have each week');
+  const paceOut = el('output');
+  const showPace = () => { paceOut.textContent = pace.value + ' h'; pace.style.setProperty('--fill', `${(pace.value - 2) / 18 * 100}%`); };
+  pace.addEventListener('input', () => {
+    showPace();
+    $$('.pace').filter(other => other !== pace).forEach(other => { other.value = pace.value; other.dispatchEvent(new Event('input', { bubbles: true })); });
+    memory.write('pace', Number(pace.value));
+  });
+  refresh.push(() => { pace.value = $('.pace:not(.settings .pace)')?.value ?? memory.read('pace', 6); showPace(); });
+
+  // The start date is saved only on a press, with the browser's time zone.
+  const start = el('div', { className: 'setting-start' });
+  const showStart = () => {
+    if (timeline.consent === 'yes' && timeline.start) {
+      const date = new Date(timeline.start + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      start.replaceChildren(el('span', { textContent: date }),
+        el('button', { type: 'button', className: 'button quiet', textContent: 'Forget', onclick: () => { delete timeline.start; delete timeline.zone; setTimeline({ consent: 'no' }); showStart(); } }));
+    } else {
+      start.replaceChildren(el('button', { type: 'button', className: 'button secondary', textContent: 'Save today',
+        onclick: () => { setTimeline({ consent: 'yes', start: new Date().toLocaleDateString('en-CA'), zone }); showStart(); } }));
+    }
+  };
+  refresh.push(showStart);
+
+  const close = el('button', { type: 'button', className: 'button quiet settings-close', title: 'Close settings' }, icon('close'), el('span', { className: 'sr', textContent: 'Close settings' }));
+  const dialog = el('dialog', { className: 'settings' },
+    el('div', { className: 'settings-head' }, icon('gear'), el('h2', { id: 'settings-title', textContent: 'Settings' }), close),
+    el('div', { className: 'settings-body' },
+      section('Layout',
+        app.pane && row('paneLeft', 'Modules pane', null, toggle('Show the modules pane', () => app.pane.get('side'), on => app.pane.set('side', on))),
+        app.pane && row('paneRight', 'Progress pane', null, toggle('Show the progress pane', () => app.pane.get('rail'), on => app.pane.set('rail', on)))),
+      section('Timeline',
+        row('calendar', 'Show my timeline', null, toggle('Show my timeline', () => timeline.on === true, on => setTimeline({ on }))),
+        $('.pace') && row('clock', 'Hours a week', null, el('div', { className: 'setting-pace' }, pace, paceOut)),
+        row('flag', 'Start date', `Saved only when you press. Time zone: ${zone}.`, start)),
+      section('Study',
+        app.plan && row('folder', 'Plan my projects', null, toggle('Plan my projects', () => app.plan.get(), on => app.plan.set(on))),
+        $('.module .reading') && row('read', 'Reading notes', null, toggle('Reading notes', () => settings.notes !== false, on => { settings.notes = on; saveSettings(); })),
+        $('.module .steps') && row('steps', 'Study checklists', null, toggle('Study checklists', () => settings.steps !== false, on => { settings.steps = on; saveSettings(); }))),
+      section('Reading',
+        row('text', 'Text size', null, choice('text', 'Text size', [['normal', 'A'], ['large', 'A+'], ['larger', 'A++']], () => settings.text ?? 'normal', value => { settings.text = value === 'normal' ? undefined : value; saveSettings(); })),
+        row('motion', 'Motion', null, choice('motion', 'Motion', [['device', 'Device'], ['off', 'Off']], () => settings.motion ?? 'device', value => { settings.motion = value === 'off' ? 'off' : undefined; saveSettings(); }))),
+      section('Your data',
+        app.share && row('link', 'Progress link', 'Open your ticks on another device.', el('button', { type: 'button', className: 'button secondary', textContent: 'Copy link', onclick: event => { app.share(); event.target.textContent = 'Copied'; setTimeout(() => { event.target.textContent = 'Copy link'; }, 2000); } })),
+        $('.clear') && row('reset', 'Clear my progress', 'You can undo it for 6 seconds.', el('button', { type: 'button', className: 'button secondary', textContent: 'Clear', onclick: () => { dialog.close(); app.clear(); } }))),
+      el('p', { className: 'settings-foot', textContent: 'Settings stay in this browser. Nothing is sent anywhere.' })));
+  dialog.setAttribute('aria-labelledby', 'settings-title');
+  dialog.append($('.settings-foot', dialog));   // the note spans both columns
+  document.body.append(dialog);
+
+  // The gear sits in the top bar on every page, just before GitHub.
+  const open = el('button', { type: 'button', className: 'button quiet pane-toggle settings-open', title: 'Settings' }, icon('gear'), el('span', { className: 'label', textContent: 'Settings' }));
+  open.setAttribute('aria-haspopup', 'dialog');
+  $('.top .wrap').insertBefore(open, $('.top .wrap > a[href^="https"]'));
+  open.addEventListener('click', () => { refresh.forEach(run => run()); dialog.showModal(); });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });   // a press on the backdrop
+  dialog.addEventListener('close', () => open.focus());
+}

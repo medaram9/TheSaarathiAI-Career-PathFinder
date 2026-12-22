@@ -61,7 +61,7 @@ You need depth in the technical work and range with people. Most candidates only
 
 - [FastAPI Official Tutorial: complete, interactive](https://fastapi.tiangolo.com/tutorial/), 2 hours
 - [FastAPI Security and Auth (official docs section)](https://fastapi.tiangolo.com/tutorial/security/), 1 hour
-- [FastAPI Crash Course: Traversy Media (Jan 2026)](https://www.youtube.com/watch?v=8TMQcRcBnW8), 1.5 hours
+- [FastAPI Crash Course: Traversy Media (Jan 2026)](https://www.youtube.com/watch?v=8TMQcRcBnW8), 1 hour
 - [FastAPI Course for Beginners: freeCodeCamp (Feb 2026)](https://www.youtube.com/watch?v=tLKKmouUams), 1 hour
 
 </details>
@@ -176,7 +176,6 @@ You need depth in the technical work and range with people. Most candidates only
 - [Claude with Google Cloud Vertex AI (Anthropic official)](https://anthropic.skilljar.com/claude-with-google-vertex), 3 hours
 - [AWS Cloud Practitioner Essentials (Skill Builder)](https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7), 15 hours
 - [Microsoft Learn: AZ-900 Azure Fundamentals path](https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/), 3 hours
-- [AZ-900 Azure Fundamentals Full Course: freeCodeCamp (3hrs)](https://www.youtube.com/watch?v=NKEFWyIE3MU), 3 hours
 
 </details>
 
@@ -243,7 +242,7 @@ You need depth in the technical work and range with people. Most candidates only
 - [A2A: Agent2Agent Protocol (DeepLearning.AI + Google + IBM)](https://deeplearning.ai/short-courses/a2a-the-agent2agent-protocol/), 2 hours
 - [MCP Toolbox for Databases: Python quickstart](https://mcp-toolbox.dev/documentation/getting-started/local_quickstart/), 3 hours
 - [OAuth 2.0 official guide and spec](https://oauth.net/2/), 0.25 hours
-- [OAuth 2.0 Explained: Fireship (concise, trusted)](https://www.youtube.com/watch?v=KT8ybowdyr0), 0.25 hours
+- [OAuth in five minutes: OktaDev](https://www.youtube.com/watch?v=KT8ybowdyr0), 15 minutes
 
 </details>
 
@@ -263,7 +262,6 @@ You need depth in the technical work and range with people. Most candidates only
 - [FinOps for AI Overview: FinOps Foundation (official free guide)](https://www.finops.org/wg/finops-for-ai-overview/), 2 hours
 - [How to Forecast AI Services Costs in Cloud: FinOps Foundation](https://www.finops.org/wg/how-to-forecast-ai-services-costs-in-cloud/), 1 hour
 - [Optimize LLM Costs & Streamline Processes: Coursera (free audit)](https://www.coursera.org/learn/optimize-llm-costs-and-streamline-processes), 3 hours
-- [Complete AI Security & AgentOps Masterclass: YouTube (8hrs, covers guardrails + cost)](https://www.youtube.com/watch?v=rQE3w8Qjx98), 3 hours
 
 </details>
 
@@ -317,7 +315,7 @@ You need depth in the technical work and range with people. Most candidates only
 
 - [Google Technical Writing Courses: TW1 and TW2 (self-paced)](https://developers.google.com/tech-writing), 6 hours
 - [Google SRE Book: online, chapters 1 to 8 essential for FDEs](https://sre.google/sre-book/table-of-contents/), 8 hours
-- [Y Combinator: How to Talk to Users (YouTube)](https://www.youtube.com/watch?v=MT4Ig2uqjTc), 2 hours
+- [Y Combinator: How to Talk to Users (YouTube)](https://www.youtube.com/watch?v=MT4Ig2uqjTc), 30 minutes
 
 </details>
 
@@ -332,7 +330,7 @@ You need depth in the technical work and range with people. Most candidates only
 
 - [GitHub: writing good READMEs (official guide)](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes), 1 hour
 - [How to record your first video (Loom)](https://www.loom.com/learn/how-to-record-your-first-video), 30 minutes
-- [2026 FDE complete career guide (research-backed, free article)](https://hashnode.com/blog/a-complete-2026-guide-to-the-forward-deployed-engineer), 1 hour
+- [2026 FDE complete career guide (free article)](https://hashnode.com/blog/a-complete-2026-guide-to-the-forward-deployed-engineer), 1 hour
 
 </details>
 

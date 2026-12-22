@@ -4,10 +4,14 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.add('js');   // site.css hides script-only controls without this
 
 const memory = {
   read(key, fallback) {
-    try { return JSON.parse(localStorage.getItem('pathfinder.' + key)) ?? fallback; }
+    try {
+      const value = JSON.parse(localStorage.getItem('pathfinder.' + key)) ?? fallback;
+      return typeof value === typeof fallback && Array.isArray(value) === Array.isArray(fallback) ? value : fallback;
+    }
     catch { return fallback; }
   },
   write(key, value) {
@@ -159,6 +163,7 @@ if (planner) {
 
   $('.tabs', planner).addEventListener('change', event => {
     showTrack(event.target.value);
+    memory.write('track', event.target.value);
     // Keep the chosen tab in view on a phone, without moving the page.
     const row = event.currentTarget, label = event.target.parentElement;
     row.scrollTo({ left: label.offsetLeft - (row.clientWidth - label.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
@@ -168,6 +173,8 @@ if (planner) {
   document.fonts?.ready.then(moveMarker);
 
   slider.value = memory.read('pace', 6);
+  const savedTab = $(`.tabs input[value="${memory.read('track', '')}"]`, planner);
+  if (savedTab) savedTab.checked = true;
   showTrack($('.tabs :checked', planner).value);
 
   // Coming back with the Back button should show fresh progress.
@@ -242,11 +249,13 @@ if (trackKey) {
     toast.classList.add('show');
     clearTimeout(hiding);
     hiding = setTimeout(() => toast.classList.remove('show'), 6000);
+    $('button', toast).focus();
     $('button', toast).onclick = () => {
       saved.ticks = before;
       save();
       applySaved();
       toast.classList.remove('show');
+      $('.clear').focus();
     };
   });
 
@@ -256,7 +265,10 @@ if (trackKey) {
   function openModule(id) {
     const module = document.getElementById(id);
     if (!module?.matches('.module')) return false;
-    if (showView) return showView(id, true);
+    if (showView) {
+      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      return showView(id, true);
+    }
     module.open = true;
     module.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
     return true;

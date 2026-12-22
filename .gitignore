@@ -44,3 +44,6 @@ docs/local/
 docs/career-pathfinder.zip
 docs/START-PROMPT.md
 docs/CLAUDE.md
+
+# Agent worktrees made by Claude Code
+.claude/worktrees/

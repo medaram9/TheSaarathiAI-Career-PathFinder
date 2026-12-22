@@ -96,6 +96,8 @@ These rules cover pages, the README, commit messages and pull requests.
 | `llms.txt` | A short map of the site for AI agents: tracks, hours, page parts and tech stack |
 | `docs/DESIGN-PROMPT.md` | The full design spec |
 | `docs/DECISIONS.md` | Every design and content choice, with the reason and the number behind it. Read a row before undoing it |
+| `docs/AUDIT.md` | The last site audit: each finding and where it stands |
+| `docs/prompts/site-audit.md` | The prompt that runs that audit again |
 | `fonts/`, `icon.svg` | Typeface, its license and the site icon |
 
 It is plain HTML, CSS and JavaScript. There is no framework, build step, package or tracking. Keep it that way.

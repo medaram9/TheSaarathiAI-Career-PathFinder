@@ -92,6 +92,10 @@ a, li, label { overflow-wrap: anywhere; }
 .panel .secondary { border-color: rgb(255 255 255 / .5); color: #fff; }
 .quiet { min-height: 44px; padding: 0; border: 0; background: none; font-size: 1rem; }
 
+/* Controls that only work with site.js. Without it they would show and do nothing (audit U1),
+   and the planner tab would be ink on the track color at 2.68:1 (audit A1). */
+html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions a[href="#level"], .planner .tabs, .planner .pace-row, .planner .pace) { display: none; }
+
 /* ---------- Page header ---------- */
 
 .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid transparent; transition: border-color var(--base); }

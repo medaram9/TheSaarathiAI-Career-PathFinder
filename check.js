@@ -15,7 +15,7 @@ const sum = numbers => Math.round(numbers.reduce((total, n) => total + Number(n)
 
 const banned = ['unlock', 'unleash', 'elevate', 'empower', 'seamless', 'robust', 'cutting edge', 'cutting-edge',
   'game changing', 'game-changing', 'supercharge', 'journey', 'dive in', 'ultimate', 'revolutionize',
-  'world class', 'world-class', 'industry leading', 'verified', 'trusted by'];
+  'world class', 'world-class', 'industry leading', 'verified', 'trusted', 'research-backed'];
 
 function checkWriting(file) {
   const text = read(file)

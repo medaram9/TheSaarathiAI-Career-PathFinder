@@ -95,6 +95,7 @@ These rules cover pages, the README, commit messages and pull requests.
 | `check.js` | Checks the writing rules and that all hours agree |
 | `llms.txt` | A short map of the site for AI agents: tracks, hours, page parts and tech stack |
 | `docs/DESIGN-PROMPT.md` | The full design spec |
+| `docs/DECISIONS.md` | Every design and content choice, with the reason and the number behind it. Read a row before undoing it |
 | `fonts/`, `icon.svg` | Typeface, its license and the site icon |
 
 It is plain HTML, CSS and JavaScript. There is no framework, build step, package or tracking. Keep it that way.
@@ -190,7 +191,7 @@ If you can't do one of these, say so. Never report a check you didn't run.
 
 ## Still open
 
-The owner has not confirmed these yet. Do not treat them as settled.
+SathishKumarAI said yes to the first three on 2026-12-21 (`docs/DECISIONS.md`, "Settled"). medaram9 has not confirmed them yet, so they stay listed.
 
 - Forward deployed shows 190 hours, which is the sum of its modules. The old site said 168.
 - The homepage names Naresh Medaram and Akhila Kambhatla, taken from the Git history.

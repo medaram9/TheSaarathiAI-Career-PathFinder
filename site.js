@@ -424,7 +424,7 @@ if (planner) {
       const item = document.createElement('li');
       const swatch = document.createElement('i');
       swatch.className = 'p' + (index + 1);
-      item.append(swatch, phase.name, el('span', { className: 'hrs', textContent: `, ${phase.hours} h` }));
+      item.append(swatch, el('span', {}, phase.name, el('span', { className: 'hrs', textContent: `, ${phase.hours} h` })));   // one span, so the row gap stays out of the comma
       return item;
     }));
 

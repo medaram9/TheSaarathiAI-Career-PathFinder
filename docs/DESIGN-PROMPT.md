@@ -45,23 +45,25 @@ Neutral colors carry the interface.
 
 | Name | Value | Use |
 |---|---|---|
-| Ink | `#101318` | Headings, body text, dark buttons |
-| Ink soft | `#50566A` | Secondary text. At least 4.5:1 on white and on Mist |
-| Line | `#E4E6EA` | Card borders and dividers |
-| Line strong | `#CDD1D8` | Borders on hover, empty checkboxes |
-| Mist | `#F2F3F5` | Alternate sections, hover fill on rows |
-| White | `#FFFFFF` | Page and cards |
+| Paper | `#FAF8F4` | The page. Warm, like gofun white |
+| Surface | `#FFFFFF` | Cards, modules, dialogs |
+| Ink | `#1C1B19` | Headings, body text, dark buttons. Warm, like sumi |
+| Ink soft | `#57544D` | Secondary text. 7.12:1 on Paper, 6.52:1 on Mist |
+| Line | `#E6E2DA` | Card borders and dividers |
+| Line strong | `#CBC5B9` | Borders on hover |
+| Control | `#8D887D` | Checkbox and week borders. 3.33:1 on Paper, the 3:1 that controls need |
+| Mist | `#F1EEE8` | Alternate sections, hover fill on rows |
 
-Each track owns one color. All five pass 4.5:1 with white text on top.
+Each track owns one color, a muted traditional dye. All six pass 4.5:1 with white text on top, and as text on Paper. Each sits at its own lightness, so the six stay apart for color-blind readers.
 
 | Track | Color | Value |
 |---|---|---|
-| Forward deployed engineer | Cobalt | `#2446C9` |
-| Network engineer | Teal | `#0D6B66` |
-| DevOps engineer | Vermilion | `#B23A14` |
-| Full stack Python | Bronze | `#7D5300` |
-| Data engineer | Berry | `#962653` |
-| Machine learning engineer | Violet | `#6D28D9` |
+| Forward deployed engineer | Gunjo blue | `#3267AB` |
+| Network engineer | Nando teal | `#1A6E6F` |
+| DevOps engineer | Bengara red | `#863F2C` |
+| Full stack Python | Odo ochre | `#8A5E0F` |
+| Data engineer | Jaju plum | `#72233C` |
+| Machine learning engineer | Edo purple | `#4A4074` |
 
 On a white surface, phases step down in strength by mixing the track color with white: 100%, 76%, 56%, 40%, 27%. On a colored surface, phases are white at 100%, 76%, 56%, 40% and 27% opacity. The order never changes, so the strip always reads from strong to light.
 

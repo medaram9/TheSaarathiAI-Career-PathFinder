@@ -42,16 +42,16 @@ If you are unsure about an idea, ask: does it help someone choose a track or fin
 
 ## Style and theme, in short
 
-**Color.** White, Mist `#f2f3f5`, Ink `#101318` and Ink soft `#50566a` carry the interface. Color only ever means "this belongs to a track".
+**Color.** Paper `#faf8f4` (the page), white cards, Mist `#f1eee8`, Ink `#1c1b19` and Ink soft `#57544d` carry the interface. Checkbox borders use Control `#8d887d`, which keeps 3:1. Color only ever means "this belongs to a track".
 
 | Track | Class | Color |
 |---|---|---|
-| Forward deployed engineer | `fde` | `#2446c9` |
-| Network engineer | `network` | `#0d6b66` |
-| DevOps engineer | `devops` | `#b23a14` |
-| Full stack Python | `python` | `#7d5300` |
-| Data engineer | `data` | `#962653` |
-| Machine learning engineer | `ml` | `#6d28d9` |
+| Forward deployed engineer | `fde` | `#3267ab` |
+| Network engineer | `network` | `#1a6e6f` |
+| DevOps engineer | `devops` | `#863f2c` |
+| Full stack Python | `python` | `#8a5e0f` |
+| Data engineer | `data` | `#72233c` |
+| Machine learning engineer | `ml` | `#4a4074` |
 
 Put the class on a parent and use `var(--track)` inside. Never write a track color anywhere else.
 

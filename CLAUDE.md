@@ -55,7 +55,7 @@ If you are unsure about an idea, ask: does it help someone choose a track or fin
 
 Put the class on a parent and use `var(--track)` inside. Never write a track color anywhere else.
 
-**Type.** Mona Sans only, hosted in `fonts/`. Contrast comes from size and weight. Sentence case everywhere. Nothing under 14 px.
+**Type.** Mona Sans only, hosted in `fonts/`. Contrast comes from size and weight. Sentence case everywhere, except track names in the top bar, on the cards and as page titles, which capitalize each word ("Forward Deployed Engineer"; owner, 2026-12-22). Nothing under 14 px.
 
 **Space.** Use 4, 8, 12, 16, 24, 32, 48, 72 and 112.
 

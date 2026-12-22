@@ -7,6 +7,7 @@ in `docs/DESIGN-PROMPT.md` section 14 come first; this file settles the details 
 | Rule | Write | Not | Why |
 |---|---|---|---|
 | Case | Sentence case for titles, headings, buttons, skill check labels and project titles. Cap the first word after a colon. Keep proper nouns and acronyms | Title Case | The spec says sentence case everywhere. 56 of 62 module titles were Title Case |
+| Track names | Each word capitalized in the top bar, on the homepage cards, on track page titles and on the 404 list: "Forward Deployed Engineer", "Full Stack Python". Elsewhere in running text, sentence case | Sentence case | The owner asked for it, 2026-12-22 |
 | Pairs in labels | "Routing and switching" | "Routing, Switching" | A comma pair reads as a dot chain |
 | Serial comma | None: "courses, docs and labs" | "courses, docs, and labs" | The majority form, and the spec's own copy. Keep a comma only where it separates two clauses |
 | Hours on a resource | "domain, 3 hours"; under an hour "30 minutes" | "7hrs" in the name, "0.25 hours" | One place for the number, and no decimals under one |

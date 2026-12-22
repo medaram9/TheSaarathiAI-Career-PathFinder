@@ -25,7 +25,7 @@ const memory = {
 };
 
 // --- Settings that apply at once ---------------------------------------------
-// pathfinder.settings: { motion: "off", text: "large" | "larger", notes: false, steps: false }.
+// pathfinder.settings: { motion: "off", text: "large" | "larger", notes: false, steps: false, hours: true }.
 // A missing key means the default.
 
 const settings = memory.read('settings', {});
@@ -35,9 +35,28 @@ function applySettings() {
   root.style.fontSize = { large: '112.5%', larger: '125%' }[settings.text] ?? '';
   root.classList.toggle('hide-notes', settings.notes === false);
   root.classList.toggle('hide-steps', settings.steps === false);
+  root.classList.toggle('hours-off', settings.hours !== true);   // hour numbers show only when asked for (owner, 2026-12-21)
 }
 applySettings();
-const saveSettings = () => { memory.write('settings', settings); applySettings(); dispatchEvent(new Event('resize')); };
+const saveSettings = () => { memory.write('settings', settings); applySettings(); dispatchEvent(new Event('resize')); document.dispatchEvent(new Event('settings')); };
+const showHours = () => settings.hours === true;
+
+// Hour numbers that share a line with other words get their own span, so site.css can hide just
+// the number: "203 hours in 16 modules." and "youtube.com, 2.5 hours". Labels that are only hours
+// (.hours, phase totals, card totals) are hidden whole in site.css.
+function markHours() {
+  const wrap = (node, pattern) => {
+    const text = node.firstChild;
+    const match = text?.nodeType === 3 && text.textContent.match(pattern);
+    if (!match) return;
+    const rest = text.splitText(match.index);
+    rest.splitText(match[0].length);
+    rest.replaceWith(el('span', { className: 'hrs', textContent: rest.textContent }));
+  };
+  $$('.plan').forEach(plan => wrap(plan, /^\d+(\.\d+)? hours? in /));
+  $$('.resources small').forEach(small => wrap(small, /, [\d.]+ (hours?|minutes?)$/));
+}
+markHours();
 
 // --- Page header -----------------------------------------------------------
 
@@ -402,7 +421,7 @@ if (planner) {
       const item = document.createElement('li');
       const swatch = document.createElement('i');
       swatch.className = 'p' + (index + 1);
-      item.append(swatch, `${phase.name}, ${phase.hours} h`);
+      item.append(swatch, phase.name, el('span', { className: 'hrs', textContent: `, ${phase.hours} h` }));
       return item;
     }));
 
@@ -477,7 +496,7 @@ if (trackKey) {
 
     solid = new Set($$('.level fieldset').filter(f => saved.levels[$('input', f)?.name] === 'solid').map(f => f.dataset.module));
     hoursLeft = Math.round(modules.filter(module => !known(module)).reduce((sum, module) => sum + hoursOf(module), 0));
-    if (count && count < boxes.length || solid.size) tally.textContent += `. ${hoursLeft} hours left`;
+    if (showHours() && (count && count < boxes.length || solid.size)) tally.textContent += `. ${hoursLeft} hours left`;
     const next = modules.find(module => !known(module));
     const start = $('.start');
     start.href = next ? '#' + next.id : '#projects';
@@ -485,6 +504,7 @@ if (trackKey) {
     document.dispatchEvent(new CustomEvent('progress', { detail: { count, total: boxes.length, left: hoursLeft } }));
   }
 
+  document.addEventListener('settings', () => showProgress());   // "Show hours" changes the tally text
   function applySaved() {
     [...boxes, ...steps].forEach(box => { box.checked = Boolean(saved.ticks[box.id]); });
     showProgress();
@@ -693,12 +713,12 @@ if (trackKey) {
   // --- Track page: plan ------------------------------------------------------
 
   const plan = $('.plan');
-  const planText = plan?.textContent;
+  const planText = plan ? [...plan.childNodes] : [];   // nodes, not text, so the hour span from markHours() survives
   function showPlan() {
     if (!plan) return;
     const pace = memory.read('pace', 6);
     const date = Object.assign(document.createElement('span'), { className: 'plan-date tl', textContent: ` At ${pace} hours a week, you’d finish by ${finishDate(weeksFor(Number(plan.dataset.hours), pace))}.` });
-    plan.replaceChildren(planText, date, ...[...plan.querySelectorAll('.info')].flatMap(info => [' ', info]));   // keep its info button
+    plan.replaceChildren(...planText, date, ...[...plan.querySelectorAll('.info')].flatMap(info => [' ', info]));   // keep its info button
   }
   showPlan();
 
@@ -735,7 +755,7 @@ if (trackKey) {
         const skills = $$('.check:not(.step) input', phase);
         return el('li', {}, el('b', { textContent: $('h3', phase).textContent }),
           el('span', { className: 'bar' }, el('i', { style: `width: ${all ? done / all * 100 : 0}%` })),
-          el('small', { textContent: `${roundH(done)} of ${roundH(all)} hours, ${skills.filter(box => box.checked).length} of ${skills.length} skills` }));
+          el('small', { textContent: (showHours() ? `${roundH(done)} of ${roundH(all)} hours, ` : '') + `${skills.filter(box => box.checked).length} of ${skills.length} skills` }));
       }));
       const rated = modules.filter(module => !module.classList.contains('complete') && known(module)).map(module => $('.title', module).dataset.short);
 
@@ -762,7 +782,7 @@ if (trackKey) {
 
       progressView.replaceChildren(el('div', { className: 'wrap' },
         el('h2', { textContent: 'Your progress', tabIndex: -1 }),
-        el('p', { className: 'lead', textContent: `${roundH(total - hoursLeft)} of ${roundH(total)} hours done. ${ticked} of ${boxes.length} skills ticked.` }),
+        el('p', { className: 'lead', textContent: (showHours() ? `${roundH(total - hoursLeft)} of ${roundH(total)} hours done. ` : '') + `${ticked} of ${boxes.length} skills ticked.` }),
         bars,
         rated.length ? el('p', { className: 'soft', textContent: `Rated Solid in the skill check, so counted as known: ${rated.join(', ')}.` }) : null,
         weeks));
@@ -1114,6 +1134,7 @@ function buildSettings() {
         app.pane && Object.assign(row('paneLeft', 'Modules pane', null, toggle('Show the modules pane', () => app.pane.get('side'), on => app.pane.set('side', on))), { className: 'setting wide-only' }),
         app.pane && row('paneRight', 'Progress pane', null, toggle('Show the progress pane', () => app.pane.get('rail'), on => app.pane.set('rail', on)))),
       section('Timeline',
+        row('clock', 'Show hours', 'Hours on modules, phases, tracks and courses.', toggle('Show hours', () => showHours(), on => { settings.hours = on || undefined; saveSettings(); })),
         row('calendar', 'Show my timeline', null, toggle('Show my timeline', () => timeline.on === true, on => setTimeline({ on }))),
         $('.pace') && row('clock', 'Hours a week', null, el('div', { className: 'setting-pace' }, pace, paceOut)),
         row('flag', 'Start date', `Saved only when you press. Time zone: ${zone}.`, start)),

@@ -817,3 +817,7 @@ body:not(.shell) .top.away:not(:focus-within) { transform: translateY(-100%); }
   .phase-bars li { grid-template-columns: 1fr; }
   .phase-bars small { grid-column: 1; }
 }
+
+/* Hour numbers, hidden until "Show hours" is on in Settings (site.js markHours, applySettings).
+   The bars and strips stay: they show no numbers. Without the script every hour shows. */
+html.hours-off :is(.hrs, .module .hours, .phase-head .soft, .project-hours, .card .facts b, .planner .sums, .side a small, .plan .info) { display: none; }

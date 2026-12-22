@@ -61,6 +61,7 @@ Each track owns one color. All five pass 4.5:1 with white text on top.
 | DevOps engineer | Vermilion | `#B23A14` |
 | Full stack Python | Bronze | `#7D5300` |
 | Data engineer | Berry | `#962653` |
+| Machine learning engineer | Violet | `#6D28D9` |
 
 On a white surface, phases step down in strength by mixing the track color with white: 100%, 76%, 56%, 40%, 27%. On a colored surface, phases are white at 100%, 76%, 56%, 40% and 27% opacity. The order never changes, so the strip always reads from strong to light.
 
@@ -172,7 +173,7 @@ There are three kinds of card on the site. They must not look identical, because
 - On press, the card returns to its resting height. It should feel like pushing something down.
 - If the visitor has ticked skills on that track, the last line changes from "14 modules" to "12 of 64 skills ticked".
 
-The first two cards are wider than the other three. This fills the grid without a hole and gives the page some rhythm.
+With six tracks, the cards sit in two rows of three, so the grid has no hole.
 
 **Module card.** This opens in place. It does not go anywhere, so it does not lift.
 

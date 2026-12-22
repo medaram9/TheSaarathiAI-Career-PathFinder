@@ -4,7 +4,7 @@ This file is your memory for this project. Read all of it before you change anyt
 
 ## What we are trying to achieve
 
-Career Pathfinder is a free site by TheSaarathiAI. It has five tech career tracks. Each one is an ordered list of free courses, docs and labs, with the hours counted.
+Career Pathfinder is a free site by TheSaarathiAI. It has six tech career tracks. Each one is an ordered list of free courses, docs and labs, with the hours counted.
 
 **The visitor** has a job, a family or a degree in progress, and about six free hours a week. They have opened many free courses and finished none.
 
@@ -51,6 +51,7 @@ If you are unsure about an idea, ask: does it help someone choose a track or fin
 | DevOps engineer | `devops` | `#b23a14` |
 | Full stack Python | `python` | `#7d5300` |
 | Data engineer | `data` | `#962653` |
+| Machine learning engineer | `ml` | `#6d28d9` |
 
 Put the class on a parent and use `var(--track)` inside. Never write a track color anywhere else.
 
@@ -174,9 +175,9 @@ Change the token at the top of `site.css`, never a single use of it. Keep white 
 3. Design the phone and desktop versions together.
 4. Cover hover, press, keyboard focus and reduced motion.
 
-### Add a sixth track
+### Add another track
 
-Stop and ask the owner first. It needs a color, a planner tab, a card and a new grid layout.
+Stop and ask the owner first. The sixth track (machine learning, 2026-12-22) touched: a color in `site.css`, the switch link on every page, a planner tab, a card and its JSON entry in `index.html`, `TRACKS` and an icon in `site.js`, the next track link on the page before it, the README table, `llms.txt`, both issue forms and `404.html`. A seventh track needs the card grid looked at again: six cards sit in two rows of three.
 
 ## Before you say it is done
 

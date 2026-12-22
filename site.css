@@ -39,6 +39,7 @@
 .devops  { --track: #b23a14; }
 .python  { --track: #7d5300; }
 .data    { --track: #962653; }
+.ml      { --track: #6d28d9; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
@@ -207,7 +208,7 @@ html.js:not(.timeline-on) .tl { display: none; }
   padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: #fff;
   transition: transform var(--base) var(--out), border-color var(--fast);
 }
-.card:nth-child(-n+2) { grid-column: span 3; }
+.card:nth-child(-n+2) { grid-column: span 2; }   /* six tracks: two rows of three */
 /* The shadow fades on its own layer, which is cheaper than animating box-shadow. */
 .card::before { content: ""; position: absolute; inset: -1px; border-radius: 14px; box-shadow: var(--raised); opacity: 0; pointer-events: none; transition: opacity var(--base); }
 .card h3 a { text-decoration: none; }
@@ -645,6 +646,14 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
   .shell.hide-side .columns { grid-template-columns: minmax(0, 1fr) 340px; }
   .shell.hide-rail .columns { grid-template-columns: 280px minmax(0, 1fr); }
   .shell.hide-side.hide-rail .columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Six tracks and two pane buttons do not fit 1100 to 1359 px: the buttons show their icons; screen readers still hear the words. */
+@media (min-width: 1100px) and (max-width: 1359px) {
+  .pane-toggle .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pane-toggle { position: relative; min-width: 44px; }
+  .top .wrap > a[href^="https"] .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* icon only; the word stays for screen readers */
+  .top .wrap > a[href^="https"] { gap: 0; }
 }
 
 @media (max-width: 1099px) {

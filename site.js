@@ -64,6 +64,7 @@ const ICONS = {
   devops: 'M12 12c-2-2.7-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4z',
   python: 'M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1',
   data: 'M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  ml: 'M3 3v18h18M7 15l3-4 3 2 5-7',
 };
 
 function icon(name) {
@@ -148,7 +149,7 @@ function decorate() {
   $$('a[target="_blank"]').forEach(link => {
     if (!link.querySelector('.new-tab')) link.append(Object.assign(document.createElement('span'), { className: 'sr new-tab', textContent: ' (opens in a new tab)' }));
   });
-  const TRACKS = ['fde', 'network', 'devops', 'python', 'data'];
+  const TRACKS = ['fde', 'network', 'devops', 'python', 'data', 'ml'];
   const trackOf = el => TRACKS.find(k => el.classList.contains(k));
   // Track links show the track's icon in place of the plain swatch.
   $$('.switch a, .side li.tracks a').forEach(a => {
@@ -164,6 +165,9 @@ function decorate() {
   $$('a[href*="template=better-course"]').forEach(a => lead(a, 'course'));
   $$('a[href$="CONTRIBUTING.md"]').forEach(a => lead(a, 'code'));
   $$('a[href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder"]').forEach(a => lead(a, 'github'));
+  // The top bar's GitHub word sits in a span, so narrow screens can hide it and keep it for screen readers.
+  const gh = $('.top .wrap > a[href^="https"]');
+  if (gh && !gh.querySelector('.label')) [...gh.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => n.replaceWith(Object.assign(document.createElement('span'), { className: 'label', textContent: n.textContent })));
   lead($('.actions a[href="#level"]'), 'gauge');
   lead($('.clear'), 'reset');
   $$('.side li:not(.tracks) > a').forEach(a => {
@@ -740,9 +744,10 @@ if (trackKey) {
       const sideOpen = narrow.matches ? document.body.classList.contains('drawer') : panes.side !== false;
       document.body.classList.toggle('hide-side', !narrow.matches && panes.side === false);
       document.body.classList.toggle('hide-rail', panes.rail === false);
-      menu.replaceChildren(icon('paneLeft'), narrow.matches ? 'Modules' : panes.side === false ? 'Show modules' : 'Hide modules');
+      const label = text => Object.assign(document.createElement('span'), { className: 'label', textContent: text });
+      menu.replaceChildren(icon('paneLeft'), label(narrow.matches ? 'Modules' : panes.side === false ? 'Show modules' : 'Hide modules'));
       menu.setAttribute('aria-expanded', String(sideOpen));
-      progressButton.replaceChildren(icon('paneRight'), panes.rail === false ? 'Show progress' : 'Hide progress');
+      progressButton.replaceChildren(icon('paneRight'), label(panes.rail === false ? 'Show progress' : 'Hide progress'));
       progressButton.setAttribute('aria-expanded', String(panes.rail !== false));
     }
     const drawer = open => {

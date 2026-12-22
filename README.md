@@ -1,6 +1,6 @@
 # TheSaarathiAI Career Pathfinder
 
-Five free tracks into a tech career, by TheSaarathiAI. Every module is in order, with its hours counted.
+Six free tracks into a tech career, by TheSaarathiAI. Every module is in order, with its hours counted.
 
 **[Open the site](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/)**
 
@@ -11,6 +11,7 @@ Five free tracks into a tech career, by TheSaarathiAI. Every module is in order,
 | [DevOps engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/DevOps-Pathfinder-By_TheSaarathiai-Preview.html) | 35 | 10 | For people who would rather automate a job than do it twice. |
 | [Full stack Python](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Python-Pathfinder-By_TheSaarathiai-Preview.html) | 21 | 8 | For people starting from zero who want one language they know well. |
 | [Data engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/DataEngineer-Pathfinder-By_TheSaarathiai-Preview.html) | 82 | 12 | For people who like SQL and wonder where the tables come from. |
+| [Machine learning engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/MLEngineer-Pathfinder-By_TheSaarathiai-Preview.html) | 91 | 12 | For people who can write Python and want to train, ship and run models for a living. |
 
 ## Edit the site
 

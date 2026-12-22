@@ -13,6 +13,7 @@ body:
         - DevOps engineer
         - Full stack Python
         - Data engineer
+        - Machine learning engineer
     validations:
       required: true
   - type: input

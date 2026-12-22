@@ -23,6 +23,8 @@ Read the row before you change a feature; update it in the same commit.
 | Start, Continue, See the projects | Progress pane | `showProgress()` | | Links to the first module |
 | Reading note | Top of every module | `.reading` in the HTML | | Shows |
 | Study checklist | End of every module | `.check.step` in the HTML; saved with the ticks | `pathfinder.<track>.ticks` (`m5-s1` ids) | Boxes tick, but nothing is saved |
+| Project hours | Every project | `data-hours` and `.project-hours` in the HTML | | Shows |
+| Plan my projects | Projects section | "Track page: optional project plans" in `site.js` | `pathfinder.<track>.plan` | Not shown |
 | Skill check | Track pages | `.level` in the HTML; skill check part of `site.js` | `pathfinder.<track>.levels` | Hidden, because it needs the script |
 | Clear and Undo | Progress pane, toast | `site.js` "Clear now, offer Undo after" | | Hidden |
 | Icons | Module parts, resources, panes, links | `ICONS` and `decorate()` in `site.js` | | Not shown; every label is still text |
@@ -53,7 +55,7 @@ All keys start with `pathfinder.` and live in `localStorage`. Nothing is sent an
 
 | Key | Holds | Written by |
 |---|---|---|
-| `pathfinder.<track>` | `{ ticks: { id: 1 }, levels: { skill: "new" or "some" or "solid" } }` | Ticks, checklist steps, skill check |
+| `pathfinder.<track>` | `{ ticks: { id: 1 }, levels: { skill: "new" or "some" or "solid" }, plan: { on: true, dates: { 1: "2027-03-01" } } }` | Ticks, checklist steps, skill check, project plan |
 | `pathfinder.pace` | Hours a week, 2 to 20 | Planner and progress slider |
 | `pathfinder.track` | Last track picked in the planner | Planner tabs |
 | `pathfinder.panes` | `{ side: false, rail: false }` when a pane is folded | Hide modules, Hide progress |

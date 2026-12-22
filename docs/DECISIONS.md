@@ -64,6 +64,8 @@ see `.github/CODEOWNERS`).
 | 42 | 2026-12-22 | Six info buttons, one sentence each, in a native popover under the button | Owner asked for information icons. Only blocks whose purpose is not obvious get one. The popover lives in body, so the heading it explains keeps its own name. | Opens 8 px under its button, Escape closes it. 44 px on phones. |
 | 43 | 2026-12-22 | Each project shows "About N hours", and "Plan my projects" is off until the learner turns it on | Owner: everyone goes at their own pace, so planning is an option, not a default. A countdown or a fixed deadline would invent a date and turn into guilt. When on, each project shows its weeks at the learner's weekly hours and an optional finish date with a calm "On track" or "Tight". | Off by default. On: 3 weeks at 6 hours, 2 at 12. A date 70 days out reads "On track", 10 days out "Tight". Kept after a reload. |
 | 44 | 2026-12-22 | Project hours are estimates drafted from each brief, kept out of the track totals | No source gave them. Track totals stay the sum of module hours, so the planner and check.js are unchanged. | 20 projects, 3 to 25 hours. On the questions list for Naresh. |
+| 45 | 2026-12-22 | TheSaarathiAI leads the brand; Career Pathfinder sits under it | Owner: TheSaarathiAI is the main title. The repo name and the GitHub account agree. | All six pages, page titles, README and llms.txt headings. |
+| 46 | 2026-12-22 | Each track has one icon, drawn in its own color: a rocket, linked nodes, an infinity loop, braces, a database | Owner asked for icons on the track names. Color already means track; the shape now says which track without reading. | Top bar switch, drawer, homepage cards and the overview title. No tinted tiles. |
 
 ## Settled on 2026-12-21
 

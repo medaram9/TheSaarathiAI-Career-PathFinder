@@ -58,6 +58,12 @@ const ICONS = {
   next: 'M9 18l6-6-6-6',
   paneLeft: 'M3 4h18v16H3zM9 4v16',
   paneRight: 'M3 4h18v16H3zM15 4v16',
+  // one per track, drawn in the track's color: color means track, and the shape says which
+  fde: 'M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5',
+  network: 'M16 16h6v6h-6zM2 16h6v6H2zM9 2h6v6H9zM5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8',
+  devops: 'M12 12c-2-2.7-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4z',
+  python: 'M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1',
+  data: 'M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
 };
 
 function icon(name) {
@@ -128,6 +134,18 @@ function decorate() {
     a.prepend(kind);
   });
   const lead = (el, name) => { if (el && !el.querySelector('.ico')) el.prepend(icon(name)); };
+  const TRACKS = ['fde', 'network', 'devops', 'python', 'data'];
+  const trackOf = el => TRACKS.find(k => el.classList.contains(k));
+  // Track links show the track's icon in place of the plain swatch.
+  $$('.switch a, .side li.tracks a').forEach(a => {
+    const key = trackOf(a);
+    if (!key || a.querySelector('.ico')) return;
+    a.querySelector('i')?.remove();
+    a.prepend(icon(key));
+  });
+  $$('.card').forEach(card => lead($('h3', card), trackOf(card)));
+  const page = TRACKS.find(k => document.body.classList.contains(k));
+  if (page) lead($('.track-top h1'), page);
   $$('a[href$="/issues"]').forEach(a => lead(a, 'flag'));
   $$('a[href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder"]').forEach(a => lead(a, 'github'));
   lead($('.actions a[href="#level"]'), 'gauge');

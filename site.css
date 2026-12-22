@@ -495,6 +495,9 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
 .switch { display: flex; gap: 2px; margin-right: auto; padding: 3px; border-radius: 10px; background: var(--mist); }
 .top .switch a { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 7px; font-size: .9375rem; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast), box-shadow var(--fast); }
 .switch i { width: 8px; height: 8px; border-radius: 2px; background: var(--track); }
+.switch .ico, .side .tracks .ico { width: 16px; height: 16px; color: var(--track); }   /* the track's icon replaces its swatch */
+.card h3 .ico { width: 20px; height: 20px; margin-right: 8px; vertical-align: -2px; color: var(--track); }
+.track-top h1 .ico { width: .7em; height: .7em; margin-right: .2em; vertical-align: -.02em; color: var(--track); stroke-width: 2.2; }
 .top .switch a:hover { color: var(--ink); background: rgb(255 255 255 / .6); }
 .top .switch a[aria-current] { color: var(--ink); font-weight: 560; background: #fff; box-shadow: 0 1px 3px rgb(21 24 30 / .18); }
 .top a[href$="#tracks"] { display: none; }   /* the switch replaces it on wide screens */

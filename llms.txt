@@ -41,4 +41,4 @@ Each track is drawn as a time strip. It is one bar cut into modules, and the wid
 
 ## Optional
 
-- [Homepage](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/): the planner, the five track cards and an example module.
+- [Homepage](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/): the planner, the six track cards and an example module.

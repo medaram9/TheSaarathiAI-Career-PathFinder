@@ -121,7 +121,7 @@ All content lives in the HTML. If the script fails, every module and link must s
 - The top bar slides away while the center pane (or the homepage) scrolls down and returns on any scroll up (`autoHideBar()` in `site.js`). On track pages it is `position: relative`, because sticky would pin it.
 - Hour numbers hide until "Show hours" is on (`html.hours-off`). A new label that shows hours needs its selector in the "Hour numbers" rule in `site.css`, or a `.hrs` span if it shares a line with other words.
 - The gear opens Settings (`buildSettings()` in `site.js`). Each row writes the key its feature already uses; add a row there when you add a default.
-- The "Modules pane" and "Progress pane" switches live in Settings only; they fold the side panes and the choice is saved under `pathfinder.panes`. Under 1100 px the top bar keeps one "Modules" button, which opens the drawer, which also lists the five tracks.
+- The "Modules pane" and "Progress pane" switches live in Settings only; they fold the side panes and the choice is saved under `pathfinder.panes`. Under 1100 px the top bar keeps one "Modules" button, which opens the drawer, which also lists the six tracks.
 - Progress is stored in the browser under those ids. **If you change an id, visitors lose their ticks.** Give new modules new ids and leave old ones alone.
 - The homepage example is a copy of Network module `m2`. Change both together.
 - The homepage is one plain page. There is no app screen on it.

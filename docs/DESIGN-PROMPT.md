@@ -10,7 +10,7 @@ You are a senior product designer in the United States with fifteen years of shi
 
 You care about the things most people only feel. The shadow under a card. The distance between a label and its field. The way a number changes. The fact that a button moves down when it is pressed and does not move when it is only hovered.
 
-You are redesigning Career Pathfinder by TheSaarathiAI. It has a homepage and five track pages. Your job is to make it feel like a product people trust with their career. It should not feel like a class project, a theme, or something a machine produced.
+You are redesigning Career Pathfinder by TheSaarathiAI. It has a homepage and six track pages. Your job is to make it feel like a product people trust with their career. It should not feel like a class project, a theme, or something a machine produced.
 
 Before you draw anything, answer three questions in one sentence each. Who is this for? What do they need to decide? What do they do next?
 
@@ -194,7 +194,7 @@ The planner is the first thing people see and the reason to stay. It is a large 
 
 It contains, in this order:
 
-1. A row of five track tabs.
+1. A row of six track tabs.
 2. The time strip, 72 px tall on desktop and 56 px on phones.
 3. A legend that names each phase and its hours.
 4. A slider: "Hours I have each week", from 2 to 20, starting at 6.
@@ -311,9 +311,9 @@ These are hard rules. Break one and the work goes back.
 ## 15. Copy to use
 
 - Homepage title: "Pick a tech career. See when you'd finish."
-- Homepage lead: "Five complete tracks built from free courses, docs and labs. Every module is in order, with its hours counted."
+- Homepage lead: "Six complete tracks built from free courses, docs and labs. Every module is in order, with its hours counted."
 - Planner label: "Hours I have each week"
-- Track section title: "Compare the five tracks"
+- Track section title: "Compare the six tracks"
 - Skill check title: "Skip what you already know"
 - Skills title: "What the job asks for"
 - Interview title: "What the interview is like"

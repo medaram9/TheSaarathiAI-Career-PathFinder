@@ -191,12 +191,14 @@ if (trackKey) {
   saved.ticks ??= {};
   saved.levels ??= {};
   const save = () => memory.write(trackKey, saved);
-  const boxes = $$('.check input');
+  // Skills count toward progress. Study steps (.step) are saved the same way but are not skills.
+  const boxes = $$('.check:not(.step) input');
+  const steps = $$('.step input');
   const strip = $('.track-top .strip');
 
   function showProgress() {
     modules.forEach(module => {
-      const all = $$('.check input', module);
+      const all = $$('.check:not(.step) input', module);
       const done = all.filter(box => box.checked).length / all.length;
       module.style.setProperty('--done', done);
       module.classList.toggle('complete', done === 1);
@@ -207,7 +209,7 @@ if (trackKey) {
     if (!tally) return;
     const count = boxes.filter(box => box.checked).length;
     tally.textContent = count === boxes.length ? 'Every skill ticked. Time to apply.' : `${count} of ${boxes.length} skills ticked`;
-    $('.clear').hidden = count === 0;
+    $('.clear').hidden = count === 0 && !steps.some(box => box.checked);
 
     const next = modules.find(module => !module.classList.contains('complete')) ?? modules[0];
     const start = $('.start');
@@ -217,11 +219,11 @@ if (trackKey) {
   }
 
   function applySaved() {
-    boxes.forEach(box => { box.checked = Boolean(saved.ticks[box.id]); });
+    [...boxes, ...steps].forEach(box => { box.checked = Boolean(saved.ticks[box.id]); });
     showProgress();
   }
 
-  boxes.forEach(box => box.addEventListener('change', () => {
+  [...boxes, ...steps].forEach(box => box.addEventListener('change', () => {
     if (box.checked) saved.ticks[box.id] = 1;
     else delete saved.ticks[box.id];
     save();

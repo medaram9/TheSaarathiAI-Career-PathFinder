@@ -294,6 +294,18 @@ a, li, label { overflow-wrap: anywhere; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
 .build { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 
+/* ---------- Module reading note and study checklist ----------
+   The note opens a module so the learner knows what the topic is before ticking anything.
+   Checklist ticks are saved like skill ticks (site.js) but never count as skills. */
+
+.reading { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.reading p { margin-top: 4px; }
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 8px 0 0; }
+.terms dt { font-weight: 560; }
+.terms dd { margin: 2px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--ink-soft); }
+.steps { margin-top: 24px; padding: 16px 20px 8px; border-radius: 10px; background: var(--mist); }
+.inside .steps h4 { margin-top: 0; }
+
 /* ---------- Skill check ---------- */
 
 .level { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; margin-top: 32px; }

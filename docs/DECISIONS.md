@@ -50,6 +50,8 @@ see `.github/CODEOWNERS`).
 | 27 | 2026-12-21 | `check.js` checks the hours and module counts in `llms.txt` | A copied number drifts. | Armed run with a long dash, 60 hours and 13 modules on the Network line: all three reported. |
 | 29 | 2026-12-22 | FDE Module 7 is 20 hours, not 16, and says to pick one cloud | Its links are one path per cloud. The GCP path alone is 20 hours, so 16 could not be finished. The FDE total becomes 194. | Resources listed: 20 + 3 + 3 + 3 hours plus AWS, as alternatives. |
 | 30 | 2026-12-22 | Add FDE Module 16, "Deploying in the Customer's Environment", in phase 4 | A forward deployed engineer often has to run the system inside the customer's estate. The track covered discovery (m12), security (m15) and cloud (m7), but not private networking, workload identity, security questionnaires or self-hosted models. | 9 hours, 5 resources, each opened: Private Service Connect, GKE workload identity, vLLM Docker, CSA CAIQ v4.1, SRE Workbook on-call. FDE total 203 hours, 16 modules. |
+| 31 | 2026-12-22 | Every module opens with a reading note and ends with a study checklist | Owner asked for more to read and understand, and a checklist. The skill ticks say what you can do; nothing said what the topic is or in what order to study it. | 62 modules and the homepage example, all with both. node check.js holds the new text to the writing rules. |
+| 32 | 2026-12-22 | Checklist ticks are saved with skill ticks but never counted as skills | A study step is not a skill. Counting it would change "12 of 64 skills" and the rings. Sharing the saved object means Clear and Undo cover both with no new code. | Ticking a step: tally stays 0 of 64, ring stays 0, Clear shows, reload keeps it, Clear unticks it. |
 
 ## Settled on 2026-12-21
 

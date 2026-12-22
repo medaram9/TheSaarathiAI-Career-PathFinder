@@ -220,6 +220,8 @@ The first button is smart. On a first visit it says "Start with" and the first m
 
 **Modules.** They are grouped by phase. In the app screen a module is always open, and its phase title and hours sit above it.
 
+**Inside a module.** It opens with a reading note: "What it is", "Why the job needs it" and three or four key terms. Then the skills to tick and the free resources. It ends with "Your study checklist", three to five ordered steps on a Mist panel. Checklist ticks are saved like skill ticks, but they are not skills, so they never change the tally or the ring.
+
 **Modules.** They are grouped by phase. Each group has a title and its hours. A quiet button opens or closes all of them.
 
 **Skill check.** Each row has a skill and three choices: New, Some, Solid. The choices are one joined control with a white thumb that slides to the answer. Results appear in a panel beside the list and stay in view as you scroll. Before the first answer, the panel says what will appear there. Every result is a link that opens the right module.

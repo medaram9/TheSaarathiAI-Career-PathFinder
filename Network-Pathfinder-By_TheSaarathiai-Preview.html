@@ -86,6 +86,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>A network is a set of devices that pass data to each other over shared links. Networks are sized by reach, from one building to a city to the whole planet. Switches, routers and firewalls each do a different job on the path.</p>
+                <h4>Why the job needs it</h4>
+                <p>Every ticket you pick up starts with locating the fault on that path. You need the device roles and DNS straight before any config makes sense.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>LAN</dt><dd>A local network inside one site, usually built from switches and Ethernet.</dd></div>
+                  <div><dt>WAN</dt><dd>A network that links sites over long distances, often over carrier circuits or the internet.</dd></div>
+                  <div><dt>DNS</dt><dd>The service that turns a name like example.com into an IP address before a connection starts.</dd></div>
+                  <div><dt>Router</dt><dd>A device that forwards packets between different IP networks using a routing table.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m1-1"><span>Can you explain the difference between LAN, WAN, and MAN?</span></label>
               <label class="check"><input type="checkbox" id="m1-2"><span>Do you understand the role of DNS in network communication?</span></label>
@@ -96,6 +109,14 @@
                 <li><a href="https://www.netacad.com/courses/networking-basics"><span><b>Cisco NetAcad: Networking basics course</b><small>Cisco Networking Academy</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"><span><b>Professor Messer: Network+ N10-009 course</b><small>professormesser.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m1-s1"><span>Watch the first videos of the NetworkChuck: Free CCNA course playlist for the big picture.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s2"><span>Work through the Cisco NetAcad: Networking basics course modules on devices and media.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s3"><span>Use the Professor Messer: Network+ N10-009 course videos on network types and DNS.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s4"><span>Draw your home network and label each device as router, switch, firewall or access point.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s5"><span>Run nslookup on three sites and explain each step of the DNS lookup you saw.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m2">
@@ -106,6 +127,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>An IPv4 address is 32 bits split into a network part and a host part. Subnetting moves that split point to cut one block into smaller ones. Supernetting does the reverse and joins blocks into one summary route.</p>
+                <h4>Why the job needs it</h4>
+                <p>You'll plan address space for new sites and read routing tables all day. Wrong masks cause outages that look like routing faults.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Subnet mask</dt><dd>The bits that mark the network part of an address, written as 255.255.255.0 or as a prefix like /24.</dd></div>
+                  <div><dt>Broadcast address</dt><dd>The last address in a subnet, used to reach every host on it at once.</dd></div>
+                  <div><dt>RFC1918</dt><dd>The private ranges 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 that don't route on the internet.</dd></div>
+                  <div><dt>Supernet</dt><dd>A shorter prefix that covers several contiguous subnets, used to summarise routes.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m2-1"><span>Can you subnet a Class C, B, and A network from memory?</span></label>
               <label class="check"><input type="checkbox" id="m2-2"><span>Do you understand private vs public IP ranges (RFC1918)?</span></label>
@@ -117,6 +151,13 @@
                 <li><a href="https://www.davidc.net/sites/default/subnets/subnets.html"><span><b>Subnet Calculator Visualization</b><small>davidc.net</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv4-addressing-n10-009/"><span><b>Professor Messer: IPv4 addressing</b><small>professormesser.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m2-s1"><span>Watch Professor Messer: IPv4 addressing to learn binary and prefix notation.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s2"><span>Do twenty problems a day on Subnetting Practice (interactive) until you can solve them without paper.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s3"><span>Split a 10.10.0.0/16 block in the Subnet Calculator Visualization and check your own answers.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s4"><span>Plan a site with five VLANs of different sizes using VLSM, then summarise them as one route.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m3">
@@ -127,6 +168,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>The OSI model splits network work into seven layers, from cables up to the application. TCP gives ordered, acknowledged delivery while UDP sends without a session. SSH and TLS use public key crypto to agree on a session key.</p>
+                <h4>Why the job needs it</h4>
+                <p>Troubleshooting goes layer by layer, so you can say where a fault is and who owns it. Handshake and certificate faults are common on firewalls and load balancers.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Three-way handshake</dt><dd>The SYN, SYN-ACK and ACK exchange that opens a TCP connection.</dd></div>
+                  <div><dt>Session key</dt><dd>A shared symmetric key agreed at the start of an SSH or TLS session to encrypt bulk data.</dd></div>
+                  <div><dt>Certificate authority</dt><dd>A party that signs certificates so a client can trust a server's public key.</dd></div>
+                  <div><dt>ARP</dt><dd>The protocol that maps an IPv4 address to a MAC address on the local segment.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m3-1"><span>Can you name all 7 OSI layers and what happens at each?</span></label>
               <label class="check"><input type="checkbox" id="m3-2"><span>Do you understand TCP 3-way handshake vs UDP connectionless?</span></label>
@@ -137,6 +191,13 @@
                 <li><a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/understanding-the-osi-model-n10-009/"><span><b>Professor Messer: Understanding the OSI model</b><small>professormesser.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=CRdL1PcherM"><span><b>NetworkChuck: What is TCP/IP and OSI</b><small>NetworkChuck (YouTube)</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m3-s1"><span>Watch Professor Messer: Understanding the OSI model and write one line for each layer.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s2"><span>Watch NetworkChuck: What is TCP/IP and OSI and compare it to your notes.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s3"><span>Run ipconfig /all, arp -a and ping on your PC and explain every field you get back.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s4"><span>Capture a TCP handshake and a DNS query over UDP in Wireshark and mark each packet.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m4">
@@ -147,6 +208,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Cisco IOS is managed from a command line with user, privileged and config modes. You set identity, passwords and remote access, then save the running config. Simulators let you practise this without buying hardware.</p>
+                <h4>Why the job needs it</h4>
+                <p>Most enterprise gear still gets built and fixed from this CLI. Hardening a new box with SSH and secret passwords is a day one task.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>enable secret</dt><dd>The privileged mode password stored as a hash, which overrides the older enable password.</dd></div>
+                  <div><dt>running-config</dt><dd>The live config in RAM, lost on reload unless you copy it to startup-config.</dd></div>
+                  <div><dt>crypto key generate rsa</dt><dd>The command that builds the RSA key pair SSH needs, after you set hostname and ip domain-name.</dd></div>
+                  <div><dt>TFTP</dt><dd>A simple file transfer protocol used to back up and restore device configs.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m4-1"><span>Can you configure hostname, passwords, banners, and SSH from memory?</span></label>
               <label class="check"><input type="checkbox" id="m4-2"><span>Do you know the difference between enable password and enable secret?</span></label>
@@ -158,6 +232,14 @@
                 <li><a href="https://www.gns3.com"><span><b>GNS3: advanced network emulator</b><small>gns3.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://developer.cisco.com/docs/modeling-labs/cml-free/"><span><b>Cisco Modeling Labs Free</b><small>Cisco DevNet</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m4-s1"><span>Install Cisco Packet Tracer: network simulator and open a router and a PC.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s2"><span>Set hostname, enable secret, a banner and console and vty passwords from memory.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s3"><span>Enable SSH with ip domain-name, crypto key generate rsa and ip ssh version 2.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s4"><span>Move to GNS3: advanced network emulator or Cisco Modeling Labs Free for real IOS images.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s5"><span>Back up the config to a TFTP server, erase the router, then restore it and test SSH.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -172,6 +254,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Routing decides which next hop a packet takes to reach a remote network. OSPF and EIGRP share routes inside one company, and BGP shares them between companies. HSRP and GLBP give hosts a default gateway that survives a router failure.</p>
+                <h4>Why the job needs it</h4>
+                <p>Core and WAN work is mostly routing design and fault finding. A stuck OSPF neighbor or a wrong BGP attribute can take a whole site off the network.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>ABR</dt><dd>An OSPF router with interfaces in area 0 and another area, which summarises between them.</dd></div>
+                  <div><dt>Exstart</dt><dd>The OSPF neighbor state where routers pick master and slave before they swap database descriptions.</dd></div>
+                  <div><dt>Local preference</dt><dd>An iBGP attribute where the higher value wins, used to pick the exit point from your AS.</dd></div>
+                  <div><dt>HSRP preempt</dt><dd>A setting that lets the router with the higher priority take back the active role when it returns.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m5-1"><span>Can you configure OSPF single and multi-area with ABR/ASBR?</span></label>
               <label class="check"><input type="checkbox" id="m5-2"><span>Do you know all OSPF neighbor states: Down/INIT/2way/Exstart/Exchange/Loading/Full?</span></label>
@@ -195,6 +290,14 @@
                   <li>Route redistribution between all three protocols</li>
                 </ul>
               </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m5-s1"><span>Watch NetworkChuck: OSPF from zero and walk the neighbor states on paper.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s2"><span>Read Cisco: OSPF frequently asked questions for area types and DR election rules.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s3"><span>Follow GNS3: Your first topology to build a lab with six routers.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s4"><span>Add EIGRP with MD5 authentication and eBGP between two autonomous systems.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s5"><span>Build the multi-protocol lab with HSRP and redistribution, then fail a router and trace the reroute.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m6">
@@ -205,6 +308,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Switches forward frames inside a LAN using MAC address tables. VLANs split one switch into separate broadcast domains, and trunks carry many VLANs on one link. STP blocks loops, and EtherChannel bundles links into one logical port.</p>
+                <h4>Why the job needs it</h4>
+                <p>Access and distribution layers are where most user faults land. A bad trunk or an STP change can black hole a whole floor.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Root bridge</dt><dd>The switch with the lowest bridge ID, which is priority first and MAC address second.</dd></div>
+                  <div><dt>Designated port</dt><dd>The port on each segment with the best path to the root, which forwards frames.</dd></div>
+                  <div><dt>LACP</dt><dd>The open standard protocol that negotiates an EtherChannel, with active and passive modes.</dd></div>
+                  <div><dt>Sticky MAC</dt><dd>Port security that learns the connected MAC address and saves it into the running config.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m6-1"><span>Can you explain STP root bridge election: bridge priority and MAC address?</span></label>
               <label class="check"><input type="checkbox" id="m6-2"><span>Do you know root port vs designated port selection criteria?</span></label>
@@ -216,6 +332,13 @@
                 <li><a href="https://www.netacad.com/courses/packet-tracer"><span><b>Cisco Packet Tracer: switching labs</b><small>netacad.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=cjFzOnm6u1g"><span><b>Jeremy's IT Lab: VLANs part 1</b><small>Jeremy's IT Lab (YouTube)</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m6-s1"><span>Watch Jeremy's IT Lab: VLANs part 1 and take notes on access and trunk ports.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s2"><span>Open Cisco Packet Tracer: switching labs and build three switches with two VLANs.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s3"><span>Set bridge priorities to force a chosen root, then predict each port role and check it.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s4"><span>Bundle two uplinks with LACP, add port security with violation restrict, and test with a rogue PC.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m7">
@@ -226,6 +349,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>These are the services that make an IP network usable for hosts. DHCP hands out addresses, NAT translates them at the edge, and NTP keeps clocks in step. QoS decides which traffic goes first when a link is full.</p>
+                <h4>Why the job needs it</h4>
+                <p>You'll fix users who get no address and apps that break behind NAT. Voice and video calls depend on QoS that you configure and tune.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>DHCP relay</dt><dd>A router setting, ip helper-address, that forwards client broadcasts to a DHCP server on another subnet.</dd></div>
+                  <div><dt>PAT</dt><dd>NAT overload, where many inside hosts share one public address using different source ports.</dd></div>
+                  <div><dt>Stratum</dt><dd>The distance from an NTP reference clock, where stratum 1 is attached to the source directly.</dd></div>
+                  <div><dt>Shaping</dt><dd>Buffering traffic above a rate to smooth it, where policing drops or remarks it instead.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m7-1"><span>Can you configure DHCP server and DHCP relay agent on a router?</span></label>
               <label class="check"><input type="checkbox" id="m7-2"><span>Do you know the difference between SNAT, DNAT, Static NAT, Dynamic NAT, and PAT?</span></label>
@@ -236,6 +372,13 @@
                 <li><a href="https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html"><span><b>Cisco: Configure NAT</b><small>cisco.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=2TZCfTgopeg"><span><b>Jeremy's IT Lab: NAT part 1</b><small>Jeremy's IT Lab (YouTube)</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m7-s1"><span>Watch Jeremy's IT Lab: NAT part 1 to learn inside local and inside global addresses.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s2"><span>Read Cisco: Configure NAT and note the commands for static NAT and PAT.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s3"><span>Build a lab with a DHCP server on one router and a relay agent on another.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s4"><span>Add PAT and NTP on the edge router, then check show ip nat translations.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -250,6 +393,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>ACLs filter packets by address, protocol and port at an interface. IPSec builds encrypted tunnels in two phases. DMVPN lets spokes build tunnels to each other on demand through a hub.</p>
+                <h4>Why the job needs it</h4>
+                <p>Branch links and partner connections run over these tunnels. Access audits and firewall change tickets are full of ACL work.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Extended ACL</dt><dd>An ACL that matches source, destination, protocol and port, placed close to the source.</dd></div>
+                  <div><dt>IKE Phase 1</dt><dd>The ISAKMP stage that authenticates peers and builds a secure channel for Phase 2.</dd></div>
+                  <div><dt>NHRP</dt><dd>The protocol DMVPN spokes use to ask the hub, the NHS, for another spoke's public address.</dd></div>
+                  <div><dt>Dynamic ARP Inspection</dt><dd>A switch feature that drops ARP replies not matching the DHCP snooping binding table.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m8-1"><span>Can you write Standard, Extended, Named, and Time-based ACLs?</span></label>
               <label class="check"><input type="checkbox" id="m8-2"><span>Can you configure IPSec IKE Phase 1 (isakmp) and Phase 2?</span></label>
@@ -261,6 +417,13 @@
                 <li><a href="https://www.youtube.com/watch?v=BW3fQgdf4-w"><span><b>Jeremy's IT Lab: WAN architectures and VPNs</b><small>Jeremy's IT Lab (YouTube)</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.cisco.com/c/en/us/support/docs/security-vpn/ipsec-negotiation-ike-protocols/217432-understand-ipsec-ikev1-protocol.html"><span><b>Cisco: Understand IPsec IKEv1</b><small>cisco.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m8-s1"><span>Watch Jeremy's IT Lab: WAN architectures and VPNs for the big picture of tunnel types.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s2"><span>Read Cisco: Understand IPsec IKEv1 and list each value that must match on both peers.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s3"><span>Write a named extended ACL and a time-based ACL in a lab, and test each rule.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s4"><span>Build a DMVPN with one hub and two spokes, then show a direct spoke to spoke tunnel forming.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m9">
@@ -271,6 +434,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Palo Alto firewalls classify traffic by application, user and content, not only by port. Panorama manages many firewalls from one place. Templates carry network settings, and device groups carry policy.</p>
+                <h4>Why the job needs it</h4>
+                <p>Many enterprises run Palo Alto at the edge and data centre. Rule changes, decryption and GlobalProtect issues make up a large share of firewall tickets.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Template stack</dt><dd>An ordered set of templates where the template higher in the list wins on a conflict.</dd></div>
+                  <div><dt>Device group</dt><dd>A Panorama container for policy and objects, which inherits down a parent and child tree.</dd></div>
+                  <div><dt>Pre-rule</dt><dd>A Panorama rule evaluated before the firewall's local rules, where post-rules come after them.</dd></div>
+                  <div><dt>App-ID</dt><dd>The engine that names the application in a flow, whatever port it uses.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m9-1"><span>Can you explain Panorama templates vs device groups and their hierarchy?</span></label>
               <label class="check"><input type="checkbox" id="m9-2"><span>Do you understand template stacks: how order of preference works?</span></label>
@@ -283,6 +459,13 @@
                 <li><a href="https://docs.paloaltonetworks.com/panorama/11-1/panorama-admin"><span><b>Palo Alto: Panorama overview</b><small>docs.paloaltonetworks.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin"><span><b>Palo Alto: PAN-OS admin guide</b><small>docs.paloaltonetworks.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m9-s1"><span>Read Palo Alto: Panorama overview and sketch the template and device group hierarchy.</span></label>
+                <label class="check step"><input type="checkbox" id="m9-s2"><span>Use Palo Alto: PAN-OS admin guide to learn the order of rule evaluation.</span></label>
+                <label class="check step"><input type="checkbox" id="m9-s3"><span>Write example pre-rules and post-rules and predict which rule each test flow hits.</span></label>
+                <label class="check step"><input type="checkbox" id="m9-s4"><span>In a PAN-OS lab VM, build a GlobalProtect portal and gateway, then log in from a client.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m10">
@@ -293,6 +476,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>F5 BIG-IP spreads traffic across server pools. LTM balances connections inside one site through virtual servers. GTM, now called BIG-IP DNS, balances users across sites by answering DNS queries.</p>
+                <h4>Why the job needs it</h4>
+                <p>Web apps and APIs sit behind these load balancers in most large shops. You'll handle pool health, SSL certificates and iRules during app releases.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Virtual server</dt><dd>An IP and port on the F5 that takes client traffic and sends it to a pool.</dd></div>
+                  <div><dt>SSL offloading</dt><dd>The F5 decrypts client TLS and sends plain HTTP to the servers, saving their CPU.</dd></div>
+                  <div><dt>iRule</dt><dd>A Tcl script that runs on traffic events like HTTP_REQUEST to redirect or pick a pool.</dd></div>
+                  <div><dt>Wide IP</dt><dd>A GTM name, like app.example.com, that resolves to the best site by a chosen method.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m10-1"><span>Can you explain the difference between LTM and GTM and when to use each?</span></label>
               <label class="check"><input type="checkbox" id="m10-2"><span>Do you know all virtual server types: standard, layer2/3/4 performance, DHCP, DNS?</span></label>
@@ -305,6 +501,13 @@
                 <li><a href="https://clouddocs.f5.com/training/community/adc/html/class3/class3.html"><span><b>F5: BIG-IP LTM getting started lab</b><small>clouddocs.f5.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://clouddocs.f5.com/training/community/dns/html/class1/class1.html"><span><b>F5: Intro to GSLB with BIG-IP DNS</b><small>clouddocs.f5.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m10-s1"><span>Work through F5: BIG-IP LTM getting started lab to build a pool and a virtual server.</span></label>
+                <label class="check step"><input type="checkbox" id="m10-s2"><span>Compare round robin, ratio and least connections by sending load to a three node pool.</span></label>
+                <label class="check step"><input type="checkbox" id="m10-s3"><span>Write an iRule that redirects HTTP to HTTPS and picks a pool by URL path.</span></label>
+                <label class="check step"><input type="checkbox" id="m10-s4"><span>Use F5: Intro to GSLB with BIG-IP DNS to build a Wide IP across two sites.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m11">
@@ -315,6 +518,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Enterprise DNS hosts the internal and external zones a company owns. Each zone holds records that map names to addresses and services. Infoblox is a common appliance that runs DNS, DHCP and IP address management together.</p>
+                <h4>Why the job needs it</h4>
+                <p>Every new app, server and migration needs DNS changes. A wrong record or a long TTL can stall a cutover for hours.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>SOA record</dt><dd>The start of authority record that holds a zone's primary server, serial number and timers.</dd></div>
+                  <div><dt>PTR record</dt><dd>A record in a reverse zone that maps an IP address back to a name.</dd></div>
+                  <div><dt>Zone transfer</dt><dd>The copy of a zone from the primary to secondary servers, as AXFR or IXFR.</dd></div>
+                  <div><dt>DNS load balancing</dt><dd>Answering one name with several addresses, without the health checks and session awareness of LTM.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m11-1"><span>Can you explain A, PTR, CNAME, MX, SOA, TXT records and when to use each?</span></label>
               <label class="check"><input type="checkbox" id="m11-2"><span>Do you understand DNS load balancing and how it differs from LTM load balancing?</span></label>
@@ -325,6 +541,13 @@
                 <li><a href="https://docs.infoblox.com/space/nios90/280272968"><span><b>Infoblox NIOS 9.0: DNS service properties</b><small>docs.infoblox.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"><span><b>Microsoft: DNS in Windows Server</b><small>learn.microsoft.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m11-s1"><span>Read Microsoft: DNS in Windows Server for record types and zone roles.</span></label>
+                <label class="check step"><input type="checkbox" id="m11-s2"><span>Read Infoblox NIOS 9.0: DNS service properties to see how an appliance sets the same options.</span></label>
+                <label class="check step"><input type="checkbox" id="m11-s3"><span>Build a Windows Server lab with a primary and a secondary zone, then add each record type.</span></label>
+                <label class="check step"><input type="checkbox" id="m11-s4"><span>Change a record, bump the SOA serial and use nslookup to confirm the secondary picked it up.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -339,6 +562,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Modern data centres use a spine and leaf fabric where every leaf links to every spine. VXLAN carries layer 2 segments over this routed fabric. Cisco ACI drives the fabric from the APIC controller using policy objects.</p>
+                <h4>Why the job needs it</h4>
+                <p>Data centre roles build and change tenants, EPGs and contracts in ACI. You need to trace East-West flows between servers when an app breaks.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>EPG</dt><dd>An endpoint group, a set of endpoints that share the same policy.</dd></div>
+                  <div><dt>Contract</dt><dd>The ACI object that allows traffic between EPGs, which deny it by default.</dd></div>
+                  <div><dt>Bridge domain</dt><dd>The ACI layer 2 forwarding domain that holds subnets and links to a VRF.</dd></div>
+                  <div><dt>VXLAN</dt><dd>A tunnel that wraps layer 2 frames in UDP with a 24 bit segment ID.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m12-1"><span>Can you explain ACI concepts: tenants, EPGs, contracts, bridge domains?</span></label>
               <label class="check"><input type="checkbox" id="m12-2"><span>Do you know Spine-Leaf architecture and how it differs from traditional 3-tier?</span></label>
@@ -350,6 +586,13 @@
                 <li><a href="https://www.cisco.com/c/en/us/solutions/data-center-virtualization/application-centric-infrastructure/index.html"><span><b>Cisco ACI free documentation</b><small>cisco.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=6-66D9J5PkY"><span><b>NetworkChuck: Data center networks</b><small>NetworkChuck (YouTube)</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m12-s1"><span>Watch NetworkChuck: Data center networks to compare 3-tier and spine and leaf designs.</span></label>
+                <label class="check step"><input type="checkbox" id="m12-s2"><span>Read the Cisco ACI free documentation on tenants, VRFs, bridge domains and EPGs.</span></label>
+                <label class="check step"><input type="checkbox" id="m12-s3"><span>Draw the policy model for a web and a database tier with one contract between them.</span></label>
+                <label class="check step"><input type="checkbox" id="m12-s4"><span>Book a free Cisco DevNet ACI sandbox, build that tenant and prove only the allowed port passes.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m13">
@@ -360,6 +603,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Cloud networks are software defined VPCs with subnets, routes and firewall rules. You build them from a console or code instead of cabling. Hybrid links connect them back to the data centre over VPN or BGP.</p>
+                <h4>Why the job needs it</h4>
+                <p>More workloads move to cloud each year, and network teams own the hybrid edge. You'll build VPCs, NAT, and private links for app teams.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Security group</dt><dd>A stateful AWS firewall attached to an instance, with allow rules only.</dd></div>
+                  <div><dt>NACL</dt><dd>A stateless AWS subnet filter with ordered allow and deny rules, where return traffic needs its own rule.</dd></div>
+                  <div><dt>Cloud Router</dt><dd>The GCP service that runs BGP to swap routes with your on premises routers.</dd></div>
+                  <div><dt>Cloud NAT</dt><dd>A GCP managed NAT that lets private instances reach the internet without public IPs.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m13-1"><span>Can you create a VPC with public and private subnets on GCP and AWS?</span></label>
               <label class="check"><input type="checkbox" id="m13-2"><span>Do you understand Cloud Router, Cloud NAT, and BGP on GCP?</span></label>
@@ -370,6 +626,13 @@
                 <li><a href="https://www.skills.google/course_templates/35"><span><b>Google Cloud: Networking fundamentals course</b><small>skills.google</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html"><span><b>AWS: How Amazon VPC works</b><small>docs.aws.amazon.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m13-s1"><span>Take the Google Cloud: Networking fundamentals course labs on VPCs and firewall rules.</span></label>
+                <label class="check step"><input type="checkbox" id="m13-s2"><span>Read AWS: How Amazon VPC works for subnets, route tables and gateways.</span></label>
+                <label class="check step"><input type="checkbox" id="m13-s3"><span>Build an AWS VPC with a public and a private subnet, a NAT gateway and an ELB.</span></label>
+                <label class="check step"><input type="checkbox" id="m13-s4"><span>Build the same on GCP with Cloud NAT, then add a Route 53 record for the AWS ELB.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m14">
@@ -380,6 +643,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Network automation replaces typing into each device with scripts and playbooks. Python with Netmiko drives SSH sessions, and Ansible pushes the same config to many devices. Monitoring and change control keep that speed safe.</p>
+                <h4>Why the job needs it</h4>
+                <p>Teams expect you to push standard changes to hundreds of devices without typos. SNMP and NetFlow data tell you what changed when users complain.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Netmiko</dt><dd>A Python library that opens SSH to network devices and sends commands.</dd></div>
+                  <div><dt>Playbook</dt><dd>An Ansible YAML file that lists tasks to run against a group of hosts.</dd></div>
+                  <div><dt>Rollback plan</dt><dd>The written steps to undo a change if checks fail during the maintenance window.</dd></div>
+                  <div><dt>NetFlow</dt><dd>A feature that exports per-flow records so a collector can show who used the bandwidth.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m14-1"><span>Can you write a Python script using Netmiko to SSH into a device and run show commands?</span></label>
               <label class="check"><input type="checkbox" id="m14-2"><span>Can you write an Ansible playbook to push config to multiple network devices?</span></label>
@@ -400,6 +676,14 @@
                   <li>Write an Ansible playbook that pushes NTP and syslog settings</li>
                   <li>Run it all in GNS3 or EVE-NG</li>
                 </ul>
+              </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m14-s1"><span>Use NetworkChuck: Python course to learn loops, functions and file writes.</span></label>
+                <label class="check step"><input type="checkbox" id="m14-s2"><span>Install EVE-NG community edition: network emulator, or GNS3, and run three routers with SSH.</span></label>
+                <label class="check step"><input type="checkbox" id="m14-s3"><span>Write a Netmiko script that saves show ip interface brief from all three to a file.</span></label>
+                <label class="check step"><input type="checkbox" id="m14-s4"><span>Follow Ansible documentation: getting started, then write a playbook that pushes NTP and syslog.</span></label>
+                <label class="check step"><input type="checkbox" id="m14-s5"><span>Test the change with Batfish: network validation tool before you run the playbook.</span></label>
               </div>
             </div>
           </details>

@@ -208,6 +208,19 @@
             <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </summary>
           <div class="inside">
+            <div class="reading">
+              <h4>What it is</h4>
+              <p>An IPv4 address is 32 bits split into a network part and a host part. Subnetting moves that split point to cut one block into smaller ones. Supernetting does the reverse and joins blocks into one summary route.</p>
+              <h4>Why the job needs it</h4>
+              <p>You'll plan address space for new sites and read routing tables all day. Wrong masks cause outages that look like routing faults.</p>
+              <h4>Key terms</h4>
+              <dl class="terms">
+                <div><dt>Subnet mask</dt><dd>The bits that mark the network part of an address, written as 255.255.255.0 or as a prefix like /24.</dd></div>
+                <div><dt>Broadcast address</dt><dd>The last address in a subnet, used to reach every host on it at once.</dd></div>
+                <div><dt>RFC1918</dt><dd>The private ranges 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 that don't route on the internet.</dd></div>
+                <div><dt>Supernet</dt><dd>A shorter prefix that covers several contiguous subnets, used to summarise routes.</dd></div>
+              </dl>
+            </div>
             <h4>Tick what you can already do</h4>
             <label class="check"><input type="checkbox" id="m2-1"><span>Can you subnet a Class C, B, and A network from memory?</span></label>
             <label class="check"><input type="checkbox" id="m2-2"><span>Do you understand private vs public IP ranges (RFC1918)?</span></label>
@@ -219,6 +232,13 @@
               <li><a href="https://www.davidc.net/sites/default/subnets/subnets.html"><span><b>Subnet Calculator Visualization</b><small>davidc.net</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               <li><a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv4-addressing-n10-009/"><span><b>Professor Messer: IPv4 addressing</b><small>professormesser.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
             </ul>
+            <div class="steps">
+              <h4>Your study checklist</h4>
+              <label class="check step"><input type="checkbox" id="m2-s1"><span>Watch Professor Messer: IPv4 addressing to learn binary and prefix notation.</span></label>
+              <label class="check step"><input type="checkbox" id="m2-s2"><span>Do twenty problems a day on Subnetting Practice (interactive) until you can solve them without paper.</span></label>
+              <label class="check step"><input type="checkbox" id="m2-s3"><span>Split a 10.10.0.0/16 block in the Subnet Calculator Visualization and check your own answers.</span></label>
+              <label class="check step"><input type="checkbox" id="m2-s4"><span>Plan a site with five VLANs of different sizes using VLSM, then summarise them as one route.</span></label>
+            </div>
           </div>
         </details>
       </div>

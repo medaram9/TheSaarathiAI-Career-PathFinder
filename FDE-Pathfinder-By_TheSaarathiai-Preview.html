@@ -91,6 +91,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Python is the language most AI tooling is written in. This module covers functions, classes, errors, files and packages. It also covers async code, which lets one process wait on many network calls at once.</p>
+                <h4>Why the job needs it</h4>
+                <p>Every customer prototype you ship starts as a Python script that calls an API. You'll read and patch customer code in it daily.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Virtual environment</dt><dd>A folder that holds one project's packages so they don't clash with another project's.</dd></div>
+                  <div><dt>Exception</dt><dd>An error object Python raises, which you catch with try and except to fail cleanly.</dd></div>
+                  <div><dt>Structured logging</dt><dd>Writing each log line as JSON with fixed fields, so tools can search and filter it.</dd></div>
+                  <div><dt>async and await</dt><dd>Keywords that let a function pause on slow input and output while other work runs.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m1a-1"><span>Can you write functions, classes, and use OOP principles in Python?</span></label>
               <label class="check"><input type="checkbox" id="m1a-2"><span>Can you handle exceptions, file I/O, and structured JSON logging?</span></label>
@@ -101,6 +114,13 @@
                 <li><a href="https://automatetheboringstuff.com"><span><b>Automate the Boring Stuff with Python</b><small>automatetheboringstuff.com, 8 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://deeplearning.ai/short-courses/ai-python-for-beginners/"><span><b>AI Python for Beginners (DeepLearning.AI: Andrew Ng)</b><small>deeplearning.ai, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m1a-s1"><span>Work through the chapters on functions, files and JSON in Automate the Boring Stuff with Python.</span></label>
+                <label class="check step"><input type="checkbox" id="m1a-s2"><span>Take AI Python for Beginners to see how Python calls an LLM API.</span></label>
+                <label class="check step"><input type="checkbox" id="m1a-s3"><span>Set up a project with poetry, a lock file and a separate virtual environment.</span></label>
+                <label class="check step"><input type="checkbox" id="m1a-s4"><span>Build a script that fetches ten URLs with async code and logs each result as JSON.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m1b">
@@ -111,6 +131,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>FastAPI is a Python framework for building web APIs. You define routes as functions and Pydantic models as the shape of the data. It writes the API docs for you from that code.</p>
+                <h4>Why the job needs it</h4>
+                <p>Customers rarely call your model directly. You wrap the agent or RAG system in an API their apps can hit, with auth in front.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>CRUD</dt><dd>The four basic operations on a resource: create, read, update and delete.</dd></div>
+                  <div><dt>Pydantic model</dt><dd>A Python class that checks incoming data against types and rejects bad requests with a clear error.</dd></div>
+                  <div><dt>JWT</dt><dd>A signed token the client sends with each request to prove who it is.</dd></div>
+                  <div><dt>OpenAPI</dt><dd>A standard description of an API that FastAPI generates and shows as Swagger docs.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m1b-1"><span>Can you build a REST API with full CRUD endpoints in FastAPI?</span></label>
               <label class="check"><input type="checkbox" id="m1b-2"><span>Can you add JWT authentication and role-based authorization?</span></label>
@@ -123,6 +156,13 @@
                 <li><a href="https://www.youtube.com/watch?v=8TMQcRcBnW8"><span><b>FastAPI Crash Course: Traversy Media (Jan 2026)</b><small>youtube.com/TraversyMedia, 1.5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=tLKKmouUams"><span><b>FastAPI Course for Beginners: freeCodeCamp (Feb 2026)</b><small>youtube.com/freecodecamp, 1 hour</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m1b-s1"><span>Follow the FastAPI Official Tutorial up to the section on request bodies and response models.</span></label>
+                <label class="check step"><input type="checkbox" id="m1b-s2"><span>Read the FastAPI Security and Auth docs section and add OAuth2 with JWT tokens.</span></label>
+                <label class="check step"><input type="checkbox" id="m1b-s3"><span>Watch the FastAPI Crash Course from Traversy Media to see a full app wired end to end.</span></label>
+                <label class="check step"><input type="checkbox" id="m1b-s4"><span>Build a CRUD API with JWT login and an admin role, then open its Swagger page.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m1c">
@@ -133,6 +173,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>PostgreSQL is the relational database you'll meet at most customers. SQL is how you ask it questions and change its data. Indexes and schema design decide whether those questions stay fast.</p>
+                <h4>Why the job needs it</h4>
+                <p>Customer data usually lives in Postgres. You'll query it for RAG, connect agents to it, and debug slow queries on site.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>JOIN</dt><dd>A query step that combines rows from two tables on a matching column.</dd></div>
+                  <div><dt>Index</dt><dd>A lookup structure that lets Postgres find rows without scanning the whole table.</dd></div>
+                  <div><dt>Normalization</dt><dd>Splitting data into tables so each fact is stored once and updates stay consistent.</dd></div>
+                  <div><dt>SQLAlchemy</dt><dd>A Python library that connects your app to the database and maps rows to objects.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m1c-1"><span>Can you write SELECT, JOIN, GROUP BY, and subqueries from memory?</span></label>
               <label class="check"><input type="checkbox" id="m1c-2"><span>Can you create indexes and explain why they matter for query performance?</span></label>
@@ -158,6 +211,13 @@
                   <li>A README with a curl example for every route</li>
                 </ul>
               </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m1c-s1"><span>Read the PostgreSQL Official Tutorial and run every example in your own database.</span></label>
+                <label class="check step"><input type="checkbox" id="m1c-s2"><span>Do the SQLZoo exercises on JOIN, GROUP BY and nested SELECT until you need no hints.</span></label>
+                <label class="check step"><input type="checkbox" id="m1c-s3"><span>Use the Neon PostgreSQL Tutorial to add an index and compare EXPLAIN output before and after.</span></label>
+                <label class="check step"><input type="checkbox" id="m1c-s4"><span>Build the FastAPI and PostgreSQL backend with five endpoints, Docker and a curl example per route.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m2">
@@ -168,6 +228,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Linux is the operating system on nearly every server you'll touch. Bash is its shell, and Git tracks every change to your code. Together they're the daily tools for working on a remote box.</p>
+                <h4>Why the job needs it</h4>
+                <p>You'll SSH into customer machines, read logs, restart services and fix a broken deploy branch under time pressure.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>File permissions</dt><dd>Read, write and run rights set per user and group, changed with chmod and chown.</dd></div>
+                  <div><dt>systemd</dt><dd>The service manager that starts, stops and restarts long running programs on Linux.</dd></div>
+                  <div><dt>cron</dt><dd>A scheduler that runs a command at fixed times, set in a crontab file.</dd></div>
+                  <div><dt>Rebase</dt><dd>Replaying your commits on top of another branch so history stays linear.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m2-1"><span>Can you navigate the Linux filesystem, manage permissions, write Bash scripts?</span></label>
               <label class="check"><input type="checkbox" id="m2-2"><span>Can you use systemd, cron, manage processes (ps, kill, top)?</span></label>
@@ -178,6 +251,13 @@
                 <li><a href="https://overthewire.org/wargames/bandit/"><span><b>OverTheWire: Bandit, gamified Linux learning</b><small>overthewire.org, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://github.com/skills/introduction-to-github"><span><b>Introduction to GitHub (GitHub Skills)</b><small>github.com/skills</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m2-s1"><span>Play OverTheWire Bandit until you can solve levels with find, grep and permissions alone.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s2"><span>Write a Bash script that checks disk space and logs a warning, then schedule it with cron.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s3"><span>Complete Introduction to GitHub from GitHub Skills, including a pull request.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s4"><span>Run a small app as a systemd service and fix a conflicting branch with rebase and squash.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -192,6 +272,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>An LLM predicts text one token at a time inside a fixed context window. RAG feeds it relevant documents at question time so answers rest on real sources. This module also covers how these systems fail.</p>
+                <h4>Why the job needs it</h4>
+                <p>Most FDE engagements start with a RAG system over customer documents. You'll be the one explaining why it made something up.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Context window</dt><dd>The maximum number of tokens the model can read in one request, prompt and documents included.</dd></div>
+                  <div><dt>Embedding</dt><dd>A vector of numbers that places similar text close together, used to find relevant chunks.</dd></div>
+                  <div><dt>Hallucination</dt><dd>A fluent answer the sources don't support, often caused by weak retrieval.</dd></div>
+                  <div><dt>Structured output</dt><dd>Model output forced into a schema, such as a Pydantic model, so code can parse it.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m3-1"><span>Can you explain tokens, context windows, and attention at a whiteboard?</span></label>
               <label class="check"><input type="checkbox" id="m3-2"><span>Can you build a complete RAG pipeline from ingestion to grounded response with source citations?</span></label>
@@ -207,6 +300,14 @@
                 <li><a href="https://docs.pinecone.io/guides/get-started/overview"><span><b>Pinecone Learning Center: vector DB fundamentals</b><small>pinecone.io, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://github.com/anthropics/anthropic-cookbook"><span><b>Anthropic Cookbook: failure modes and debugging patterns</b><small>github.com/anthropics, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m3-s1"><span>Take Prompt Engineering for Developers, then Building Systems with the ChatGPT API.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s2"><span>Use the Pinecone Learning Center to learn chunking, embeddings and vector search.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s3"><span>Take Building and Evaluating Advanced RAG to learn how to score retrieval and groundedness.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s4"><span>Read the failure mode examples in the Anthropic Cookbook and reproduce one hallucination.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s5"><span>Build a RAG pipeline that cites sources and returns answers as a Pydantic model.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m4">
@@ -217,6 +318,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>An agent is an LLM in a loop that picks tools, reads results and decides the next step. LangGraph models that loop as a graph of nodes with shared state. You add memory, human approval and handoffs on top.</p>
+                <h4>Why the job needs it</h4>
+                <p>Customers want systems that take actions in their tools. You'll build them so a human can approve risky steps.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>State graph</dt><dd>A LangGraph structure where nodes do work and edges decide which node runs next.</dd></div>
+                  <div><dt>Checkpointer</dt><dd>Storage that saves graph state after each step so a run can pause and resume.</dd></div>
+                  <div><dt>HITL</dt><dd>Human in the loop: the agent stops and waits for a person to approve an action.</dd></div>
+                  <div><dt>Tool calling</dt><dd>The model returns a function name and arguments, and your code runs the real call.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m4-1"><span>Can you build a LangGraph state machine with conditional routing and cycles?</span></label>
               <label class="check"><input type="checkbox" id="m4-2"><span>Can you add persistent memory across sessions with LangMem?</span></label>
@@ -242,6 +356,14 @@
                   <li>LangSmith tracing on every run</li>
                 </ul>
               </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m4-s1"><span>Take Introduction to LangChain, then LangGraph Essentials from LangChain Academy.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s2"><span>Take AI Agents in LangGraph to build a tool calling loop with conditional edges.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s3"><span>Add an interrupt before a write action so the graph waits for human approval.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s4"><span>Take Multi AI Agent Systems with crewAI and compare its handoff model with LangGraph.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s5"><span>Build the production LangGraph agent with two real APIs, persistent memory, guardrails and LangSmith tracing.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m5">
@@ -252,6 +374,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Evaluation means scoring your AI system's answers against a test set on every change. Observability means recording each run as a trace so you can see where it broke. Without both, you're guessing.</p>
+                <h4>Why the job needs it</h4>
+                <p>A customer will report one bad answer. You need the trace to explain it and the eval set to prove the fix held.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Trace</dt><dd>A record of every model call, tool call, input and output in one run.</dd></div>
+                  <div><dt>Groundedness</dt><dd>How far an answer is supported by the retrieved sources, scored per answer.</dd></div>
+                  <div><dt>Eval set</dt><dd>A fixed list of inputs with expected outputs that you run after every change.</dd></div>
+                  <div><dt>Prompt regression</dt><dd>A drop in quality after a prompt or model version changes.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m5-1"><span>Can you set up LangSmith tracing and read a full trace to find the failure?</span></label>
               <label class="check"><input type="checkbox" id="m5-2"><span>Can you build an automated eval pipeline with accuracy and groundedness scores?</span></label>
@@ -263,6 +398,13 @@
                 <li><a href="https://deeplearning.ai/short-courses/evaluating-debugging-generative-ai/"><span><b>Evaluating and Debugging with Weights &amp; Biases (DeepLearning.AI)</b><small>deeplearning.ai, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://cloud.google.com/blog/topics/developers-practitioners/master-generative-ai-evaluation-from-single-prompts-to-complex-agents"><span><b>Generative AI evaluation labs (Google Cloud)</b><small>cloud.google.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m5-s1"><span>Take Agent observability and evals with LangSmith and trace your agent from module 4.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s2"><span>Take Evaluating and Debugging with Weights and Biases to compare runs side by side.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s3"><span>Write a 30 question eval set for your RAG pipeline with accuracy and groundedness scores.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s4"><span>Swap the model version, rerun the eval set, and show which questions regressed and why.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -277,6 +419,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Docker packages an app with its runtime and libraries into an image. A container is a running copy of that image. It runs the same on your laptop and on the customer's server.</p>
+                <h4>Why the job needs it</h4>
+                <p>Customer environments differ in ways you can't control. A container is how your agent ships without dependency fights.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Image</dt><dd>A read only template built from a Dockerfile that holds the app and its dependencies.</dd></div>
+                  <div><dt>Multi stage build</dt><dd>A Dockerfile that builds in one stage and copies only the output into a small final image.</dd></div>
+                  <div><dt>docker compose</dt><dd>A tool that starts several containers from one YAML file, such as an API and a database.</dd></div>
+                  <div><dt>docker exec</dt><dd>A command that opens a shell inside a running container for debugging.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m6-1"><span>Can you write a multi-stage Dockerfile that produces a lean production image?</span></label>
               <label class="check"><input type="checkbox" id="m6-2"><span>Can you use docker-compose to run a multi-container application locally?</span></label>
@@ -286,6 +441,13 @@
                 <li><a href="https://training.play-with-docker.com/dev-stage1"><span><b>Docker for developers, stage 1 (Play with Docker)</b><small>training.play-with-docker.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.freecodecamp.org/news/docker-full-course/"><span><b>Docker Full Course: freeCodeCamp (Eissa, DolfinED, 7hrs, June 2026)</b><small>freecodecamp.org, 7 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m6-s1"><span>Do stage 1 of Docker for developers on Play with Docker.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s2"><span>Watch the Docker Full Course from freeCodeCamp through the sections on images and compose.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s3"><span>Rewrite your FastAPI Dockerfile as a multi stage build and compare the image sizes.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s4"><span>Run the API and Postgres with docker compose, break the build, and fix it from the logs.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m7">
@@ -296,6 +458,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>A cloud provider rents you compute, storage and networking by the hour. GCP, AWS and Azure name things differently but share the same core ideas. Networks, identity and billing matter more than any one service.</p>
+                <h4>Why the job needs it</h4>
+                <p>Each customer runs on their own cloud. You must deploy inside their network and their IAM rules, and explain the bill.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>VPC</dt><dd>A private network in the cloud where your services run, split into subnets.</dd></div>
+                  <div><dt>IAM role</dt><dd>A set of permissions a user or service can take on to call cloud APIs.</dd></div>
+                  <div><dt>Least privilege</dt><dd>Giving each identity only the permissions it needs for its job.</dd></div>
+                  <div><dt>Load balancer</dt><dd>A service that spreads incoming traffic across healthy instances.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m7-1"><span>Can you create a VPC with subnets, security groups, and a load balancer?</span></label>
               <label class="check"><input type="checkbox" id="m7-2"><span>Can you set up IAM roles with least-privilege policies?</span></label>
@@ -310,6 +485,13 @@
                 <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/"><span><b>Microsoft Learn: AZ-900 Azure Fundamentals path</b><small>learn.microsoft.com, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=NKEFWyIE3MU"><span><b>AZ-900 Azure Fundamentals Full Course: freeCodeCamp (3hrs)</b><small>youtube.com/freecodecamp, 3 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m7-s1"><span>Work through the GCP Associate Cloud Engineer learning path on Skills Boost.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s2"><span>Take AWS Cloud Practitioner Essentials to map the same ideas to AWS names.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s3"><span>Use the Microsoft Learn AZ-900 path to cover Azure's version of identity and networking.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s4"><span>Deploy a container behind a load balancer with a least privilege service account, then read the bill.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m8">
@@ -320,6 +502,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Kubernetes runs containers across many machines and restarts them when they fail. Terraform describes cloud resources in code so you can create them the same way each time. GitHub Actions runs both from a pipeline.</p>
+                <h4>Why the job needs it</h4>
+                <p>Larger customers deploy on Kubernetes and require infrastructure as code. You'll debug their pods and hand over Terraform they can run.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Pod</dt><dd>The smallest Kubernetes unit, one or more containers that share a network and storage.</dd></div>
+                  <div><dt>Deployment</dt><dd>A Kubernetes object that keeps a set number of pod copies running and rolls out updates.</dd></div>
+                  <div><dt>Ingress</dt><dd>A rule that routes outside HTTP traffic to services inside the cluster.</dd></div>
+                  <div><dt>Terraform plan</dt><dd>A preview of what Terraform will create, change or delete before you apply it.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m8-1"><span>Can you deploy a Pod, Deployment, Service, and Ingress from scratch with kubectl?</span></label>
               <label class="check"><input type="checkbox" id="m8-2"><span>Can you debug a failing pod with kubectl logs, describe, exec, and events?</span></label>
@@ -334,6 +529,13 @@
                 <li><a href="https://github.com/skills/hello-github-actions"><span><b>Hello GitHub Actions (GitHub Skills)</b><small>github.com/skills</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=SLB_c_ayRMo"><span><b>Terraform Full Course: freeCodeCamp (2.5hrs)</b><small>youtube.com/freecodecamp, 2.5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m8-s1"><span>Do the Kubernetes.io official interactive tutorials, then the KillerCoda scenarios on debugging pods.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s2"><span>Break a pod on purpose and find the cause with kubectl logs, describe and events.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s3"><span>Follow the HashiCorp Learn Terraform tutorials to provision a network and a cluster.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s4"><span>Use Hello GitHub Actions, then build a pipeline that runs terraform plan on pull requests and apply on merge.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -348,6 +550,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Vertex AI is Google Cloud's platform for hosted models and AI tooling. Cloud Run runs containers that scale down to zero when idle. Google ADK is a framework for building agents that deploy there.</p>
+                <h4>Why the job needs it</h4>
+                <p>GCP customers expect agents on Cloud Run with Vertex models. You'll also have to say what it costs at their traffic.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Cloud Run</dt><dd>A managed service that runs a container per request and scales to zero when unused.</dd></div>
+                  <div><dt>Model Garden</dt><dd>The Vertex AI catalog of Google and third party models you can deploy.</dd></div>
+                  <div><dt>Cold start</dt><dd>The delay when a scaled down service starts a new instance for a request.</dd></div>
+                  <div><dt>Google ADK</dt><dd>Google's Agent Development Kit for building agents with tools and deploying them.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m9-1"><span>Can you deploy an agent to Google Cloud Run with auto-scaling from 0 instances?</span></label>
               <label class="check"><input type="checkbox" id="m9-2"><span>Can you use Google ADK to build and deploy a production agent?</span></label>
@@ -369,6 +584,13 @@
                   <li>An architecture diagram</li>
                 </ul>
               </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m9-s1"><span>Work through the Production-Ready AI with GCP learning path.</span></label>
+                <label class="check step"><input type="checkbox" id="m9-s2"><span>Follow the Google ADK quickstart and run its sample agent locally.</span></label>
+                <label class="check step"><input type="checkbox" id="m9-s3"><span>Take Claude with Vertex AI to call a Model Garden model from your agent.</span></label>
+                <label class="check step"><input type="checkbox" id="m9-s4"><span>Deploy to Cloud Run with Terraform scaling, LangSmith monitoring, a diagram and a cost model per user tier.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m10">
@@ -379,6 +601,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Microsoft Foundry is Azure's platform for models, agents and enterprise data. Foundry Agent Service hosts agents with custom tools. Entra ID controls who can sign in and what they can reach.</p>
+                <h4>Why the job needs it</h4>
+                <p>Many enterprise customers run on Microsoft. You'll deploy into their tenant and justify Foundry against Vertex AI.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Foundry project</dt><dd>The workspace that holds your models, agents, connections and access settings.</dd></div>
+                  <div><dt>Model catalog</dt><dd>The list of models in Foundry that you can deploy to an endpoint.</dd></div>
+                  <div><dt>Entra ID</dt><dd>Microsoft's identity service for sign in, groups and role based access.</dd></div>
+                  <div><dt>Foundry IQ</dt><dd>Foundry's way to connect an agent to enterprise data for grounded answers.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m10-1"><span>Can you navigate Microsoft Foundry workspace and create an AI project?</span></label>
               <label class="check"><input type="checkbox" id="m10-2"><span>Can you deploy a model from Foundry's model catalog to an endpoint?</span></label>
@@ -403,6 +638,13 @@
                   <li>A short comparison with Vertex AI</li>
                 </ul>
               </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m10-s1"><span>Read the Microsoft Foundry official documentation and create a project in a free account.</span></label>
+                <label class="check step"><input type="checkbox" id="m10-s2"><span>Do Develop generative AI apps on Microsoft Foundry and deploy one catalog model.</span></label>
+                <label class="check step"><input type="checkbox" id="m10-s3"><span>Do Develop AI Agents on Azure to build an agent with one custom tool.</span></label>
+                <label class="check step"><input type="checkbox" id="m10-s4"><span>Build a Foundry agent over PostgreSQL via MCP Toolbox, with Entra ID sign in and a Vertex comparison.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m11">
@@ -413,6 +655,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>MCP is a protocol that lets an agent call tools and data through a standard server. A2A is a protocol for agents to talk to each other. OAuth and SSO decide which user the agent acts for.</p>
+                <h4>Why the job needs it</h4>
+                <p>Integration is the hard part of most deployments. You'll connect agents to customer systems without exposing their credentials.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>MCP server</dt><dd>A process that exposes tools and data to an agent through the Model Context Protocol.</dd></div>
+                  <div><dt>A2A</dt><dd>The Agent2Agent protocol, which lets agents from different teams describe skills and hand off tasks.</dd></div>
+                  <div><dt>OAuth 2.0</dt><dd>A standard that lets an app act for a user with a scoped token instead of a password.</dd></div>
+                  <div><dt>Multi tenant</dt><dd>One deployment serving several customers, with each tenant's data kept apart.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m11-1"><span>Can you build an MCP server that exposes a database without leaking credentials?</span></label>
               <label class="check"><input type="checkbox" id="m11-2"><span>Can you implement A2A protocol so two specialized agents communicate and hand off work?</span></label>
@@ -426,6 +681,13 @@
                 <li><a href="https://oauth.net/2/"><span><b>OAuth 2.0 official guide and spec</b><small>oauth.net, 0.25 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=KT8ybowdyr0"><span><b>OAuth 2.0 Explained: Fireship (concise, trusted)</b><small>youtube.com/Fireship, 0.25 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m11-s1"><span>Follow the MCP official documentation quickstart and build a small tool server.</span></label>
+                <label class="check step"><input type="checkbox" id="m11-s2"><span>Use the MCP Toolbox for Databases quickstart to expose Postgres with credentials kept server side.</span></label>
+                <label class="check step"><input type="checkbox" id="m11-s3"><span>Watch OAuth 2.0 Explained by Fireship, then read the flows on the OAuth 2.0 guide.</span></label>
+                <label class="check step"><input type="checkbox" id="m11-s4"><span>Take the A2A Agent2Agent Protocol course and make two agents hand off one task.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m14">
@@ -436,6 +698,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>LLM cost comes from tokens in and out, multiplied by traffic. FinOps for AI means forecasting that spend, tracking it per run, and cutting waste. Routing, caching and batch calls are the main levers.</p>
+                <h4>Why the job needs it</h4>
+                <p>A customer's bill can land far above the forecast. You'll explain why and fix it before renewal.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Model routing</dt><dd>Sending easy requests to a cheap model and hard ones to a strong model.</dd></div>
+                  <div><dt>Prompt caching</dt><dd>Reusing a repeated prompt prefix so the provider charges less for it.</dd></div>
+                  <div><dt>Batch API</dt><dd>An asynchronous API that runs many requests later at a lower price.</dd></div>
+                  <div><dt>Cost per run</dt><dd>The total token spend of one agent run, the base unit for any forecast.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m14-1"><span>Can you estimate monthly cost for a RAG and agent system at 1K and 10K daily users?</span></label>
               <label class="check"><input type="checkbox" id="m14-2"><span>Can you implement model routing: expensive model for complex tasks, cheap model for simple routing?</span></label>
@@ -462,6 +737,13 @@
                   <li>Write a cost estimate for 1,000 and 10,000 daily users</li>
                 </ul>
               </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m14-s1"><span>Read the FinOps for AI Overview from the FinOps Foundation.</span></label>
+                <label class="check step"><input type="checkbox" id="m14-s2"><span>Use How to Forecast AI Services Costs in Cloud to estimate spend at 1,000 daily users.</span></label>
+                <label class="check step"><input type="checkbox" id="m14-s3"><span>Take FinOps for generative AI on AWS Skill Builder to learn budget alerts.</span></label>
+                <label class="check step"><input type="checkbox" id="m14-s4"><span>Build a cost dashboard for your LangGraph agent with per user cost, model routing and budget alerts.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m15">
@@ -472,6 +754,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>AI security covers attacks that work through the model's input. Prompt injection hides instructions in text the model reads. The OWASP LLM Top 10 lists the main risks and their controls.</p>
+                <h4>Why the job needs it</h4>
+                <p>A customer's security team will review your deployment before launch. You'll need to show the attacks you tried and fixed.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Prompt injection</dt><dd>Text that tricks the model into ignoring its instructions, typed directly or hidden in a document.</dd></div>
+                  <div><dt>Tool poisoning</dt><dd>A malicious MCP tool description that steers the agent into harmful calls.</dd></div>
+                  <div><dt>RAG poisoning</dt><dd>Planting documents in the index so retrieval feeds the model bad content.</dd></div>
+                  <div><dt>STRIDE</dt><dd>A threat modeling checklist covering spoofing, tampering, repudiation, disclosure, denial of service and privilege gain.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m15-1"><span>Can you explain all 10 OWASP LLM risks and give a real-world example of each?</span></label>
               <label class="check"><input type="checkbox" id="m15-2"><span>Can you demonstrate a direct and indirect prompt injection attack against a RAG pipeline and fix it?</span></label>
@@ -500,6 +795,13 @@
                   <li>Write a one page report for a security team</li>
                 </ul>
               </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m15-s1"><span>Read the OWASP Top 10 for LLM Applications and write one example per risk.</span></label>
+                <label class="check step"><input type="checkbox" id="m15-s2"><span>Do the RansomLeak OWASP LLM Top 10 interactive exercises.</span></label>
+                <label class="check step"><input type="checkbox" id="m15-s3"><span>Read Google SAIF and map its controls to your RAG pipeline.</span></label>
+                <label class="check step"><input type="checkbox" id="m15-s4"><span>Attack your MCP project with injection and poisoned documents, fix three weaknesses, and write a one page report.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m16">
@@ -510,6 +812,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Many customers won't send their data to your cloud. So the AI system has to run inside their network, under their identity rules and their security review. This module covers the plumbing and paperwork that decide whether that deployment goes live.</p>
+                <h4>Why the job needs it</h4>
+                <p>An FDE often loses weeks to a blocked network path or a stalled security review. Knowing these pieces lets you plan for them in the first call.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Private endpoint</dt><dd>A private IP in the customer's network that reaches your service, called Private Service Connect on Google Cloud and PrivateLink on AWS.</dd></div>
+                  <div><dt>Workload identity</dt><dd>A way for a running service to prove who it is to cloud APIs without a stored key file.</dd></div>
+                  <div><dt>Security questionnaire</dt><dd>A list of control questions a customer sends a vendor, often based on CAIQ, answered with evidence like a SOC 2 report.</dd></div>
+                  <div><dt>Runbook</dt><dd>A written set of steps the customer's team follows to run and recover the system after you leave.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m16-1"><span>Can you expose your AI service to a customer's VPC over Private Service Connect or PrivateLink, with no public IP?</span></label>
               <label class="check"><input type="checkbox" id="m16-2"><span>Can you give a pod access to cloud APIs through workload identity, with no service account key file?</span></label>
@@ -523,6 +838,14 @@
                 <li><a href="https://cloudsecurityalliance.org/artifacts/star-level-1-security-questionnaire-caiq-v4"><span><b>STAR Level 1 Security Questionnaire, CAIQ v4.1 (Cloud Security Alliance)</b><small>cloudsecurityalliance.org, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://sre.google/workbook/on-call/"><span><b>Google SRE Workbook, Chapter 8: On-Call</b><small>sre.google, 1.5 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m16-s1"><span>Read the Private Service Connect overview and sketch how a customer VPC reaches your endpoint.</span></label>
+                <label class="check step"><input type="checkbox" id="m16-s2"><span>Read the GKE workload identity page and list which service accounts your system needs.</span></label>
+                <label class="check step"><input type="checkbox" id="m16-s3"><span>Open the CAIQ questionnaire and draft answers for ten questions about your own project.</span></label>
+                <label class="check step"><input type="checkbox" id="m16-s4"><span>Run an open model with the vLLM Docker guide and call it from a client.</span></label>
+                <label class="check step"><input type="checkbox" id="m16-s5"><span>Write a one page runbook for that vLLM service, with health checks and a restart procedure.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -537,6 +860,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>FDE work is half engineering and half consulting. You find the real problem in discovery, write a short design, and deliver in scoped weeks. Clear writing carries all of it.</p>
+                <h4>Why the job needs it</h4>
+                <p>Customers judge you on whether the project lands on time. A sharp problem statement and an honest risk list decide that.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Discovery call</dt><dd>A first meeting where you learn the customer's goals, data and constraints.</dd></div>
+                  <div><dt>Problem statement</dt><dd>A few sentences that say who has the problem, what it costs and what done means.</dd></div>
+                  <div><dt>Solution design</dt><dd>A short document with the architecture, tradeoffs and open risks for one decision.</dd></div>
+                  <div><dt>Milestone</dt><dd>A dated checkpoint with a result the customer can see and sign off.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m12-1"><span>Can you run a 60-minute discovery call that surfaces real constraints, not just stated requirements?</span></label>
               <label class="check"><input type="checkbox" id="m12-2"><span>Can you take a vague customer email, ask 3 clarifying questions, produce a scoped problem statement?</span></label>
@@ -549,6 +885,13 @@
                 <li><a href="https://sre.google/sre-book/table-of-contents/"><span><b>Google SRE Book: online, chapters 1 to 8 essential for FDEs</b><small>sre.google, 8 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=MT4Ig2uqjTc"><span><b>Y Combinator: How to Talk to Users (YouTube)</b><small>youtube.com, 2 hours</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m12-s1"><span>Watch How to Talk to Users from Y Combinator and write ten discovery questions.</span></label>
+                <label class="check step"><input type="checkbox" id="m12-s2"><span>Take Google Technical Writing Courses TW1 and TW2.</span></label>
+                <label class="check step"><input type="checkbox" id="m12-s3"><span>Read chapters 1 to 8 of the Google SRE Book and note how it frames reliability targets.</span></label>
+                <label class="check step"><input type="checkbox" id="m12-s4"><span>Turn a vague customer email into three questions, a problem statement and a one page design.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m13">
@@ -559,6 +902,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Your portfolio is the proof behind your application. Hiring teams look for end to end projects with working demos and clear READMEs. Your LinkedIn profile has to match the role title.</p>
+                <h4>Why the job needs it</h4>
+                <p>FDE interviews often start from a project you built. A clean README and a demo video get you to that conversation.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>README</dt><dd>The front page of a repo that states the problem, the stack and how to run it.</dd></div>
+                  <div><dt>Measurable outcome</dt><dd>One number from your project, such as latency or eval score, with how you measured it.</dd></div>
+                  <div><dt>Loom demo</dt><dd>A short screen recording that shows the project working.</dd></div>
+                  <div><dt>Featured section</dt><dd>The LinkedIn area where you pin links and videos above your experience.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m13-1"><span>Do you have 3 to 4 end-to-end GitHub projects with working demos and clean READMEs?</span></label>
               <label class="check"><input type="checkbox" id="m13-2"><span>Does your LinkedIn headline use the exact title 'Forward Deployed Engineer'?</span></label>
@@ -579,6 +935,13 @@
                   <li>Five applications to FDE roles</li>
                   <li>Messages to three working FDEs asking to talk</li>
                 </ul>
+              </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m13-s1"><span>Read GitHub's guide to writing good READMEs and rewrite one project README.</span></label>
+                <label class="check step"><input type="checkbox" id="m13-s2"><span>Follow How to record your first video on Loom and record a two minute demo.</span></label>
+                <label class="check step"><input type="checkbox" id="m13-s3"><span>Read the 2026 FDE complete career guide and list the roles you'll target.</span></label>
+                <label class="check step"><input type="checkbox" id="m13-s4"><span>Launch your portfolio with three projects, an updated headline, five applications and three messages to working FDEs.</span></label>
               </div>
             </div>
           </details>

@@ -1,0 +1,196 @@
+# Career Pathfinder
+
+This file is your memory for this project. Read all of it before you change anything. For any visual change, also read `docs/DESIGN-PROMPT.md`. It holds the full design spec. If the two files disagree, the spec wins on looks and this file wins on process.
+
+## What we are trying to achieve
+
+Career Pathfinder is a free site by TheSaarathiAI. It has five tech career tracks. Each one is an ordered list of free courses, docs and labs, with the hours counted.
+
+**The visitor** has a job, a family or a degree in progress, and about six free hours a week. They have opened many free courses and finished none.
+
+**The site must answer two questions.** Which track should I take? Can I really finish it?
+
+**Success** means the visitor opens one track and starts the first module they don't already know.
+
+The site should feel like a product people trust with their career. It should not feel like a template, a student project or something a machine made.
+
+## The main idea
+
+Every module has an hour count, so **time is the picture**.
+
+Each track is drawn as a **time strip**. It is one bar cut into modules. The width of a piece is its hours. The strength of its color is its phase. The strip appears in the homepage planner, on every track card and at the top of every track page.
+
+The strip is the one memorable thing. Keep everything around it quiet.
+
+### What was tried and rejected
+
+Do not bring any of these back.
+
+1. **The original.** Near black page, neon blue, glows, emoji and rows of rounded boxes. The owner said it looked like AI slop.
+2. **The highway.** Painted kilometre stones and an auto-rickshaw on a road. The owner said it looked childish.
+
+## The flavor
+
+| It is | It is not |
+|---|---|
+| Calm | Loud |
+| Exact, with real hours and dates | Vague promises |
+| Plain spoken, like a colleague | A sales page |
+| Rich in small details | Rich in decoration |
+
+If you are unsure about an idea, ask: does it help someone choose a track or finish one? If not, leave it out.
+
+## Style and theme, in short
+
+**Color.** White, Mist `#f4f5f7`, Ink `#15181e` and Ink soft `#555c68` carry the interface. Color only ever means "this belongs to a track".
+
+| Track | Class | Color |
+|---|---|---|
+| Forward deployed engineer | `fde` | `#1f4fd8` |
+| Network engineer | `network` | `#0b726d` |
+| DevOps engineer | `devops` | `#bf3e17` |
+| Full stack Python | `python` | `#875a00` |
+| Data engineer | `data` | `#a02a5b` |
+
+Put the class on a parent and use `var(--track)` inside. Never write a track color anywhere else.
+
+**Type.** Mona Sans only, hosted in `fonts/`. Contrast comes from size and weight. Sentence case everywhere. Nothing under 14 px.
+
+**Space.** Use 4, 8, 12, 16, 24, 32, 48, 72 and 112.
+
+**Corners.** Panels 20 px, cards 14 px, controls 10 px, strip pieces 2 to 3 px.
+
+**Motion.** Use the tokens at the top of `site.css`: `--fast` 120 ms, `--base` 220 ms, `--slow` 420 ms. Motion must show what changed. Nothing loops and nothing animates on scroll.
+
+**Buttons.** At least 48 px tall. Quiet ones are 44 px. They shift color on hover and scale to 0.975 on press. They never lift.
+
+**Cards.** Track cards are links, so they lift 3 px. Module cards open in place, so they don't lift. Project cards are only for reading, so they don't react at all.
+
+**Theme.** There is one light theme. Do not add a dark theme unless the owner asks.
+
+## Rules that keep it human
+
+These come from the owner. They are not suggestions.
+
+- No em dashes or en dashes. Use a period, a comma or the word "to".
+- No sentence over 25 words. Aim for 15.
+- No emoji, middle dots or text arrows.
+- No hype words. The list is in `check.js`.
+- No "not just X, but Y".
+- No invented quotes, numbers, customers or claims.
+- No gradients, glows, glass effects, pill badges or small capitals above headings.
+- No rows of big numbers in boxes. No icon in a tinted circle.
+- No hover effect on something that can't be clicked.
+
+These rules cover pages, the README, commit messages and pull requests.
+
+## The files
+
+| File | What it does |
+|---|---|
+| `index.html` | Homepage: planner, track cards, example module |
+| `*-Pathfinder-By_TheSaarathiai-Preview.html` | One page for each track |
+| `site.css` | All styling. Tokens are at the top |
+| `site.js` | Planner, saved progress, skill check, side navigation |
+| `check.js` | Checks the writing rules and that all hours agree |
+| `docs/DESIGN-PROMPT.md` | The full design spec |
+| `fonts/`, `icon.svg` | Typeface, its license and the site icon |
+
+It is plain HTML, CSS and JavaScript. There is no framework, build step, package or tracking. Keep it that way.
+
+**Never rename the track pages.** People have those links. The site runs on GitHub Pages at `https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/`.
+
+All content lives in the HTML. If the script fails, every module and link must still work.
+
+## How the pieces connect
+
+- `data-modules="network"` on a parent tells `site.js` which track it is on. It is also the key for saved progress.
+- A module is `<details class="module" id="m5">`. Its checkboxes are `m5-1`, `m5-2` and so on.
+- Progress is stored in the browser under those ids. **If you change an id, visitors lose their ticks.** Give new modules new ids and leave old ones alone.
+- The homepage example is a copy of Network module `m2`. Change both together.
+- The planner reads the JSON in `<script id="tracks-data">` near the end of `index.html`.
+- The planner strip holds 17 pieces. If a track goes over 17 modules, add empty `<i>` pieces to it.
+- `view-transition-name` links a card to its page header. The names must match, and each may appear only once on a page.
+
+## How to make changes
+
+### Fix or replace a course link
+
+1. Open the new link and make sure it is free and works.
+2. Edit the `<li>` inside `<ul class="resources">`. Update the name, the address and the source line.
+3. If it is in the forward deployed track, update the README too.
+
+### Change the hours of a module
+
+The same number lives in several places. Update all of them.
+
+In the track page:
+1. The strip piece: `--h` and `data-hours`.
+2. The `hours` label on the module.
+3. The phase total in `phase-head`.
+4. The track total: `<title>`, and the `plan` line with its `data-hours`. Totals are rounded to a whole number.
+
+In `index.html`:
+1. The JSON: module hours, module label, phase hours and track hours.
+2. The card: its strip, and its total.
+3. For the forward deployed track only, the planner's starting HTML.
+
+Elsewhere:
+1. The "Another track" link on the page before it. The order is forward deployed, Network, DevOps, Python, Data, then back to the start.
+2. The table in `README.md`.
+
+Then run `node check.js`. It finds most mismatches, but not the planner's starting HTML.
+
+### Add a module
+
+1. Copy a whole `<details class="module">` block into the right phase.
+2. Give it and its checkboxes new ids.
+3. Add a strip piece with the right phase class, `p1` to `p5`. The first piece in each phase also has the class `first`.
+4. Add it to the card strip and to the JSON in `index.html`.
+5. Update `data-skills` on the card, and the module count on the card, in the `plan` line and in the README.
+6. Follow every step in "Change the hours of a module".
+
+### Change a color, size or timing
+
+Change the token at the top of `site.css`, never a single use of it. Keep white text on a track color at 4.5:1 contrast or better. Update `docs/DESIGN-PROMPT.md` in the same commit.
+
+### Add a new section or component
+
+1. Check whether an existing class already does the job.
+2. Say in one sentence what the visitor gets from it. If you can't, don't add it.
+3. Design the phone and desktop versions together.
+4. Cover hover, press, keyboard focus and reduced motion.
+
+### Add a sixth track
+
+Stop and ask the owner first. It needs a color, a planner tab, a card and a new grid layout.
+
+## Before you say it is done
+
+1. Run `node check.js` and fix everything it finds.
+2. Serve the site with `python3 -m http.server` and open it in a browser.
+3. Look at 360, 390, 768, 1280 and 1440 px. Nothing is cut off or scrolls sideways, except the track tabs and page navigation.
+4. Tab through the page. Focus is always visible.
+5. Tick a skill, reload, and confirm it is still ticked.
+6. Look for console errors.
+
+If you can't do one of these, say so. Never report a check you didn't run.
+
+## Working with the owner
+
+- Work on a branch and open a pull request. `CODEOWNERS` asks @medaram9 to review everything.
+- Do not push to the main branch. Do not merge.
+- Make small commits with plain messages, such as "Fix the Docker link in module 6".
+- Ask before you change hours, names of people, claims about experience or the track order.
+- When the owner says something looks wrong, fix the cause. Then add the lesson to this file.
+
+## Still open
+
+The owner has not confirmed these yet. Do not treat them as settled.
+
+- Forward deployed shows 190 hours, which is the sum of its modules. The old site said 168.
+- The homepage names Naresh Medaram and Akhila Kambhatla, taken from the Git history.
+- The Network page says "14 years of running production networks", carried over from the old site.
+- Most Network links open a homepage or a channel, not a specific lesson. Better links are welcome.
+- `FDE-Pathfinder-OnePager_By_TheSaarathiai.png` still has the old design and the old hours.
+- Nothing has been tested in Safari or on a real phone.

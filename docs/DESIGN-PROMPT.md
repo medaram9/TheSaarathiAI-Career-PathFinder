@@ -179,6 +179,8 @@ The first two cards are wider than the other three. This fills the grid without 
 
 ## 10. The planner
 
+**Homepage layout.** The homepage is one page with one scrollbar: the title and planner, the track cards, the example module, then who keeps this going. The footer is last. It was three panes for a day; the panes hid 900 px of cards on the left and 1,090 px on the right, so it went back.
+
 The planner is the first thing people see and the reason to stay. It is a large panel in the color of the selected track.
 
 It contains, in this order:
@@ -208,19 +210,23 @@ Pointing at a piece of the strip shows a small floating label under it, with the
 
 ## 11. Track pages
 
-**Header.** A full width panel in the track color. It holds the track name, one sentence, the hours, two buttons and the time strip. The strip is a map of the page. Clicking a piece opens that module and scrolls to it.
+**Layout.** With the script on, a track page is an app screen. The page itself never scrolls. A top bar spans the full width: the brand, the five tracks as one joined control, then "Hide modules" and "Hide progress". Below it, up to three panes fill the rest of the screen, and each scrolls on its own. The left pane lists every module under its phase, then the other sections. The center shows one view at a time: the overview, one module or one section, with Previous and Next at the bottom. The right pane holds the progress panel: the time strip, the tally, the weekly hours, the finish date and the one primary button. Either side pane folds away and the center takes its width; the choice is remembered. The next track banner does not show in the app screen, because the top bar reaches every track. Without the script, the page is one long document and every module and link still works.
+
+**Header.** The overview view holds the track name, one sentence, "N hours in M modules." and the two buttons, then the phases as rows: name, hours and module names, each row opening the first module of its phase. On wide screens the finish date shows only in the progress panel. When every skill is ticked, the primary button says "See the projects".
 
 The first button is smart. On a first visit it says "Start with" and the first module. When something is ticked, it says "Continue with" and the first unfinished module.
 
-As skills are ticked, a thin dark line fills along the bottom of the matching piece of the strip. Your progress is drawn on the same picture as the plan.
+**Left pane.** Each module shows its progress ring, its name and its hours. The current view has a Mist background. Below 1100 px the left pane becomes a drawer, opened by a "Modules" button in the top bar.
 
-**Side navigation.** On desktop, a column on the left stays in view. It lists the phases, then the other sections. A small vertical bar slides to the section you are reading. Below it is the count of skills ticked and the "Clear my progress" action. On phones, this becomes one row under the header that scrolls sideways.
+**Modules.** They are grouped by phase. In the app screen a module is always open, and its phase title and hours sit above it.
+
+**Inside a module.** It opens with a reading note: "What it is", "Why the job needs it" and three or four key terms. Then the skills to tick and the free resources. It ends with "Your study checklist", three to five ordered steps on a Mist panel. Checklist ticks are saved like skill ticks, but they are not skills, so they never change the tally or the ring.
 
 **Modules.** They are grouped by phase. Each group has a title and its hours. A quiet button opens or closes all of them.
 
 **Skill check.** Each row has a skill and three choices: New, Some, Solid. The choices are one joined control with a white thumb that slides to the answer. Results appear in a panel beside the list and stay in view as you scroll. Before the first answer, the panel says what will appear there. Every result is a link that opens the right module.
 
-**Skills, interview and projects.** These are for reading. Give them space, short lines and no effects. The interview note is set larger than body text, because it is the advice people come back for.
+**Skills, interview, projects and getting in.** These are for reading. Give them space, short lines and no effects. The interview note is set larger than body text, because it is the advice people come back for.
 
 **Next track.** End the page with a link to another track. A page should never end in a dead end.
 
@@ -245,7 +251,8 @@ Design both. Neither one is a shrunken copy of the other.
 | Planner | Tabs scroll sideways. The slider sits above the answer | Slider and answer sit side by side |
 | Track cards | One column | Two wide, then three |
 | Track header | Buttons fill the width | Buttons sit in a row |
-| Navigation | One sticky row | Sticky side column |
+| Panes | Progress row on top, one view below, modules in a drawer | Three panes, each scrolls on its own |
+| Navigation | Drawer from the top bar | Left pane, always in view |
 | Skill check | Choices sit under the skill name | Choices sit beside the skill name |
 | Hover effects | Off. Pressing gives the feedback | On |
 
@@ -300,6 +307,7 @@ These are hard rules. Break one and the work goes back.
 - Skills title: "What the job asks for"
 - Interview title: "What the interview is like"
 - Projects title: "Four projects to show for it"
+- Getting in title: "How people get in". Two lists: "Roles people move from" and "Job titles to search", then one "Before you apply" tip. Plain advice only, no numbers or claims.
 - When every skill is ticked: "Every skill ticked. Time to apply."
 
 ## 16. Check before you ship

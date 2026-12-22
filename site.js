@@ -159,6 +159,17 @@ function decorate() {
     a.prepend(icon(key));
   });
   $$('.card').forEach(card => lead($('h3', card), trackOf(card)));
+  const here = $('.switch a[aria-current]');
+  // Track names sit in a span, so a phone can show the other tracks as icons only.
+  $$('.switch a').forEach(link => [...link.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => n.replaceWith(Object.assign(document.createElement('span'), { className: 'label', textContent: n.textContent }))));
+  const centre = () => {   // the current track sits in the middle when the switch has to scroll
+    if (!here) return;
+    const sw = here.parentElement;
+    sw.scrollLeft += here.getBoundingClientRect().left - sw.getBoundingClientRect().left - (sw.clientWidth - here.offsetWidth) / 2;
+  };
+  centre();
+  document.fonts?.ready.then(centre);   // Mona Sans is wider than the fallback
+  addEventListener('resize', centre);
   const page = TRACKS.find(k => document.body.classList.contains(k));
   if (page) lead($('.track-top h1'), page);
   $$('a[href*="template=dead-link"]').forEach(a => lead(a, 'flag'));
@@ -167,6 +178,7 @@ function decorate() {
   $$('a[href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder"]').forEach(a => lead(a, 'github'));
   // The top bar's GitHub word sits in a span, so narrow screens can hide it and keep it for screen readers.
   const gh = $('.top .wrap > a[href^="https"]');
+  if (gh) gh.title = 'GitHub';
   if (gh && !gh.querySelector('.label')) [...gh.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => n.replaceWith(Object.assign(document.createElement('span'), { className: 'label', textContent: n.textContent })));
   lead($('.actions a[href="#level"]'), 'gauge');
   lead($('.clear'), 'reset');
@@ -746,8 +758,10 @@ if (trackKey) {
       document.body.classList.toggle('hide-rail', panes.rail === false);
       const label = text => Object.assign(document.createElement('span'), { className: 'label', textContent: text });
       menu.replaceChildren(icon('paneLeft'), label(narrow.matches ? 'Modules' : panes.side === false ? 'Show modules' : 'Hide modules'));
+      menu.title = menu.textContent;
       menu.setAttribute('aria-expanded', String(sideOpen));
       progressButton.replaceChildren(icon('paneRight'), label(panes.rail === false ? 'Show progress' : 'Hide progress'));
+      progressButton.title = progressButton.textContent;
       progressButton.setAttribute('aria-expanded', String(panes.rail !== false));
     }
     const drawer = open => {
@@ -834,7 +848,7 @@ if (trackKey) {
         a.append(small, name(v));
         return a;
       };
-      pager.replaceChildren(step(views[at - 1], 'Previous', 'secondary'), step(views[at + 1], 'Next', 'secondary'));
+      pager.replaceChildren(step(views[at - 1], 'Previous', 'back-step'), step(views[at + 1], 'Next', 'next-step'));
 
       drawer(false);
       main.scrollTop = 0;

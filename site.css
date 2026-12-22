@@ -111,7 +111,7 @@ html.js:not(.timeline-on) .tl { display: none; }
 
 .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid transparent; transition: border-color var(--base); }
 .top.scrolled { border-color: var(--line); }
-.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; max-width: none; padding: 0 24px; }   /* one bar, every page and width */
 .top a { text-decoration: none; font-size: 1rem; padding: 11px 0; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
 .top a.brand { padding: 8px 0; }
@@ -329,7 +329,8 @@ a[target="_blank"] { position: relative; }   /* holds its .sr note, so the note 
 .panel .info { color: rgb(255 255 255 / .85); }
 .panel .info:hover { color: #fff; background: rgb(255 255 255 / .16); }
 .pace-row .info { margin-right: auto; }
-.top .wrap > a[href^="https"] { gap: 8px; }
+.top .wrap > a[href^="https"] { gap: 0; }
+.top .wrap > a[href^="https"] .ico { width: 20px; height: 20px; }
 .pager small { display: inline-flex; align-items: center; gap: 4px; }
 .pager small .ico { width: 16px; height: 16px; }   /* keep it beside its label, not in the middle of the row */
 .info-pop { position: fixed; inset: auto; margin: 0; max-width: min(300px, calc(100vw - 32px)); padding: 10px 14px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); box-shadow: var(--floating); font-size: .9375rem; line-height: 1.45; }
@@ -548,14 +549,15 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
    Center: one view. Right: progress. --top-h is the header's measured height. */
 
 .pane-toggle { display: none; }
-.shell .pane-toggle { display: inline-flex; }
+.shell .pane-toggle { display: inline-flex; position: relative; min-width: 44px; padding: 0 10px; }
+.pane-toggle .label, .top .wrap > a[href^="https"] .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .shell { height: 100dvh; overflow: hidden; }
 .shell .top { border-color: var(--line); }
-.shell .top .wrap { max-width: none; min-height: 64px; gap: 20px; padding: 0 24px; }
 .top a, .menu { white-space: nowrap; overflow-wrap: normal; }
 .brand:has(+ .switch) { margin-right: 12px; }
 /* The tracks as one joined control, the current one on a white thumb, like the planner tabs. */
-.switch { display: flex; gap: 2px; margin-right: auto; padding: 3px; border-radius: 10px; background: var(--mist); }
+.switch { display: flex; gap: 2px; margin-right: auto; padding: 3px; border-radius: 10px; background: var(--mist); min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.switch a { flex: none; }
 .top .switch a { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 7px; font-size: .9375rem; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast), box-shadow var(--fast); }
 .switch i { width: 8px; height: 8px; border-radius: 2px; background: var(--track); }
 .switch .ico, .side .tracks .ico { width: 16px; height: 16px; color: var(--track); }   /* the track's icon replaces its swatch */
@@ -638,6 +640,12 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 .pager .button { flex-direction: column; align-items: flex-start; gap: 0; height: auto; min-height: 64px; padding: 10px 16px; max-width: 48%; text-align: left; }
 .pager .button:last-child { align-items: flex-end; text-align: right; margin-left: auto; }
 .pager small { font-size: .875rem; font-weight: 400; color: var(--ink-soft); }
+/* Forward is the expected step, so Next is tonal in the track color; Previous is a quiet ghost. */
+.pager .next-step { background: color-mix(in srgb, var(--track) 8%, #fff); border-color: color-mix(in srgb, var(--track) 24%, #fff); color: var(--track); }
+.pager .next-step small { color: var(--track); }
+.pager .next-step:hover { background: color-mix(in srgb, var(--track) 14%, #fff); }
+.pager .back-step { border-color: transparent; background: none; color: var(--ink-soft); }
+.pager .back-step:hover { background: var(--mist); color: var(--ink); }
 
 /* A folded pane gives its width to the center. Wide screens only; phones use the drawer. */
 .hide-rail .rail-col { display: none; }
@@ -648,19 +656,8 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
   .shell.hide-side.hide-rail .columns { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Six tracks and two pane buttons do not fit 1100 to 1359 px: the buttons show their icons; screen readers still hear the words. */
-@media (min-width: 1100px) and (max-width: 1359px) {
-  .pane-toggle .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .pane-toggle { position: relative; min-width: 44px; }
-  .top .wrap > a[href^="https"] .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* icon only; the word stays for screen readers */
-  .top .wrap > a[href^="https"] { gap: 0; }
-}
-
 @media (max-width: 1099px) {
   .shell .columns { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .switch { display: none; }
-  .brand:has(+ .switch) { margin-right: auto; }
-  .top a[href$="#tracks"] { display: inline; }
   .shell .brand { margin-right: 0; }
   .shell .side {
     position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(320px, 86vw); height: 100%; margin: 0;
@@ -685,8 +682,7 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
 }
 
 @media (max-width: 760px) {
-  .shell .top .wrap { padding: 0 20px; }
-  .shell .top .wrap > a[href^="https"] { display: none; }
+  .top .wrap { padding: 0 16px; }
   .shell main { padding: 0 20px; }
   .rail-col { padding: 0; }
   .rail { grid-template-columns: minmax(0, 1fr); border-radius: 0; padding: 12px 20px; }
@@ -698,10 +694,12 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
   .pager .button { max-width: 49%; }
 }
 
-/* Brand, Tracks and Modules do not fit side by side under about 400 px; the brand already links home. */
-@media (max-width: 400px) {
-  .top a[href$="#tracks"] { display: none; }
-  .shell .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Under 480 px the brand shows its icon only, so the track switch keeps room; the name stays for screen readers. */
+@media (max-width: 480px) {
+  .switch a .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* other tracks: icon only */
+  .switch a { position: relative; }
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .brand { position: relative; }
 }
 
 @media (prefers-reduced-motion: reduce) {

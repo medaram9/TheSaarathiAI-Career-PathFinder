@@ -148,6 +148,7 @@ There are three kinds. Each has one job.
 - **Primary.** Ink on white surfaces. White with Ink text on colored panels. One per section at most.
 - **Secondary.** Transparent with a 1 px border. Used beside a primary button.
 - **Quiet.** Text only, with an underline on hover. Used for small actions such as "Open all".
+- **Next.** Tonal: an 8% tint of the track with track-colored text, because going forward is the expected step. Previous is a ghost: no border, soft ink, Mist on hover.
 
 Every button is 48 px tall with 20 px of side padding, except quiet buttons, which are 44 px tall. Text is 16 px at weight 560.
 
@@ -216,7 +217,7 @@ Pointing at a piece of the strip shows a small floating label under it, with the
 
 ## 11. Track pages
 
-**Layout.** With the script on, a track page is an app screen. The page itself never scrolls. A top bar spans the full width: the brand, the five tracks as one joined control, then "Hide modules" and "Hide progress". Below it, up to three panes fill the rest of the screen, and each scrolls on its own. The left pane lists every module under its phase, then the other sections. The center shows one view at a time: the overview, one module or one section, with Previous and Next at the bottom. The right pane holds the progress panel: the time strip, the tally, the weekly hours, the finish date and the one primary button. Either side pane folds away and the center takes its width; the choice is remembered. The next track banner does not show in the app screen, because the top bar reaches every track. Without the script, the page is one long document and every module and link still works.
+**Layout.** With the script on, a track page is an app screen. The page itself never scrolls. A top bar spans the full width with one style at every width and on every page: the brand, the tracks as one joined control that scrolls inside itself when space runs out, then icon buttons for the modules pane, the progress pane and GitHub, each with a tooltip and a spoken name. Under 480 px the brand and the tracks show icons only; the current track sits in the middle of the switch. Below it, up to three panes fill the rest of the screen, and each scrolls on its own. The left pane lists every module under its phase, then the other sections. The center shows one view at a time: the overview, one module or one section, with Previous and Next at the bottom. The right pane holds the progress panel: the time strip, the tally, the weekly hours, the finish date and the one primary button. Either side pane folds away and the center takes its width; the choice is remembered. The next track banner does not show in the app screen, because the top bar reaches every track. Without the script, the page is one long document and every module and link still works.
 
 **Timeline.** Dates are something a learner asks for. With the script on, the time strip, the finish dates, the weekly hours slider and the project dates stay hidden until "Show my timeline". The first time, an inline question asks to save today as the start date, with the browser's time zone. Nothing is saved without a yes.
 

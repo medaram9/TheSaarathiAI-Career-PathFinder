@@ -13,7 +13,7 @@ Read the row before you change a feature; update it in the same commit.
 | App screen | Track pages | `site.js` "Track page: one view at a time" | | One long page with every module and link |
 | Left pane | Track pages | built in `site.js` from the modules | | The phase links in the side navigation |
 | Right pane, progress | Track pages | built in `site.js` | `pathfinder.pace` | The strip and start button stay in the header |
-| Hide modules, Hide progress | Track pages, top bar | `showPanes()` in `site.js` | `pathfinder.panes` | Not shown |
+| Modules pane, Progress pane | Settings; under 1100 px a Modules button in the top bar opens the drawer | `showPanes()` in `site.js` | `pathfinder.panes` | Not shown |
 | Your progress view | Track pages: second in the left pane, and "See all your progress" in the right pane | `showProgressView()` in `site.js`; "Your progress view" in `site.css` | Reads `pathfinder.<track>`, `pathfinder.pace`, `pathfinder.timeline` | Not shown |
 | Top bar steps aside | Every page | `autoHideBar()` in `site.js`; "Top bar that steps aside" in `site.css` | | The bar stays at the top |
 | Settings | Gear in the top bar, every page | `buildSettings()` in `site.js`; "Settings dialog" in `site.css` | `pathfinder.settings`, and the keys of the features it controls | Not shown |
@@ -88,7 +88,7 @@ All keys start with `pathfinder.` and live in `localStorage`. Nothing is sent an
 | `pathfinder.<track>` | `{ ticks: { id: 1 }, levels: { skill: "new" or "some" or "solid" }, plan: { on: true, dates: { 1: "2027-03-01" } } }` | Ticks, checklist steps, skill check, project plan |
 | `pathfinder.pace` | Hours a week, 2 to 20 | Planner and progress slider |
 | `pathfinder.track` | Last track picked in the planner | Planner tabs |
-| `pathfinder.panes` | `{ side: false, rail: false }` when a pane is folded | Hide modules, Hide progress, Settings |
+| `pathfinder.panes` | `{ side: false, rail: false }` when a pane is folded | Settings |
 | `pathfinder.timeline` | `{ on: true, consent: "yes" or "no", start: "2026-12-21", zone: "America/Chicago" }`. The start date and zone are saved only after a press on "Save start date" or "Save today" | Show my timeline, the start date question, Settings |
 | `pathfinder.settings` | `{ motion: "off", text: "large" or "larger", notes: false, steps: false }`. A missing key means the default | Settings |
 

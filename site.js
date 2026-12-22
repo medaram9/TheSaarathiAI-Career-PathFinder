@@ -1111,7 +1111,7 @@ function buildSettings() {
     el('div', { className: 'settings-head' }, icon('gear'), el('h2', { id: 'settings-title', textContent: 'Settings' }), close),
     el('div', { className: 'settings-body' },
       section('Layout',
-        app.pane && row('paneLeft', 'Modules pane', null, toggle('Show the modules pane', () => app.pane.get('side'), on => app.pane.set('side', on))),
+        app.pane && Object.assign(row('paneLeft', 'Modules pane', null, toggle('Show the modules pane', () => app.pane.get('side'), on => app.pane.set('side', on))), { className: 'setting wide-only' }),
         app.pane && row('paneRight', 'Progress pane', null, toggle('Show the progress pane', () => app.pane.get('rail'), on => app.pane.set('rail', on)))),
       section('Timeline',
         row('calendar', 'Show my timeline', null, toggle('Show my timeline', () => timeline.on === true, on => setTimeline({ on }))),

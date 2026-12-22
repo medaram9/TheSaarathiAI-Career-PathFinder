@@ -771,8 +771,11 @@ html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) b
   .setting:has(> .setting-pace, > .setting-start, > .seg) { grid-template-columns: 20px 1fr; }
   .setting > :is(.setting-pace, .setting-start, .seg) { grid-column: 2; justify-self: start; }
 }
-/* Under 1100 px the modules pane is a drawer and the progress pane sits below, so the layout switches do nothing. */
-@media (max-width: 1099px) { .settings-layout { display: none; } }
+/* The pane switches live in Settings only (owner, 2026-12-21). Under 1100 px the modules pane is a drawer,
+   so its switch hides and the Modules button stays in the top bar to open the drawer. */
+.shell .top .pane-toggle:not(.menu, .settings-open) { display: none; }
+@media (min-width: 1100px) { .shell .top .pane-toggle.menu { display: none; } }
+@media (max-width: 1099px) { .settings .wide-only { display: none; } }
 
 /* What Settings turns off. */
 html.hide-notes .reading, html.hide-steps .steps { display: none; }

@@ -48,6 +48,7 @@ see `.github/CODEOWNERS`).
 | 25 | 2026-12-21 | That section has no numbers and no claims | Writing rule: no claims you cannot show. First drafts said "Few people start here" and "Most network engineers..."; they were rewritten as plain statements. | |
 | 26 | 2026-12-21 | Add `llms.txt` in the llmstxt.org format | An agent had to parse six HTML pages to learn what the site is. | Served with status 200 by a local server. |
 | 27 | 2026-12-21 | `check.js` checks the hours and module counts in `llms.txt` | A copied number drifts. | Armed run with a long dash, 60 hours and 13 modules on the Network line: all three reported. |
+| 29 | 2026-12-22 | FDE Module 7 is 20 hours, not 16, and says to pick one cloud | Its links are one path per cloud. The GCP path alone is 20 hours, so 16 could not be finished. The FDE total becomes 194. | Resources listed: 20 + 3 + 3 + 3 hours plus AWS, as alternatives. |
 
 ## Settled on 2026-12-21
 
@@ -56,7 +57,7 @@ too, because medaram9 maintains the repo.
 
 | Item | Answer |
 |---|---|
-| FDE shows 190 hours | Yes, keep 190 |
+| FDE shows 190 hours | Yes. It became 194 on 2026-12-22, see row 29 |
 | The homepage names Naresh Medaram and Akhila Kambhatla | Yes, keep the names |
 | The Network page says "14 years of running production networks" | Yes, keep the line |
 | Push the local branches and open the PRs | Yes |

@@ -6,7 +6,7 @@ Five free tracks into a tech career, by TheSaarathiAI. Every module is in order,
 
 | Track | Hours | Modules | Who it is for |
 |---|---:|---:|---|
-| [Forward deployed engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/FDE-Pathfinder-By_TheSaarathiai-Preview.html) | 190 | 15 | For people who like talking to customers as much as writing code. |
+| [Forward deployed engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/FDE-Pathfinder-By_TheSaarathiai-Preview.html) | 194 | 15 | For people who like talking to customers as much as writing code. |
 | [Network engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Network-Pathfinder-By_TheSaarathiai-Preview.html) | 66 | 14 | For people who want to know why the packet never arrived. |
 | [DevOps engineer](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/DevOps-Pathfinder-By_TheSaarathiai-Preview.html) | 35 | 10 | For people who would rather automate a job than do it twice. |
 | [Full stack Python](https://medaram9.github.io/TheSaarathiAI-Career-PathFinder/Python-Pathfinder-By_TheSaarathiai-Preview.html) | 21 | 8 | For people starting from zero who want one language they know well. |
@@ -165,7 +165,7 @@ You need depth in the technical work and range with people. Most candidates only
 </details>
 
 <details>
-<summary><strong>Cloud Fundamentals: GCP, AWS, Azure</strong> (16 hours)</summary>
+<summary><strong>Cloud Fundamentals: GCP, AWS, Azure</strong> (20 hours)</summary>
 
 - [ ] Can you create a VPC with subnets, security groups, and a load balancer?
 - [ ] Can you set up IAM roles with least-privilege policies?

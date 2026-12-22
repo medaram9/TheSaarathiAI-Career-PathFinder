@@ -93,7 +93,12 @@ These rules cover pages, the README, commit messages and pull requests.
 | `site.css` | All styling. Tokens are at the top |
 | `site.js` | Planner, saved progress, skill check, side navigation |
 | `check.js` | Checks the writing rules and that all hours agree |
+| `llms.txt` | A short map of the site for AI agents: tracks, hours, page parts and tech stack |
 | `docs/DESIGN-PROMPT.md` | The full design spec |
+| `docs/DECISIONS.md` | Every design and content choice, with the reason and the number behind it. Read a row before undoing it |
+| `docs/AUDIT.md` | The last site audit: each finding and where it stands |
+| `docs/FEATURES.md` | Every feature and HTML field: where it lives, what it saves, what happens without the script |
+| `docs/prompts/site-audit.md` | The prompt that runs that audit again |
 | `fonts/`, `icon.svg` | Typeface, its license and the site icon |
 
 It is plain HTML, CSS and JavaScript. There is no framework, build step, package or tracking. Keep it that way.
@@ -106,10 +111,14 @@ All content lives in the HTML. If the script fails, every module and link must s
 
 - `data-modules="network"` on a parent tells `site.js` which track it is on. It is also the key for saved progress.
 - A module is `<details class="module" id="m5">`. Its checkboxes are `m5-1`, `m5-2` and so on.
+- Its study checklist steps are `<label class="check step">` with ids `m5-s1`, `m5-s2`. `site.js` saves them with the ticks but counts only `.check:not(.step)` as skills, and `check.js` counts only `class="check"`. A new module needs its reading note and checklist too.
+- `site.js` turns each track page into the app screen by adding `shell` to the body. It builds the left pane from the modules and moves the strip, the tally and the start button into the right pane. Views are switched by the `#id` in the address, so a link to `#m5` or `#projects` opens that view. All of it is scoped to `.shell` in `site.css`, so the long page without the script is unchanged.
+- "Hide modules" and "Hide progress" fold the side panes on wide screens; the choice is saved under `pathfinder.panes`. On phones "Modules" opens the drawer, which also lists the five tracks.
 - Progress is stored in the browser under those ids. **If you change an id, visitors lose their ticks.** Give new modules new ids and leave old ones alone.
 - The homepage example is a copy of Network module `m2`. Change both together.
+- The homepage is one plain page. There is no app screen on it.
 - The planner reads the JSON in `<script id="tracks-data">` near the end of `index.html`.
-- The planner strip holds 17 pieces. If a track goes over 17 modules, add empty `<i>` pieces to it.
+- The planner strip holds 18 pieces, the length of the longest track. If a track goes over 18 modules, add empty `<i>` pieces to it.
 - `view-transition-name` links a card to its page header. The names must match, and each may appear only once on a page.
 
 ## How to make changes
@@ -138,6 +147,7 @@ In `index.html`:
 Elsewhere:
 1. The "Another track" link on the page before it. The order is forward deployed, Network, DevOps, Python, Data, then back to the start.
 2. The table in `README.md`.
+3. The track line in `llms.txt`.
 
 Then run `node check.js`. It finds most mismatches, but not the planner's starting HTML.
 
@@ -147,7 +157,7 @@ Then run `node check.js`. It finds most mismatches, but not the planner's starti
 2. Give it and its checkboxes new ids.
 3. Add a strip piece with the right phase class, `p1` to `p5`. The first piece in each phase also has the class `first`.
 4. Add it to the card strip and to the JSON in `index.html`.
-5. Update `data-skills` on the card, and the module count on the card, in the `plan` line and in the README.
+5. Update `data-skills` on the card, and the module count on the card, in the `plan` line, in the README and in `llms.txt`.
 6. Follow every step in "Change the hours of a module".
 
 ### Change a color, size or timing
@@ -186,11 +196,11 @@ If you can't do one of these, say so. Never report a check you didn't run.
 
 ## Still open
 
-The owner has not confirmed these yet. Do not treat them as settled.
+SathishKumarAI said yes to the first three on 2026-12-21 (`docs/DECISIONS.md`, "Settled"). medaram9 has not confirmed them yet, so they stay listed.
 
 - Forward deployed shows 190 hours, which is the sum of its modules. The old site said 168.
 - The homepage names Naresh Medaram and Akhila Kambhatla, taken from the Git history.
 - The Network page says "14 years of running production networks", carried over from the old site.
-- Most Network links open a homepage or a channel, not a specific lesson. Better links are welcome.
+- A few links still open a homepage on purpose, because the site is the tool itself: GNS3, EVE-NG, Batfish, Subnetting Practice, Play with Docker, dbt Learn, Datadog Learning Center and Automate the Boring Stuff.
 - `FDE-Pathfinder-OnePager_By_TheSaarathiai.png` still has the old design and the old hours.
 - Nothing has been tested in Safari or on a real phone.

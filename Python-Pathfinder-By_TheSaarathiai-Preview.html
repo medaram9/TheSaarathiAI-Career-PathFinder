@@ -14,7 +14,8 @@
 
   <header class="top">
     <nav class="wrap" aria-label="Main">
-      <a class="brand" href="index.html">TheSaarathiAI</a>
+      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="28" height="28"><span><b>Career Pathfinder</b><small>TheSaarathiAI</small></span></a>
+      <span class="switch"><a class="fde" href="FDE-Pathfinder-By_TheSaarathiai-Preview.html"><i></i>Forward deployed</a><a class="network" href="Network-Pathfinder-By_TheSaarathiai-Preview.html"><i></i>Network</a><a class="devops" href="DevOps-Pathfinder-By_TheSaarathiai-Preview.html"><i></i>DevOps</a><a class="python" href="Python-Pathfinder-By_TheSaarathiai-Preview.html" aria-current="page"><i></i>Python</a><a class="data" href="DataEngineer-Pathfinder-By_TheSaarathiai-Preview.html"><i></i>Data</a></span>
       <a href="index.html#tracks">Tracks</a>
       <a href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder">GitHub</a>
     </nav>
@@ -54,6 +55,7 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#interview">Interview</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#getting-in">Getting in</a></li>
       </ul>
       <div class="tally">
         <p class="tally-text" aria-live="polite"></p>
@@ -78,6 +80,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Python is a general purpose language that reads close to plain English. It has a large standard library and many free packages. You run it from a terminal, an editor or a notebook.</p>
+                <h4>Why the job needs it</h4>
+                <p>A working setup is the first thing every Python job needs. You'll install the interpreter and pick an editor before you write any code.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Interpreter</dt><dd>The program that reads and runs your Python code line by line.</dd></div>
+                  <div><dt>PATH</dt><dd>The list of folders your shell searches to find the python command.</dd></div>
+                  <div><dt>Virtual environment</dt><dd>A folder with its own Python and packages, made with python -m venv.</dd></div>
+                  <div><dt>Jupyter notebook</dt><dd>A browser document that mixes runnable code cells with text and output.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m1-1"><span>Can you explain what Python is and its key features?</span></label>
               <label class="check"><input type="checkbox" id="m1-2"><span>Can you install Python on Windows, macOS, or Linux?</span></label>
@@ -89,6 +104,13 @@
                 <li><a href="https://www.youtube.com/watch?v=jmK0qwXBTcE"><span><b>Installing Python: Mac (YouTube)</b><small>youtube.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.youtube.com/watch?v=DoLYVXR9SSc"><span><b>Setting up your environment: VS Code, PyCharm, Jupyter (YouTube)</b><small>youtube.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m1-s1"><span>Watch the Installing Python video for your system: Windows, Linux or Mac.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s2"><span>Run python --version in a terminal to confirm the install worked.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s3"><span>Watch Setting up your environment: VS Code, PyCharm, Jupyter, and set up one editor.</span></label>
+                <label class="check step"><input type="checkbox" id="m1-s4"><span>Create a virtual environment, install one package with pip, and run a hello script from your editor.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m2">
@@ -99,6 +121,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>This module covers the base of the language. You'll learn variables, data types, operators and the built in collections. You'll also write loops, conditionals and string operations.</p>
+                <h4>Why the job needs it</h4>
+                <p>Every Python task you'll ever do uses these parts. Interview screens test them first.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Mutable</dt><dd>A value you can change in place, like a list or dict, unlike a tuple or string.</dd></div>
+                  <div><dt>Slicing</dt><dd>Taking part of a sequence with start, stop and step, like items[1:4].</dd></div>
+                  <div><dt>Comprehension</dt><dd>A one line way to build a list or dict from a loop and an optional filter.</dd></div>
+                  <div><dt>Type casting</dt><dd>Converting a value from one type to another with int(), float() or str().</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m2-1"><span>Can you use input, output, and comments correctly?</span></label>
               <label class="check"><input type="checkbox" id="m2-2"><span>Can you work with variables and single-value data types?</span></label>
@@ -122,6 +157,13 @@
                 <li><a href="https://www.hackerrank.com/challenges/python-loops/problem?isFullScreen=true"><span><b>HackerRank: Python loops</b><small>hackerrank.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.hackerrank.com/challenges/whats-your-name/problem?isFullScreen=true"><span><b>HackerRank: What's your name?</b><small>hackerrank.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m2-s1"><span>Solve the HackerRank problems What's your name? and Python arithmetic operators.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s2"><span>Solve HackerRank Python lists, Set union and List comprehensions.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s3"><span>Solve HackerRank If-else, Python loops and Python string split and join.</span></label>
+                <label class="check step"><input type="checkbox" id="m2-s4"><span>Write a script that reads a sentence and prints a dict of word counts, built with a comprehension.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -136,6 +178,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>A function is a named block of code that takes inputs and returns a result. Parameters can be positional or have defaults. Use *args and **kwargs when you don't know how many arguments will come in.</p>
+                <h4>Why the job needs it</h4>
+                <p>Functions are how you split real code into parts you can test and reuse. Most library APIs you'll call use default and keyword arguments.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Return value</dt><dd>The result a function hands back to its caller with return.</dd></div>
+                  <div><dt>Default argument</dt><dd>A parameter with a preset value used when the caller leaves it out.</dd></div>
+                  <div><dt>*args</dt><dd>Collects extra positional arguments into a tuple.</dd></div>
+                  <div><dt>**kwargs</dt><dd>Collects extra keyword arguments into a dict.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m3-1"><span>Can you define and call functions with parameters and return values?</span></label>
               <label class="check"><input type="checkbox" id="m3-2"><span>Can you use *args and **kwargs for flexible function signatures?</span></label>
@@ -154,6 +209,13 @@
                   <li>Add a 10% referral discount and 18% tax</li>
                 </ul>
               </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m3-s1"><span>Solve HackerRank Solve me first and Write a function.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s2"><span>Write a withdraw function that returns the new balance and refuses the withdrawal if funds are short.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s3"><span>Write generate_invoice() with a default payment mode and *args for item prices.</span></label>
+                <label class="check step"><input type="checkbox" id="m3-s4"><span>Add **kwargs for optional details, a 10% referral discount and 18% tax, then test the totals.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m4">
@@ -164,6 +226,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Object oriented programming groups data and the code that works on it into classes. You create objects from a class and call their methods. Inheritance lets one class reuse and change another.</p>
+                <h4>Why the job needs it</h4>
+                <p>Most Python frameworks give you base classes to extend. You'll read and write classes in almost any codebase.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>self</dt><dd>The first parameter of an instance method, pointing to the object it was called on.</dd></div>
+                  <div><dt>Class method</dt><dd>A method marked @classmethod that gets the class, not an instance, as its first argument.</dd></div>
+                  <div><dt>Name mangling</dt><dd>Python renames __attr to _ClassName__attr so subclasses don't clash with it.</dd></div>
+                  <div><dt>Magic method</dt><dd>A double underscore method like __str__() that Python calls for built in operations.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m4-1"><span>Can you define classes and objects with __init__() and instance variables?</span></label>
               <label class="check"><input type="checkbox" id="m4-2"><span>Do you understand object attributes, methods, and self?</span></label>
@@ -185,6 +260,13 @@
                   <li>Create two Student objects to show it works</li>
                 </ul>
               </div>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m4-s1"><span>Do the Programiz Python OOP exercises on classes, inheritance and methods.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s2"><span>Solve the class exercises on the Exercism Python Track and ask for mentor feedback.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s3"><span>Build an account class with deposit, withdraw and balance, keeping the balance private.</span></label>
+                <label class="check step"><input type="checkbox" id="m4-s4"><span>Build a Student class with display_info() and __str__(), then create two Student objects.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -199,6 +281,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Modules let you split code into files and import what you need. The standard library ships modules like os, sys, math and random. File handling covers reading and writing text, CSV and pickled data.</p>
+                <h4>Why the job needs it</h4>
+                <p>Scripts at work read config, write reports and process CSV exports. You'll do this daily.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Module</dt><dd>A Python file you can import, either from the standard library or your own code.</dd></div>
+                  <div><dt>Context manager</dt><dd>An object used with with that closes files or releases resources for you.</dd></div>
+                  <div><dt>Pickling</dt><dd>Saving a Python object to bytes with the pickle module, and loading it back later.</dd></div>
+                  <div><dt>csv module</dt><dd>The standard library reader and writer for comma separated files.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m5-1"><span>Can you import built-in and custom modules?</span></label>
               <label class="check"><input type="checkbox" id="m5-2"><span>Have you used os, sys, math, and random?</span></label>
@@ -211,6 +306,13 @@
                 <li><a href="https://www.geeksforgeeks.org/python-programming-language-tutorial/"><span><b>GeeksforGeeks: Python Programming Language Tutorial</b><small>geeksforgeeks.org</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.w3schools.com/python/"><span><b>W3Schools: Learn Python</b><small>w3schools.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m5-s1"><span>Read the modules and file handling sections of the GeeksforGeeks Python Programming Language Tutorial.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s2"><span>Work through the W3Schools Learn Python pages on modules and file handling.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s3"><span>Write your own module of helper functions and import it from a second script.</span></label>
+                <label class="check step"><input type="checkbox" id="m5-s4"><span>Write a script that reads a CSV with with open(), filters rows, and writes a new CSV.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m6">
@@ -221,6 +323,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Exceptions are how Python signals that something went wrong. You catch them with try and except and clean up in finally. You can also raise your own and define custom exception classes.</p>
+                <h4>Why the job needs it</h4>
+                <p>Real code reads files and calls networks that fail. Good error handling keeps a bad input from crashing the whole job.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>try and except</dt><dd>Runs code and catches a named exception type if it is raised.</dd></div>
+                  <div><dt>else block</dt><dd>Runs only when the try block raised nothing.</dd></div>
+                  <div><dt>finally block</dt><dd>Always runs, so you can close files or connections.</dd></div>
+                  <div><dt>Custom exception</dt><dd>A class that inherits from Exception to name an error specific to your code.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m6-1"><span>Can you use try, except, else, and finally blocks?</span></label>
               <label class="check"><input type="checkbox" id="m6-2"><span>Can you raise exceptions deliberately?</span></label>
@@ -231,6 +346,13 @@
                 <li><a href="https://www.tpointtech.com/python-tutorial"><span><b>TpointTech (JavaTpoint): Python Tutorial</b><small>tpointtech.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.w3schools.com/python/python_exercises.asp"><span><b>W3Schools: Python Exercises</b><small>w3schools.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m6-s1"><span>Read the exception handling pages of the TpointTech Python Tutorial.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s2"><span>Solve the try and except tasks in W3Schools Python Exercises.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s3"><span>Write a function that raises ValueError with a clear message when given a negative amount.</span></label>
+                <label class="check step"><input type="checkbox" id="m6-s4"><span>Define an InsufficientFundsError and raise it from your module 3 withdraw function.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -245,6 +367,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>This module covers tools that make Python code shorter and lighter on memory. You'll write lambdas, decorators and generators. You'll also meet threads and processes for running work at the same time.</p>
+                <h4>Why the job needs it</h4>
+                <p>Frameworks use decorators for routes, retries and caching. Generators let you process files too large to fit in memory.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>Decorator</dt><dd>A function that wraps another function to add behaviour, applied with @name.</dd></div>
+                  <div><dt>Generator</dt><dd>A function that uses yield to produce values one at a time, only when asked.</dd></div>
+                  <div><dt>Lazy evaluation</dt><dd>Working out a value only when it is needed instead of all at once.</dd></div>
+                  <div><dt>GIL</dt><dd>The global interpreter lock, which lets one thread run Python bytecode at a time in CPython.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m7-1"><span>Can you write lambda functions for small operations?</span></label>
               <label class="check"><input type="checkbox" id="m7-2"><span>Can you use map, filter, and reduce?</span></label>
@@ -255,13 +390,20 @@
               <h4>Free resources</h4>
               <ul class="resources">
                 <li><a href="https://exercism.org/tracks/python"><span><b>Exercism: Python Track</b><small>exercism.org</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-                <li><a href="https://leetcode.com/problemset/?search=python"><span><b>LeetCode: Python problems</b><small>leetcode.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://docs.python.org/3/howto/functional.html"><span><b>Functional programming guide (Python docs)</b><small>docs.python.org</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://edabit.com/tutorial/python"><span><b>Edabit: Python practice</b><small>edabit.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.codewars.com/collections/easy-python-katas"><span><b>CodeWars: Python katas</b><small>codewars.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-                <li><a href="https://replit.com/"><span><b>Replit: Python sandbox</b><small>replit.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://www.learnpython.org/en/Decorators"><span><b>Decorators (LearnPython.org)</b><small>learnpython.org</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.jetbrains.com/academy/"><span><b>JetBrains Academy: Python Track</b><small>jetbrains.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-                <li><a href="https://www.learnpython.org/"><span><b>LearnPython.org: interactive Python</b><small>learnpython.org</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="https://www.learnpython.org/en/Generators"><span><b>Generators (LearnPython.org)</b><small>learnpython.org</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m7-s1"><span>Read the Functional programming guide in the Python docs for map, filter and lambda.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s2"><span>Do the LearnPython.org lessons on Decorators and Generators.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s3"><span>Solve five CodeWars Python katas using map, filter and reduce.</span></label>
+                <label class="check step"><input type="checkbox" id="m7-s4"><span>Write a timing decorator and a generator that reads a large file line by line.</span></label>
+              </div>
             </div>
           </details>
           <details class="module" id="m8">
@@ -272,6 +414,19 @@
               <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="inside">
+              <div class="reading">
+                <h4>What it is</h4>
+                <p>Python is the main language for machine learning and a common one for network automation. Libraries like scikit-learn train models in a few lines. Libraries like Paramiko and Netmiko log in to network devices and run commands.</p>
+                <h4>Why the job needs it</h4>
+                <p>ML teams prototype and ship models in Python. Network teams use it to script config changes across many devices.</p>
+                <h4>Key terms</h4>
+                <dl class="terms">
+                  <div><dt>scikit-learn</dt><dd>A library with standard ML models and tools to split data and score results.</dd></div>
+                  <div><dt>Socket</dt><dd>A low level network endpoint that sends and receives bytes over TCP or UDP.</dd></div>
+                  <div><dt>Netmiko</dt><dd>A library built on Paramiko that runs CLI commands on network devices over SSH.</dd></div>
+                  <div><dt>SNMP</dt><dd>A protocol for reading device stats like interface traffic, used through PySNMP.</dd></div>
+                </dl>
+              </div>
               <h4>Tick what you can already do</h4>
               <label class="check"><input type="checkbox" id="m8-1"><span>Can you explain why Python is the go-to language for AI: scikit-learn, TensorFlow, PyTorch?</span></label>
               <label class="check"><input type="checkbox" id="m8-2"><span>Do you know Python's role in network automation: Paramiko, Netmiko, NAPALM, Ansible?</span></label>
@@ -283,6 +438,13 @@
                 <li><a href="https://scikit-learn.org/stable/"><span><b>Official scikit-learn Tutorials</b><small>scikit-learn.org</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
                 <li><a href="https://www.kaggle.com/learn/intro-to-machine-learning"><span><b>Kaggle: Intro to Machine Learning</b><small>kaggle.com</small></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
               </ul>
+              <div class="steps">
+                <h4>Your study checklist</h4>
+                <label class="check step"><input type="checkbox" id="m8-s1"><span>Take AI Python for Beginners from DeepLearning.AI.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s2"><span>Complete Kaggle Intro to Machine Learning and train a decision tree.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s3"><span>Work through the first Official scikit-learn Tutorials on fitting and scoring a model.</span></label>
+                <label class="check step"><input type="checkbox" id="m8-s4"><span>Build a TCP socket server that echoes messages, and test it with a socket client script.</span></label>
+              </div>
             </div>
           </details>
         </div>
@@ -403,8 +565,9 @@
         <h2>Four projects to show for it</h2>
         <p class="soft">Turn the practice problems into portfolio pieces. Recruiters want working code, not finished exercises.</p>
         <div class="projects">
-          <div class="project">
+          <div class="project" data-hours="3">
             <h3>Billing System</h3>
+            <p class="project-hours">About 3 hours</p>
             <ul class="bullets">
               <li>Function-based invoice generator</li>
               <li>*args for flexible prices</li>
@@ -412,8 +575,9 @@
               <li>Discount and tax logic with clean output</li>
             </ul>
           </div>
-          <div class="project">
+          <div class="project" data-hours="4">
             <h3>Banking System (OOP)</h3>
+            <p class="project-hours">About 4 hours</p>
             <ul class="bullets">
               <li>Account class with balance, deposit, withdraw</li>
               <li>Encapsulated private balance attribute</li>
@@ -421,8 +585,9 @@
               <li>__str__ method for readable account details</li>
             </ul>
           </div>
-          <div class="project">
+          <div class="project" data-hours="5">
             <h3>File-Based Data Tool</h3>
+            <p class="project-hours">About 5 hours</p>
             <ul class="bullets">
               <li>Reads and writes CSV data</li>
               <li>Uses context managers for safe file handling</li>
@@ -430,8 +595,9 @@
               <li>Packaged as an importable module</li>
             </ul>
           </div>
-          <div class="project">
+          <div class="project" data-hours="6">
             <h3>AI or Networking Mini-Tool</h3>
+            <p class="project-hours">About 6 hours</p>
             <ul class="bullets">
               <li>A small scikit-learn model, or a network script</li>
               <li>Netmiko or sockets, if you choose the script</li>
@@ -439,6 +605,38 @@
               <li>README explaining the problem and approach</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section class="block" id="getting-in">
+        <h2>How people get in</h2>
+        <p class="soft">Python fits almost any job. It helps most when you already have a problem to automate.</p>
+        <div class="pair">
+          <div>
+            <h3>Roles people move from</h3>
+            <ul class="bullets">
+              <li>Student in any field</li>
+              <li>Analyst who has outgrown spreadsheets</li>
+              <li>QA tester who wants to automate</li>
+              <li>Network or IT staff who script their work</li>
+              <li>Self taught builder with small projects</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Job titles to search</h3>
+            <ul class="bullets">
+              <li>Junior Python developer</li>
+              <li>Backend developer</li>
+              <li>Automation engineer</li>
+              <li>QA automation engineer</li>
+              <li>Data analyst</li>
+              <li>Software engineer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="extra">
+          <h3>Before you apply</h3>
+          <p>Pair Python with one domain from this site, such as data, networks or DevOps. A domain gives your projects a real problem.</p>
         </div>
       </section>
     </main>
@@ -453,6 +651,7 @@
   <footer class="foot">
     <div class="wrap">
       <span>Free and open source, under the MIT license.</span>
+      <span>Links checked on December 22, 2026.</span>
       <a href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder/issues">Report a dead link</a>
       <a href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder">View the source</a>
     </div>

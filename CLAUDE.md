@@ -118,6 +118,8 @@ All content lives in the HTML. If the script fails, every module and link must s
 - A module is `<details class="module" id="m5">`. Its checkboxes are `m5-1`, `m5-2` and so on.
 - Its study checklist steps are `<label class="check step">` with ids `m5-s1`, `m5-s2`. `site.js` saves them with the ticks but counts only `.check:not(.step)` as skills, and `check.js` counts only `class="check"`. A new module needs its reading note and checklist too.
 - `site.js` turns each track page into the app screen by adding `shell` to the body. It builds the left pane from the modules and moves the strip, the tally and the start button into the right pane. Views are switched by the `#id` in the address, so a link to `#m5` or `#projects` opens that view. All of it is scoped to `.shell` in `site.css`, so the long page without the script is unchanged.
+- The top bar slides away while the center pane (or the homepage) scrolls down and returns on any scroll up (`autoHideBar()` in `site.js`). On track pages it is `position: relative`, because sticky would pin it.
+- The gear opens Settings (`buildSettings()` in `site.js`). Each row writes the key its feature already uses; add a row there when you add a default.
 - "Hide modules" and "Hide progress" fold the side panes on wide screens; the choice is saved under `pathfinder.panes`. On phones "Modules" opens the drawer, which also lists the five tracks.
 - Progress is stored in the browser under those ids. **If you change an id, visitors lose their ticks.** Give new modules new ids and leave old ones alone.
 - The homepage example is a copy of Network module `m2`. Change both together.

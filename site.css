@@ -779,3 +779,18 @@ html.hide-notes .reading, html.hide-steps .steps { display: none; }
 html.motion-off *, html.motion-off *::before, html.motion-off *::after { animation: none !important; transition: none !important; }
 html.motion-off { scroll-behavior: auto; }
 html.motion-off::view-transition-group(*), html.motion-off::view-transition-old(*), html.motion-off::view-transition-new(*) { animation: none !important; }
+
+/* ---------- Top bar that steps aside (site.js autoHideBar) ---------- */
+/* On the homepage the bar slides up; on track pages it gives its height to the panes. */
+.top { transition: border-color var(--base), transform var(--base) var(--out); }
+/* Keyboard focus inside the bar always keeps it shown. */
+body:not(.shell) .top.away:not(:focus-within) { transform: translateY(-100%); }
+.shell .top { position: relative; transition: border-color var(--base), margin-top var(--base) var(--out); }   /* the page never scrolls here, and sticky would pin it */
+.shell .top.away:not(:focus-within) { margin-top: calc(-1 * var(--top-h, 64px)); }
+.shell .columns { transition: height var(--base) var(--out); }
+.shell:has(.top.away:not(:focus-within)) .columns { height: 100dvh; }
+
+/* The icon buttons read as one group: one size, a soft hover, the GitHub link set apart. */
+.top .wrap > :is(.pane-toggle, .settings-open) { min-height: 40px; border-radius: 10px; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast); }
+.top .wrap > :is(.pane-toggle, .settings-open):hover { background: var(--mist); color: var(--ink); }
+.top .wrap > :is(.pane-toggle, .settings-open) + :is(.pane-toggle, .settings-open) { margin-left: -8px; }

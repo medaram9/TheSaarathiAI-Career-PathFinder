@@ -179,7 +179,7 @@ The first two cards are wider than the other three. This fills the grid without 
 
 ## 10. The planner
 
-**Homepage layout.** At 1100 px and wider, the homepage is an app screen like the track pages. The page itself does not scroll. The left pane lists the five track cards. The center holds the title, the lead and the planner. The right pane holds the example module, then who keeps this going and what comes next. Each pane scrolls on its own. Below 1100 px it is one page again, in the order planner, tracks, example.
+**Homepage layout.** The homepage is one page with one scrollbar: the title and planner, the track cards, the example module, then who keeps this going. The footer is last. It was three panes for a day; the panes hid 900 px of cards on the left and 1,090 px on the right, so it went back.
 
 The planner is the first thing people see and the reason to stay. It is a large panel in the color of the selected track.
 
@@ -210,9 +210,9 @@ Pointing at a piece of the strip shows a small floating label under it, with the
 
 ## 11. Track pages
 
-**Layout.** With the script on, a track page is an app screen. The page itself never scrolls. A top bar spans the full width: the brand on the left, the five tracks, then three facts: hours, skills ticked and the finish date. Below it, three panes fill the rest of the screen, and each scrolls on its own. The left pane lists every module under its phase, then the other sections. The center shows one view at a time: the overview, one module or one section, with Previous and Next at the bottom. The right pane holds the progress panel: the time strip, the tally, the weekly hours, the finish date and the one primary button. Without the script, the page is one long document and every module and link still works.
+**Layout.** With the script on, a track page is an app screen. The page itself never scrolls. A top bar spans the full width: the brand, the five tracks as one joined control, then "Hide modules" and "Hide progress". Below it, up to three panes fill the rest of the screen, and each scrolls on its own. The left pane lists every module under its phase, then the other sections. The center shows one view at a time: the overview, one module or one section, with Previous and Next at the bottom. The right pane holds the progress panel: the time strip, the tally, the weekly hours, the finish date and the one primary button. Either side pane folds away and the center takes its width; the choice is remembered. The next track banner does not show in the app screen, because the top bar reaches every track. Without the script, the page is one long document and every module and link still works.
 
-**Header.** The overview view holds the track name, one sentence, the hours and the plan. The strip lives in the progress panel. Clicking a piece opens that module.
+**Header.** The overview view holds the track name, one sentence, "N hours in M modules." and the two buttons, then the phases as rows: name, hours and module names, each row opening the first module of its phase. On wide screens the finish date shows only in the progress panel. When every skill is ticked, the primary button says "See the projects".
 
 The first button is smart. On a first visit it says "Start with" and the first module. When something is ticked, it says "Continue with" and the first unfinished module.
 

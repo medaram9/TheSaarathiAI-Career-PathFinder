@@ -110,9 +110,10 @@ All content lives in the HTML. If the script fails, every module and link must s
 - A module is `<details class="module" id="m5">`. Its checkboxes are `m5-1`, `m5-2` and so on.
 - Its study checklist steps are `<label class="check step">` with ids `m5-s1`, `m5-s2`. `site.js` saves them with the ticks but counts only `.check:not(.step)` as skills, and `check.js` counts only `class="check"`. A new module needs its reading note and checklist too.
 - `site.js` turns each track page into the app screen by adding `shell` to the body. It builds the left pane from the modules and moves the strip, the tally and the start button into the right pane. Views are switched by the `#id` in the address, so a link to `#m5` or `#projects` opens that view. All of it is scoped to `.shell` in `site.css`, so the long page without the script is unchanged.
+- "Hide modules" and "Hide progress" fold the side panes on wide screens; the choice is saved under `pathfinder.panes`. On phones "Modules" opens the drawer, which also lists the five tracks.
 - Progress is stored in the browser under those ids. **If you change an id, visitors lose their ticks.** Give new modules new ids and leave old ones alone.
 - The homepage example is a copy of Network module `m2`. Change both together.
-- On the homepage, `site.js` moves the track cards into a left pane and the example and about sections into a right pane, from 1100 px up. The rules are under `.home` in `site.css`.
+- The homepage is one plain page. There is no app screen on it.
 - The planner reads the JSON in `<script id="tracks-data">` near the end of `index.html`.
 - The planner strip holds 18 pieces, the length of the longest track. If a track goes over 18 modules, add empty `<i>` pieces to it.
 - `view-transition-name` links a card to its page header. The names must match, and each may appear only once on a page.

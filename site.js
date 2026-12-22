@@ -146,7 +146,9 @@ function decorate() {
   $$('.card').forEach(card => lead($('h3', card), trackOf(card)));
   const page = TRACKS.find(k => document.body.classList.contains(k));
   if (page) lead($('.track-top h1'), page);
-  $$('a[href$="/issues"]').forEach(a => lead(a, 'flag'));
+  $$('a[href*="template=dead-link"]').forEach(a => lead(a, 'flag'));
+  $$('a[href*="template=better-course"]').forEach(a => lead(a, 'course'));
+  $$('a[href$="CONTRIBUTING.md"]').forEach(a => lead(a, 'code'));
   $$('a[href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder"]').forEach(a => lead(a, 'github'));
   lead($('.actions a[href="#level"]'), 'gauge');
   lead($('.clear'), 'reset');

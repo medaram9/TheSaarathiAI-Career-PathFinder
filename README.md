@@ -30,7 +30,9 @@ To add a module or change its hours, follow the steps in `CLAUDE.md`. Then run `
 
 ## Contribute
 
-Open a pull request if you find a dead link or a better free resource.
+- [Report a dead link](https://github.com/medaram9/TheSaarathiAI-Career-PathFinder/issues/new?template=dead-link.yml)
+- [Suggest a better free course](https://github.com/medaram9/TheSaarathiAI-Career-PathFinder/issues/new?template=better-course.yml)
+- [Send a pull request](CONTRIBUTING.md): the steps and what gets accepted
 
 ## Forward deployed engineer, in full
 

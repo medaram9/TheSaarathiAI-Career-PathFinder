@@ -98,6 +98,7 @@ These rules cover pages, the README, commit messages and pull requests.
 | `docs/DECISIONS.md` | Every design and content choice, with the reason and the number behind it. Read a row before undoing it |
 | `docs/AUDIT.md` | The last site audit: each finding and where it stands |
 | `docs/FEATURES.md` | Every feature and HTML field: where it lives, what it saves, what happens without the script |
+| `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/` | How people report a dead link, suggest a better course or send a pull request |
 | `docs/prompts/site-audit.md` | The prompt that runs that audit again |
 | `fonts/`, `icon.svg` | Typeface, its license and the site icon |
 

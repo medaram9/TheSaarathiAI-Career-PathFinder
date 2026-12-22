@@ -66,6 +66,7 @@ see `.github/CODEOWNERS`).
 | 44 | 2026-12-22 | Project hours are estimates drafted from each brief, kept out of the track totals | No source gave them. Track totals stay the sum of module hours, so the planner and check.js are unchanged. | 20 projects, 3 to 25 hours. On the questions list for Naresh. |
 | 45 | 2026-12-22 | TheSaarathiAI leads the brand; Career Pathfinder sits under it | Owner: TheSaarathiAI is the main title. The repo name and the GitHub account agree. | All six pages, page titles, README and llms.txt headings. |
 | 46 | 2026-12-22 | Each track has one icon, drawn in its own color: a rocket, linked nodes, an infinity loop, braces, a database | Owner asked for icons on the track names. Color already means track; the shape now says which track without reading. | Top bar switch, drawer, homepage cards and the overview title. No tinted tiles. |
+| 47 | 2026-12-22 | One sentence about issues becomes three actions, each with its own GitHub issue form or guide | Owner asked for separate lines. "Open an issue" left people to work out what to write; a form asks for the track, module and link, which is all a fix needs. | Two issue forms, CONTRIBUTING.md, homepage, every footer and the README. |
 
 ## Settled on 2026-12-21
 

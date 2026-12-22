@@ -214,6 +214,8 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
 
 .example { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
 .reasons { margin-top: 32px; display: grid; gap: 24px; }
+.help { margin-top: 12px; display: grid; gap: 4px; }   /* one action per line, each with its icon */
+.help a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .reasons p { margin-top: 4px; color: var(--ink-soft); }
 .reasons h3 { font-size: 1.0625rem; letter-spacing: 0; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }

@@ -30,6 +30,8 @@ Read the row before you change a feature; update it in the same commit.
 | Icons | Module parts, resources, panes, links | `ICONS` and `decorate()` in `site.js` | | Not shown; every label is still text |
 | Info buttons | Six blocks | `explain()` and `infoButton()` in `site.js` | | Not shown |
 | Resource type | Every resource row | `kindOf()` in `site.js`, from the link address | | Not shown |
+| Report a dead link, suggest a course | Homepage, every footer, README | `.github/ISSUE_TEMPLATE/dead-link.yml`, `better-course.yml` | | Links work |
+| Contributing guide | Homepage, README | `CONTRIBUTING.md` | | Links work |
 | Page change animation | Homepage to a track | `@view-transition` in `site.css` | | Normal page load |
 
 ## Fields in the HTML

@@ -4,10 +4,14 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.add('js');   // site.css hides script-only controls without this
 
 const memory = {
   read(key, fallback) {
-    try { return JSON.parse(localStorage.getItem('pathfinder.' + key)) ?? fallback; }
+    try {
+      const value = JSON.parse(localStorage.getItem('pathfinder.' + key)) ?? fallback;
+      return typeof value === typeof fallback && Array.isArray(value) === Array.isArray(fallback) ? value : fallback;
+    }
     catch { return fallback; }
   },
   write(key, value) {
@@ -22,6 +26,146 @@ const header = $('.top');
 const markScrolled = () => header.classList.toggle('scrolled', scrollY > 4);
 addEventListener('scroll', markScrolled, { passive: true });
 markScrolled();
+
+// --- Icons and info buttons --------------------------------------------------
+// One icon map for the whole site, so a thing looks the same everywhere. Icons sit beside words,
+// never instead of them. An info button holds one sentence about what a block is for; its popover
+// lives in <body>, so the heading it explains keeps its own text.
+
+const ICONS = {
+  read: 'M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z',
+  job: 'M10 6V4h4v2M3 7h18v13H3zM3 12h18',
+  term: 'M12 3H3v9l9 9 9-9zM7.5 7.5h.01',
+  tick: 'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',
+  link: 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
+  steps: 'M3 6l2 2 3-3M3 13l2 2 3-3M12 7h9M12 14h9M12 20h9',
+  build: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z',
+  video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
+  course: 'M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5',
+  lab: 'M3 4h18v16H3zM7 9l3 3-3 3M12 15h5',
+  code: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
+  doc: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6',
+  home: 'M3 11l9-8 9 8M5 10v10h14V10',
+  gauge: 'M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0',
+  talk: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  folder: 'M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  compass: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16 8l-2 6-6 2 2-6z',
+  info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 11v6M12 7.5h.01',
+  github: 'M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.2.3-2.4 0-3.5 0 0-1 0-3 1.5-2.6-.5-5.4-.5-8 0C6 2 5 2 5 2c-.3 1.1-.3 2.3 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.9 1.6-.2.6-.2 1.3-.1 1.9v4M9 18c-4.5 2-5-2-7-2',
+  flag: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',
+  reset: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',
+  prev: 'M15 18l-6-6 6-6',
+  next: 'M9 18l6-6-6-6',
+  paneLeft: 'M3 4h18v16H3zM9 4v16',
+  paneRight: 'M3 4h18v16H3zM15 4v16',
+  // one per track, drawn in the track's color: color means track, and the shape says which
+  fde: 'M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5',
+  network: 'M16 16h6v6h-6zM2 16h6v6H2zM9 2h6v6H9zM5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8',
+  devops: 'M12 12c-2-2.7-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4z',
+  python: 'M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1',
+  data: 'M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+};
+
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'ico');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+
+let infoCount = 0;
+function infoButton(label, sentence) {
+  const id = 'info-' + ++infoCount;
+  const button = Object.assign(document.createElement('button'), { type: 'button', className: 'info' });
+  button.setAttribute('aria-label', label);
+  button.setAttribute('popovertarget', id);
+  button.append(icon('info'));
+  const pop = Object.assign(document.createElement('div'), { id, className: 'info-pop', textContent: sentence });
+  pop.setAttribute('popover', '');
+  pop.setAttribute('role', 'note');
+  document.body.append(pop);
+  // Place it under its button. A native popover opens in the middle of the screen otherwise.
+  pop.addEventListener('beforetoggle', event => {
+    if (event.newState !== 'open') return;
+    const box = button.getBoundingClientRect();
+    pop.style.left = Math.max(16, Math.min(box.left - 12, innerWidth - 316)) + 'px';
+    pop.style.top = box.bottom + 8 + 'px';
+  });
+  return button;
+}
+
+// Put an info button after a heading, not inside it, so the heading's name stays the heading.
+function explain(heading, label, sentence) {
+  if (!heading || heading.nextElementSibling?.matches('.info')) return;
+  heading.classList.add('has-info');
+  heading.after(infoButton(label, sentence));
+}
+
+// What kind of resource a link is, from its address.
+function kindOf(url) {
+  if (/youtube\.com|youtu\.be/.test(url)) return ['video', 'Video'];
+  if (/skills\.github|killercoda|play-with-docker|labex|overthewire|sqlzoo|subnettingpractice|cloudskillsboost|skills\.google|clouddocs\.f5|developer\.cisco/.test(url)) return ['lab', 'Hands-on lab'];
+  if (/github\.com/.test(url)) return ['code', 'Code repository'];
+  if (/coursera|skillbuilder|academy\.|deeplearning\.ai|netacad|learn\.microsoft|freecodecamp\.org|skilljar|kaggle\.com\/learn|madewithml/.test(url)) return ['course', 'Course'];
+  return ['doc', 'Reading'];
+}
+
+const HEADING_ICONS = {
+  'What it is': 'read', 'Why the job needs it': 'job', 'Key terms': 'term', 'Tick what you can already do': 'tick',
+  'Free resources': 'link', 'Your study checklist': 'steps',
+};
+const SECTION_ICONS = { overview: 'home', level: 'gauge', skills: 'job', interview: 'talk', projects: 'folder', 'getting-in': 'compass' };
+
+function decorate() {
+  $$('.inside h4').forEach(h => {
+    const name = HEADING_ICONS[h.textContent.trim()] ?? (h.closest('.build') ? 'build' : null);
+    if (name && !h.querySelector('.ico')) h.prepend(icon(name));
+  });
+  $$('.resources a').forEach(a => {
+    if (a.querySelector('.kind')) return;
+    const [name, label] = kindOf(a.href);
+    const kind = document.createElement('span');
+    kind.className = 'kind';
+    kind.append(icon(name), Object.assign(document.createElement('span'), { className: 'sr', textContent: label + ': ' }));
+    a.prepend(kind);
+  });
+  const lead = (el, name) => { if (el && !el.querySelector('.ico')) el.prepend(icon(name)); };
+  const TRACKS = ['fde', 'network', 'devops', 'python', 'data'];
+  const trackOf = el => TRACKS.find(k => el.classList.contains(k));
+  // Track links show the track's icon in place of the plain swatch.
+  $$('.switch a, .side li.tracks a').forEach(a => {
+    const key = trackOf(a);
+    if (!key || a.querySelector('.ico')) return;
+    a.querySelector('i')?.remove();
+    a.prepend(icon(key));
+  });
+  $$('.card').forEach(card => lead($('h3', card), trackOf(card)));
+  const page = TRACKS.find(k => document.body.classList.contains(k));
+  if (page) lead($('.track-top h1'), page);
+  $$('a[href$="/issues"]').forEach(a => lead(a, 'flag'));
+  $$('a[href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder"]').forEach(a => lead(a, 'github'));
+  lead($('.actions a[href="#level"]'), 'gauge');
+  lead($('.clear'), 'reset');
+  $$('.side li:not(.tracks) > a').forEach(a => {
+    const name = SECTION_ICONS[a.hash.slice(1)];
+    if (name && !a.querySelector('.ico')) a.prepend(icon(name));
+  });
+
+  explain($('.rail h2'), 'About your progress', 'Your ticks and weekly hours stay in this browser only. Nothing is sent anywhere.');
+  explain($('.rail .pace-row label') ?? $('.planner .pace-row label'), 'About the finish date', 'The finish date is the track hours divided by your weekly hours, counted from today.');
+  explain($('#level h2'), 'About the skill check', 'Rate each skill. New and Some show where to start, and Solid means you can skip that module.');
+  $$('.inside h4').forEach(h => {
+    const text = h.textContent.trim();
+    if (text === 'Tick what you can already do') explain(h, 'About skill ticks', 'Each tick fills this module\'s ring and counts toward your total skills.');
+    if (text === 'Your study checklist') explain(h, 'About the study checklist', 'A suggested order for this module. These ticks are saved, but they are not skills.');
+  });
+  const plan = $('.track-top .plan');
+  if (plan && !plan.querySelector('.info')) plan.append(' ', infoButton('About the hours', 'Hours are the time to finish each module\'s free resources, added up and rounded.'));
+}
 
 // --- Dates -----------------------------------------------------------------
 
@@ -159,6 +303,7 @@ if (planner) {
 
   $('.tabs', planner).addEventListener('change', event => {
     showTrack(event.target.value);
+    memory.write('track', event.target.value);
     // Keep the chosen tab in view on a phone, without moving the page.
     const row = event.currentTarget, label = event.target.parentElement;
     row.scrollTo({ left: label.offsetLeft - (row.clientWidth - label.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
@@ -168,6 +313,8 @@ if (planner) {
   document.fonts?.ready.then(moveMarker);
 
   slider.value = memory.read('pace', 6);
+  const savedTab = $(`.tabs input[value="${memory.read('track', '')}"]`, planner);
+  if (savedTab) savedTab.checked = true;
   showTrack($('.tabs :checked', planner).value);
 
   // Coming back with the Back button should show fresh progress.
@@ -191,12 +338,14 @@ if (trackKey) {
   saved.ticks ??= {};
   saved.levels ??= {};
   const save = () => memory.write(trackKey, saved);
-  const boxes = $$('.check input');
+  // Skills count toward progress. Study steps (.step) are saved the same way but are not skills.
+  const boxes = $$('.check:not(.step) input');
+  const steps = $$('.step input');
   const strip = $('.track-top .strip');
 
   function showProgress() {
     modules.forEach(module => {
-      const all = $$('.check input', module);
+      const all = $$('.check:not(.step) input', module);
       const done = all.filter(box => box.checked).length / all.length;
       module.style.setProperty('--done', done);
       module.classList.toggle('complete', done === 1);
@@ -207,20 +356,21 @@ if (trackKey) {
     if (!tally) return;
     const count = boxes.filter(box => box.checked).length;
     tally.textContent = count === boxes.length ? 'Every skill ticked. Time to apply.' : `${count} of ${boxes.length} skills ticked`;
-    $('.clear').hidden = count === 0;
+    $('.clear').hidden = count === 0 && !steps.some(box => box.checked);
 
-    const next = modules.find(module => !module.classList.contains('complete')) ?? modules[0];
+    const next = modules.find(module => !module.classList.contains('complete'));
     const start = $('.start');
-    start.href = '#' + next.id;
-    $('span', start).textContent = (count ? 'Continue with ' : 'Start with ') + $('.title', next).dataset.short;
+    start.href = next ? '#' + next.id : '#projects';
+    $('span', start).textContent = next ? (count ? 'Continue with ' : 'Start with ') + $('.title', next).dataset.short : 'See the projects';
+    document.dispatchEvent(new CustomEvent('progress', { detail: { count, total: boxes.length } }));
   }
 
   function applySaved() {
-    boxes.forEach(box => { box.checked = Boolean(saved.ticks[box.id]); });
+    [...boxes, ...steps].forEach(box => { box.checked = Boolean(saved.ticks[box.id]); });
     showProgress();
   }
 
-  boxes.forEach(box => box.addEventListener('change', () => {
+  [...boxes, ...steps].forEach(box => box.addEventListener('change', () => {
     if (box.checked) saved.ticks[box.id] = 1;
     else delete saved.ticks[box.id];
     save();
@@ -239,19 +389,26 @@ if (trackKey) {
     toast.classList.add('show');
     clearTimeout(hiding);
     hiding = setTimeout(() => toast.classList.remove('show'), 6000);
+    $('button', toast).focus();
     $('button', toast).onclick = () => {
       saved.ticks = before;
       save();
       applySaved();
       toast.classList.remove('show');
+      $('.clear').focus();
     };
   });
 
   // --- Track page: finding a module ----------------------------------------
 
+  let showView = null;   // set by the one view layout below
   function openModule(id) {
     const module = document.getElementById(id);
     if (!module?.matches('.module')) return false;
+    if (showView) {
+      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      return showView(id, true);
+    }
     module.open = true;
     module.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
     return true;
@@ -318,16 +475,299 @@ if (trackKey) {
     showAdvice();
   }
 
-  // --- Track page: side navigation and plan --------------------------------
+  // --- Track page: optional project plans -----------------------------------
+  // Off until the learner turns it on, because everyone goes at their own pace. When on, each
+  // project shows how many weeks it takes at their weekly hours, and an optional finish date.
 
-  const plan = $('.plan');
-  if (plan) {
-    const pace = memory.read('pace', 6);
-    const weeks = weeksFor(Number(plan.dataset.hours), pace);
-    plan.textContent += ` At ${pace} hours a week, you’d finish by ${finishDate(weeks)}.`;
+  const projects = $$('.project[data-hours]');
+  if (projects.length) {
+    if (typeof saved.plan !== 'object' || saved.plan === null) saved.plan = {};
+    saved.plan.dates ??= {};
+    const toggle = Object.assign(document.createElement('button'), { type: 'button', className: 'button secondary plan-toggle', textContent: 'Plan my projects' });
+    $('#projects > p')?.after(toggle);
+    const rows = projects.map((project, i) => {
+      const row = Object.assign(document.createElement('div'), { className: 'plan-row' });
+      const weeks = Object.assign(document.createElement('p'), { className: 'plan-weeks' });
+      const label = Object.assign(document.createElement('label'), { textContent: 'Finish by' });
+      const date = Object.assign(document.createElement('input'), { type: 'date', min: new Date().toISOString().slice(0, 10), value: saved.plan.dates[i + 1] ?? '' });
+      label.append(date);
+      const status = Object.assign(document.createElement('p'), { className: 'plan-status' });
+      status.setAttribute('aria-live', 'polite');
+      row.append(weeks, label, status);
+      project.append(row);
+      date.addEventListener('change', () => {
+        if (date.value) saved.plan.dates[i + 1] = date.value; else delete saved.plan.dates[i + 1];
+        save();
+        showPlans();
+      });
+      return { project, row, weeks, date, status };
+    });
+    const plural = n => `${n} ${n === 1 ? 'week' : 'weeks'}`;
+    function showPlans() {
+      const on = saved.plan.on === true;
+      toggle.setAttribute('aria-pressed', String(on));
+      toggle.textContent = on ? 'Hide my project plan' : 'Plan my projects';
+      const pace = memory.read('pace', 6);
+      rows.forEach(({ project, row, weeks, date, status }) => {
+        row.hidden = !on;
+        const need = Math.ceil(Number(project.dataset.hours) / pace);
+        weeks.textContent = `At ${pace} hours a week: about ${plural(need)}.`;
+        if (!date.value) { status.textContent = ''; return; }
+        const left = Math.floor((new Date(date.value + 'T23:59') - new Date()) / (7 * 864e5));
+        status.textContent = left < 0 ? 'That date has passed. Pick a new one when you are ready.'
+          : left >= need ? `On track: it needs ${plural(need)}, and you have ${plural(left)}.`
+          : `Tight: it needs ${plural(need)}, and you have ${plural(left)}.`;
+      });
+    }
+    toggle.addEventListener('click', () => { saved.plan.on = saved.plan.on !== true; save(); showPlans(); });
+    document.addEventListener('input', event => { if (event.target.matches('.pace')) showPlans(); });
+    showPlans();
   }
 
-  const links = $$('.side li a');
+  // --- Track page: plan ------------------------------------------------------
+
+  const plan = $('.plan');
+  const planText = plan?.textContent;
+  function showPlan() {
+    if (!plan) return;
+    const pace = memory.read('pace', 6);
+    const date = Object.assign(document.createElement('span'), { className: 'plan-date', textContent: ` At ${pace} hours a week, you’d finish by ${finishDate(weeksFor(Number(plan.dataset.hours), pace))}.` });
+    plan.replaceChildren(planText, date, ...[...plan.querySelectorAll('.info')].flatMap(info => [' ', info]));   // keep its info button
+  }
+  showPlan();
+
+  // --- Track page: one view at a time ----------------------------------------
+  // Without this the track page is one long document. With it, the center shows one module or
+  // one section, the left rail lists all of them and the right rail keeps progress in view.
+
+  const columns = $('.columns');
+  const top = $('.track-top');
+  if (columns && top && strip) {
+    document.body.classList.add('shell');
+    const main = $('main');
+    const side = $('.side');
+    const moduleBlock = $('main > .block:not([id])');
+    const sections = $$('main > .block[id]');
+    top.id = 'overview';
+    top.classList.remove('panel');
+    main.prepend(top);
+
+    // Views in reading order, for the left rail and for Previous and Next.
+    const name = el => el === top ? 'Overview' : el.matches('.module') ? $('.title', el).dataset.short : $('h2', el).textContent;
+    const views = [top, ...modules, ...sections];
+
+    // Left rail: every module under its phase, then the sections.
+    const list = document.createElement('ul');
+    const item = (view, extra) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + view.id;
+      a.append(...extra, Object.assign(document.createElement('span'), { textContent: name(view) }));
+      li.append(a);
+      return li;
+    };
+    list.append(item(top, []));
+    $$('.phase', moduleBlock).forEach(phase => {
+      const group = document.createElement('li');
+      group.className = 'group';
+      group.textContent = $('h3', phase).textContent;
+      list.append(group, ...$$('.module', phase).map(module => {
+        const li = item(module, [$('.ring', module).cloneNode(true)]);
+        const hours = document.createElement('small');
+        hours.textContent = $('.hours', module).textContent.replace(' hours', ' h').replace(' hour', ' h').replace(' minutes', ' min');
+        $('a', li).append(hours);
+        return li;
+      }));
+    });
+    const more = document.createElement('li');
+    more.className = 'group';
+    more.textContent = 'Before you apply';
+    list.append(more, ...sections.map(section => item(section, [])));
+    $('ul', side).replaceWith(list);
+    const railLinks = $$('a', list);
+
+    // Phones hide the track switch, so the drawer starts with the five tracks.
+    const tracks = document.createElement('li');
+    tracks.className = 'group tracks';
+    tracks.textContent = 'Tracks';
+    list.prepend(tracks, ...$$('.switch a').map(link => {
+      const li = document.createElement('li');
+      li.className = 'tracks';
+      li.append(link.cloneNode(true));
+      return li;
+    }));
+
+    // The overview lists the phases, each linking to its first module.
+    const phaseList = document.createElement('ol');
+    phaseList.className = 'phase-list';
+    phaseList.append(...$$('.phase', moduleBlock).map(phase => {
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { href: '#' + $('.module', phase).id });
+      a.append(Object.assign(document.createElement('b'), { textContent: $('h3', phase).textContent }),
+        Object.assign(document.createElement('span'), { textContent: $('.phase-head .soft', phase).textContent }),
+        Object.assign(document.createElement('small'), { textContent: $$('.module .title', phase).map(t => t.dataset.short).join(', ') }));
+      li.append(a);
+      return li;
+    }));
+    top.querySelector('.wrap').append(phaseList);
+
+    // The start button now opens a view instead of scrolling down.
+    const arrow = $('.start svg');
+    arrow?.classList.replace('down', 'right');
+    $('path', arrow)?.setAttribute('d', 'M4 10h12M11 5l5 5-5 5');
+
+    // Right rail: the strip, the tally, the weekly hours and the next step.
+    const railCol = document.createElement('aside');
+    railCol.className = 'rail-col';
+    railCol.setAttribute('aria-label', 'Your progress');
+    const rail = document.createElement('div');
+    rail.className = 'rail panel';
+    railCol.append(rail);
+    const heading = Object.assign(document.createElement('h2'), { textContent: 'Your progress' });
+    const pace = Object.assign(document.createElement('input'), { type: 'range', min: 2, max: 20, step: 1, className: 'pace', id: 'rail-pace' });
+    pace.value = memory.read('pace', 6);
+    const paceRow = document.createElement('div');
+    paceRow.className = 'pace-row';
+    const paceLabel = Object.assign(document.createElement('label'), { htmlFor: 'rail-pace', textContent: 'Hours I have each week' });
+    const paceOut = document.createElement('output');
+    paceRow.append(paceLabel, paceOut);
+    const finish = document.createElement('p');
+    finish.className = 'finish';
+    rail.append(heading, strip, $('.tally'), paceRow, pace, finish, $('.start'));
+    columns.append(railCol);
+
+    // The panes fill the screen under the header, so the header's real height sets theirs.
+    const measure = () => document.documentElement.style.setProperty('--top-h', header.offsetHeight + 'px');
+    measure();
+    addEventListener('resize', measure);
+
+    // Below the breakpoint the left rail is a drawer.
+    // Both side panes fold away, so a reader can give the module the whole width. On wide screens
+    // each button hides or shows its pane and the choice is remembered. Below the breakpoint
+    // "Modules" opens the drawer instead.
+    const narrow = matchMedia('(max-width: 1099px)');
+    const paneButton = (controls, extra) => {
+      const button = Object.assign(document.createElement('button'), { type: 'button', className: 'button quiet pane-toggle' + extra });
+      button.setAttribute('aria-controls', controls);
+      $('.top .wrap').insertBefore(button, $('.top .wrap > a[href^="https"]'));
+      return button;
+    };
+    side.id = 'side';
+    railCol.id = 'progress';
+    const menu = paneButton('side', ' menu');
+    const progressButton = paneButton('progress', '');
+    const panes = memory.read('panes', {});
+    function showPanes() {
+      const sideOpen = narrow.matches ? document.body.classList.contains('drawer') : panes.side !== false;
+      document.body.classList.toggle('hide-side', !narrow.matches && panes.side === false);
+      document.body.classList.toggle('hide-rail', panes.rail === false);
+      menu.replaceChildren(icon('paneLeft'), narrow.matches ? 'Modules' : panes.side === false ? 'Show modules' : 'Hide modules');
+      menu.setAttribute('aria-expanded', String(sideOpen));
+      progressButton.replaceChildren(icon('paneRight'), panes.rail === false ? 'Show progress' : 'Hide progress');
+      progressButton.setAttribute('aria-expanded', String(panes.rail !== false));
+    }
+    const drawer = open => {
+      document.body.classList.toggle('drawer', open);
+      if (narrow.matches) menu.setAttribute('aria-expanded', String(open));
+      // the drawer is visibility: hidden until the class applies, so focus on the next frame
+      if (open) requestAnimationFrame(() => $('li:not(.tracks) > a[aria-current]', side)?.focus());
+    };
+    menu.addEventListener('click', () => {
+      if (narrow.matches) return drawer(!document.body.classList.contains('drawer'));
+      panes.side = panes.side === false;
+      memory.write('panes', panes);
+      showPanes();
+    });
+    progressButton.addEventListener('click', () => {
+      panes.rail = panes.rail === false;
+      memory.write('panes', panes);
+      showPanes();
+    });
+    narrow.addEventListener('change', () => { drawer(false); showPanes(); });
+    showPanes();
+    addEventListener('keydown', event => { if (event.key === 'Escape' && document.body.classList.contains('drawer')) { drawer(false); menu.focus(); } });
+    document.addEventListener('click', event => {
+      if (document.body.classList.contains('drawer') && !side.contains(event.target) && event.target !== menu) drawer(false);
+    });
+
+    const hours = Number(plan.dataset.hours);
+    function showFacts() {
+      const weeks = Number(pace.value);
+      pace.style.setProperty('--fill', `${(weeks - 2) / 18 * 100}%`);
+      paceOut.textContent = weeks;
+      const date = finishDate(weeksFor(hours, weeks));
+      finish.replaceChildren('You’d be done by', Object.assign(document.createElement('b'), { textContent: date }));
+      railLinks.forEach(link => {
+        const module = document.getElementById(link.hash.slice(1));
+        if (!module.matches('.module')) return;
+        link.style.setProperty('--done', getComputedStyle(module).getPropertyValue('--done') || 0);
+        link.classList.toggle('complete', module.classList.contains('complete'));
+      });
+    }
+    pace.addEventListener('input', () => { memory.write('pace', Number(pace.value)); showFacts(); showPlan(); });
+    document.addEventListener('progress', showFacts);
+    showFacts();
+
+    // Previous and Next under every view.
+    const pager = document.createElement('nav');
+    pager.className = 'pager';
+    pager.setAttribute('aria-label', 'Previous and next');
+    main.append(pager, ...[$('.panel.next'), $('.foot')].filter(Boolean));   // the center pane is the only one that reaches the end
+
+    // A module stays open in this layout; its summary is a title, not a toggle.
+    modules.forEach(module => $('summary', module).addEventListener('click', event => event.preventDefault()));
+
+    showView = (id, focus) => {
+      const target = document.getElementById(id);
+      let view = views.find(v => v.id === id)
+        ?? (target?.matches('.phase') ? $('.module', target) : null)
+        ?? (target && views.find(v => v.contains(target)))
+        ?? top;
+      views.forEach(v => v.classList.toggle('current', v === view));
+      moduleBlock.classList.toggle('current', view.matches('.module'));
+      $$('.phase', moduleBlock).forEach(phase => phase.classList.toggle('current', phase.contains(view)));
+      if (view.matches('.module')) view.open = true;
+      railLinks.forEach(link => link.toggleAttribute('aria-current', link.hash === '#' + view.id));
+      $('li:not(.tracks) > a[aria-current]', side)?.scrollIntoView({ block: 'nearest' });
+
+      const at = views.indexOf(view);
+      const step = (v, label, cls) => {
+        if (!v) return document.createElement('span');
+        const a = Object.assign(document.createElement('a'), { href: '#' + v.id, className: 'button ' + cls });
+        const small = Object.assign(document.createElement('small'), { textContent: label });
+        if (label === 'Previous') small.prepend(icon('prev')); else small.append(icon('next'));
+        a.append(small, name(v));
+        return a;
+      };
+      pager.replaceChildren(step(views[at - 1], 'Previous', 'secondary'), step(views[at + 1], 'Next', 'secondary'));
+
+      drawer(false);
+      main.scrollTop = 0;
+      requestAnimationFrame(() => { main.scrollTop = 0; });   // after the browser's own jump to a #hash
+      if (focus) (view.matches('.module') ? $('summary', view) : $('h1, h2', view))?.focus({ preventScroll: true });
+      return true;
+    };
+
+    // Every same-page link becomes a view change, so links in the skill check and the pager work too.
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || link.hash === '#main' || !document.getElementById(link.hash.slice(1))) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      showView(link.hash.slice(1), true);
+    }, true);
+    addEventListener('popstate', () => showView(location.hash.slice(1), false));
+    $$('h1, h2', main).forEach(h => h.setAttribute('tabindex', '-1'));
+    showView(location.hash.slice(1), false);
+    // The browser jumps to a #module after load, which would hide the view's top under the fold.
+    history.scrollRestoration = 'manual';
+    addEventListener('load', () => { measure(); requestAnimationFrame(() => { scrollTo(0, 0); main.scrollTop = 0; }); }, { once: true });
+  }
+
+  // --- Track page: side navigation (long page only) -------------------------
+
+  const links = document.body.classList.contains('shell') ? [] : $$('.side li a');
   const bar = $('.side .bar');
   if (links.length) {
     const targets = links.map(link => $(link.hash));
@@ -352,3 +792,6 @@ if (trackKey) {
     showPlace();
   }
 }
+
+// Icons and info buttons go on last, after the app screen has moved things into place.
+decorate();

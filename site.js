@@ -27,6 +27,128 @@ const markScrolled = () => header.classList.toggle('scrolled', scrollY > 4);
 addEventListener('scroll', markScrolled, { passive: true });
 markScrolled();
 
+// --- Icons and info buttons --------------------------------------------------
+// One icon map for the whole site, so a thing looks the same everywhere. Icons sit beside words,
+// never instead of them. An info button holds one sentence about what a block is for; its popover
+// lives in <body>, so the heading it explains keeps its own text.
+
+const ICONS = {
+  read: 'M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z',
+  job: 'M10 6V4h4v2M3 7h18v13H3zM3 12h18',
+  term: 'M12 3H3v9l9 9 9-9zM7.5 7.5h.01',
+  tick: 'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',
+  link: 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
+  steps: 'M3 6l2 2 3-3M3 13l2 2 3-3M12 7h9M12 14h9M12 20h9',
+  build: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z',
+  video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
+  course: 'M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5',
+  lab: 'M3 4h18v16H3zM7 9l3 3-3 3M12 15h5',
+  code: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
+  doc: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6',
+  home: 'M3 11l9-8 9 8M5 10v10h14V10',
+  gauge: 'M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0',
+  talk: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  folder: 'M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  compass: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16 8l-2 6-6 2 2-6z',
+  info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 11v6M12 7.5h.01',
+  github: 'M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.2.3-2.4 0-3.5 0 0-1 0-3 1.5-2.6-.5-5.4-.5-8 0C6 2 5 2 5 2c-.3 1.1-.3 2.3 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.9 1.6-.2.6-.2 1.3-.1 1.9v4M9 18c-4.5 2-5-2-7-2',
+  flag: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',
+  reset: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',
+  prev: 'M15 18l-6-6 6-6',
+  next: 'M9 18l6-6-6-6',
+  paneLeft: 'M3 4h18v16H3zM9 4v16',
+  paneRight: 'M3 4h18v16H3zM15 4v16',
+};
+
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'ico');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+
+let infoCount = 0;
+function infoButton(label, sentence) {
+  const id = 'info-' + ++infoCount;
+  const button = Object.assign(document.createElement('button'), { type: 'button', className: 'info' });
+  button.setAttribute('aria-label', label);
+  button.setAttribute('popovertarget', id);
+  button.append(icon('info'));
+  const pop = Object.assign(document.createElement('div'), { id, className: 'info-pop', textContent: sentence });
+  pop.setAttribute('popover', '');
+  pop.setAttribute('role', 'note');
+  document.body.append(pop);
+  // Place it under its button. A native popover opens in the middle of the screen otherwise.
+  pop.addEventListener('beforetoggle', event => {
+    if (event.newState !== 'open') return;
+    const box = button.getBoundingClientRect();
+    pop.style.left = Math.max(16, Math.min(box.left - 12, innerWidth - 316)) + 'px';
+    pop.style.top = box.bottom + 8 + 'px';
+  });
+  return button;
+}
+
+// Put an info button after a heading, not inside it, so the heading's name stays the heading.
+function explain(heading, label, sentence) {
+  if (!heading || heading.nextElementSibling?.matches('.info')) return;
+  heading.classList.add('has-info');
+  heading.after(infoButton(label, sentence));
+}
+
+// What kind of resource a link is, from its address.
+function kindOf(url) {
+  if (/youtube\.com|youtu\.be/.test(url)) return ['video', 'Video'];
+  if (/skills\.github|killercoda|play-with-docker|labex|overthewire|sqlzoo|subnettingpractice|cloudskillsboost|skills\.google|clouddocs\.f5|developer\.cisco/.test(url)) return ['lab', 'Hands-on lab'];
+  if (/github\.com/.test(url)) return ['code', 'Code repository'];
+  if (/coursera|skillbuilder|academy\.|deeplearning\.ai|netacad|learn\.microsoft|freecodecamp\.org|skilljar|kaggle\.com\/learn|madewithml/.test(url)) return ['course', 'Course'];
+  return ['doc', 'Reading'];
+}
+
+const HEADING_ICONS = {
+  'What it is': 'read', 'Why the job needs it': 'job', 'Key terms': 'term', 'Tick what you can already do': 'tick',
+  'Free resources': 'link', 'Your study checklist': 'steps',
+};
+const SECTION_ICONS = { overview: 'home', level: 'gauge', skills: 'job', interview: 'talk', projects: 'folder', 'getting-in': 'compass' };
+
+function decorate() {
+  $$('.inside h4').forEach(h => {
+    const name = HEADING_ICONS[h.textContent.trim()] ?? (h.closest('.build') ? 'build' : null);
+    if (name && !h.querySelector('.ico')) h.prepend(icon(name));
+  });
+  $$('.resources a').forEach(a => {
+    if (a.querySelector('.kind')) return;
+    const [name, label] = kindOf(a.href);
+    const kind = document.createElement('span');
+    kind.className = 'kind';
+    kind.append(icon(name), Object.assign(document.createElement('span'), { className: 'sr', textContent: label + ': ' }));
+    a.prepend(kind);
+  });
+  const lead = (el, name) => { if (el && !el.querySelector('.ico')) el.prepend(icon(name)); };
+  $$('a[href$="/issues"]').forEach(a => lead(a, 'flag'));
+  $$('a[href="https://github.com/medaram9/TheSaarathiAI-Career-PathFinder"]').forEach(a => lead(a, 'github'));
+  lead($('.actions a[href="#level"]'), 'gauge');
+  lead($('.clear'), 'reset');
+  $$('.side li:not(.tracks) > a').forEach(a => {
+    const name = SECTION_ICONS[a.hash.slice(1)];
+    if (name && !a.querySelector('.ico')) a.prepend(icon(name));
+  });
+
+  explain($('.rail h2'), 'About your progress', 'Your ticks and weekly hours stay in this browser only. Nothing is sent anywhere.');
+  explain($('.rail .pace-row label') ?? $('.planner .pace-row label'), 'About the finish date', 'The finish date is the track hours divided by your weekly hours, counted from today.');
+  explain($('#level h2'), 'About the skill check', 'Rate each skill. New and Some show where to start, and Solid means you can skip that module.');
+  $$('.inside h4').forEach(h => {
+    const text = h.textContent.trim();
+    if (text === 'Tick what you can already do') explain(h, 'About skill ticks', 'Each tick fills this module\'s ring and counts toward your total skills.');
+    if (text === 'Your study checklist') explain(h, 'About the study checklist', 'A suggested order for this module. These ticks are saved, but they are not skills.');
+  });
+  const plan = $('.track-top .plan');
+  if (plan && !plan.querySelector('.info')) plan.append(' ', infoButton('About the hours', 'Hours are the time to finish each module\'s free resources, added up and rounded.'));
+}
+
 // --- Dates -----------------------------------------------------------------
 
 const weeksFor = (hours, pace) => Math.ceil(hours / pace);
@@ -343,7 +465,7 @@ if (trackKey) {
     if (!plan) return;
     const pace = memory.read('pace', 6);
     const date = Object.assign(document.createElement('span'), { className: 'plan-date', textContent: ` At ${pace} hours a week, you’d finish by ${finishDate(weeksFor(Number(plan.dataset.hours), pace))}.` });
-    plan.replaceChildren(planText, date);
+    plan.replaceChildren(planText, date, ...[...plan.querySelectorAll('.info')].flatMap(info => [' ', info]));   // keep its info button
   }
   showPlan();
 
@@ -472,9 +594,9 @@ if (trackKey) {
       const sideOpen = narrow.matches ? document.body.classList.contains('drawer') : panes.side !== false;
       document.body.classList.toggle('hide-side', !narrow.matches && panes.side === false);
       document.body.classList.toggle('hide-rail', panes.rail === false);
-      menu.textContent = narrow.matches ? 'Modules' : panes.side === false ? 'Show modules' : 'Hide modules';
+      menu.replaceChildren(icon('paneLeft'), narrow.matches ? 'Modules' : panes.side === false ? 'Show modules' : 'Hide modules');
       menu.setAttribute('aria-expanded', String(sideOpen));
-      progressButton.textContent = panes.rail === false ? 'Show progress' : 'Hide progress';
+      progressButton.replaceChildren(icon('paneRight'), panes.rail === false ? 'Show progress' : 'Hide progress');
       progressButton.setAttribute('aria-expanded', String(panes.rail !== false));
     }
     const drawer = open => {
@@ -545,7 +667,9 @@ if (trackKey) {
       const step = (v, label, cls) => {
         if (!v) return document.createElement('span');
         const a = Object.assign(document.createElement('a'), { href: '#' + v.id, className: 'button ' + cls });
-        a.append(Object.assign(document.createElement('small'), { textContent: label }), name(v));
+        const small = Object.assign(document.createElement('small'), { textContent: label });
+        if (label === 'Previous') small.prepend(icon('prev')); else small.append(icon('next'));
+        a.append(small, name(v));
         return a;
       };
       pager.replaceChildren(step(views[at - 1], 'Previous', 'secondary'), step(views[at + 1], 'Next', 'secondary'));
@@ -601,3 +725,6 @@ if (trackKey) {
     showPlace();
   }
 }
+
+// Icons and info buttons go on last, after the app screen has moved things into place.
+decorate();

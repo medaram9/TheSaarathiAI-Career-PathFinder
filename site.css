@@ -222,7 +222,9 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
 .foot { border-top: 1px solid var(--line); }
 .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; min-height: 96px; padding-top: 16px; padding-bottom: 16px; font-size: .9375rem; }
 .foot span { margin-right: auto; color: var(--ink-soft); }
-.foot a { padding: 11px 0; }
+.foot a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 0; }
+.foot span + span { margin-right: auto; }
+.foot span:has(+ span) { margin-right: 0; }   /* the license and the checked date sit together; the links go right */
 
 /* ---------- Track page: header ---------- */
 
@@ -293,6 +295,29 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
 .resources small { font-size: .9375rem; color: var(--ink-soft); }
 .resources svg { flex: none; color: var(--ink-soft); transition: transform var(--fast) var(--out), color var(--fast); }
 .resources a:active { background: var(--line); }
+
+/* ---------- Icons and info buttons ----------
+   site.js decorate() adds them from one icon map. Icons sit beside words, never instead of them.
+   An info button opens one sentence about what a block is for, in a popover under it. */
+
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.inside h4 .ico { margin-right: 8px; vertical-align: -3px; color: var(--ink-soft); }
+.resources .kind { flex: none; display: grid; color: var(--ink-soft); }
+.resources a { position: relative; }   /* holds the .sr label; without it the label hangs off the page and makes it scroll */
+.resources a > span:not(.kind) { flex: 1; }
+.shell .side li a .ico { width: 20px; height: 20px; color: var(--ink-soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.has-info { display: inline-block; }
+.info { display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -6px 0 -6px 2px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink-soft); cursor: pointer; vertical-align: middle; transition: background-color var(--fast), color var(--fast); }
+.info .ico { width: 16px; height: 16px; }
+.info:hover { color: var(--ink); background: var(--mist); }
+.panel .info { color: rgb(255 255 255 / .85); }
+.panel .info:hover { color: #fff; background: rgb(255 255 255 / .16); }
+.pace-row .info { margin-right: auto; }
+.top .wrap > a[href^="https"] { gap: 8px; }
+.pager small { display: inline-flex; align-items: center; gap: 4px; }
+.pager small .ico { width: 16px; height: 16px; }   /* keep it beside its label, not in the middle of the row */
+.info-pop { position: fixed; inset: auto; margin: 0; max-width: min(300px, calc(100vw - 32px)); padding: 10px 14px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); box-shadow: var(--floating); font-size: .9375rem; line-height: 1.45; }
 
 .bullets li { position: relative; padding: 4px 0 4px 18px; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
@@ -575,6 +600,7 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
   .rail .strip { height: 24px; }
   .rail .start { width: 100%; }
   .shell .inside { padding: 8px 16px 20px; }
+  .info { width: 44px; height: 44px; margin: -12px -6px -12px -4px; }   /* 44 px touch target */
   .shell:has(main > .block.current) .rail .start { display: none; }   /* the reader is already in a module */
   .pager .button { max-width: 49%; }
 }

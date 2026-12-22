@@ -60,6 +60,8 @@ see `.github/CODEOWNERS`).
 | 38 | 2026-12-22 | A finished track's button says "See the projects" | It said "Continue with" the first module, pointing backward. | All 64 Network skills ticked: "See the projects", #projects. |
 | 39 | 2026-12-22 | The phone drawer starts with the five tracks, and opens with focus on the current module | Phones hide the track switch, so there was no way to change track from a track page. Focus fell back to "Skip to content" because the drawer was still hidden. | Five tracks, current marked. Focus lands on the current module. |
 | 40 | 2026-12-22 | Below 400 px the brand shows only its icon; its name stays for screen readers | The brand, Modules and the progress button overflowed 320 px. | No sideways scroll at 320 and 360 px. |
+| 41 | 2026-12-22 | Icons from one map, beside words, never instead of them; resource rows show their kind (video, course, lab, repository, reading) | Owner asked for icons in many places. One map keeps a thing looking the same everywhere. The kind tells you what you are committing to before you click. Screen readers get the kind as hidden text. | 158 icons on Network #m5. Plain line icons, no tinted tiles (spec bans an icon in a tinted circle). |
+| 42 | 2026-12-22 | Six info buttons, one sentence each, in a native popover under the button | Owner asked for information icons. Only blocks whose purpose is not obvious get one. The popover lives in body, so the heading it explains keeps its own name. | Opens 8 px under its button, Escape closes it. 44 px on phones. |
 
 ## Settled on 2026-12-21
 

@@ -97,6 +97,7 @@ These rules cover pages, the README, commit messages and pull requests.
 | `docs/DESIGN-PROMPT.md` | The full design spec |
 | `docs/DECISIONS.md` | Every design and content choice, with the reason and the number behind it. Read a row before undoing it |
 | `docs/AUDIT.md` | The last site audit: each finding and where it stands |
+| `docs/FEATURES.md` | Every feature and HTML field: where it lives, what it saves, what happens without the script |
 | `docs/prompts/site-audit.md` | The prompt that runs that audit again |
 | `fonts/`, `icon.svg` | Typeface, its license and the site icon |
 

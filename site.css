@@ -84,6 +84,7 @@ a, li, label { overflow-wrap: anywhere; }
   transition: background-color var(--fast), border-color var(--fast), transform var(--fast) var(--out);
 }
 .button:active { transform: scale(.975); transition-duration: var(--fast), var(--fast), 0ms; }
+.button[hidden] { display: none; }   /* .button sets display, which would beat the hidden attribute */
 .button:focus-visible { border-radius: 10px; }
 .button svg { flex: none; transition: transform var(--fast) var(--out); }
 .primary { background: var(--ink); color: #fff; }
@@ -91,13 +92,22 @@ a, li, label { overflow-wrap: anywhere; }
 .panel .secondary { border-color: rgb(255 255 255 / .5); color: #fff; }
 .quiet { min-height: 44px; padding: 0; border: 0; background: none; font-size: 1rem; }
 
+/* Controls that only work with site.js. Without it they would show and do nothing (audit U1),
+   and the planner tab would be ink on the track color at 2.68:1 (audit A1). */
+html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions a[href="#level"], .planner .tabs, .planner .pace-row, .planner .pace) { display: none; }
+
 /* ---------- Page header ---------- */
 
 .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid transparent; transition: border-color var(--base); }
 .top.scrolled { border-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
 .top a { text-decoration: none; font-size: 1rem; padding: 11px 0; }
-.brand { margin-right: auto; font-weight: 640; letter-spacing: -.012em; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.top a.brand { padding: 8px 0; }
+.brand img { flex: none; width: 28px; height: 28px; }
+.brand span { display: grid; line-height: 1.15; }
+.brand b { font-size: 1rem; font-weight: 640; letter-spacing: -.012em; }
+.brand small { font-size: .875rem; color: var(--ink-soft); }
 
 /* ---------- The time strip ----------
    Each piece is a module. Its width is its hours. Its strength is its phase. */
@@ -204,6 +214,8 @@ a, li, label { overflow-wrap: anywhere; }
 
 .example { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
 .reasons { margin-top: 32px; display: grid; gap: 24px; }
+.help { margin-top: 12px; display: grid; gap: 4px; }   /* one action per line, each with its icon */
+.help a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .reasons p { margin-top: 4px; color: var(--ink-soft); }
 .reasons h3 { font-size: 1.0625rem; letter-spacing: 0; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
@@ -212,7 +224,9 @@ a, li, label { overflow-wrap: anywhere; }
 .foot { border-top: 1px solid var(--line); }
 .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; min-height: 96px; padding-top: 16px; padding-bottom: 16px; font-size: .9375rem; }
 .foot span { margin-right: auto; color: var(--ink-soft); }
-.foot a { padding: 11px 0; }
+.foot a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 0; }
+.foot span + span { margin-right: auto; }
+.foot span:has(+ span) { margin-right: 0; }   /* the license and the checked date sit together; the links go right */
 
 /* ---------- Track page: header ---------- */
 
@@ -284,9 +298,44 @@ a, li, label { overflow-wrap: anywhere; }
 .resources svg { flex: none; color: var(--ink-soft); transition: transform var(--fast) var(--out), color var(--fast); }
 .resources a:active { background: var(--line); }
 
+/* ---------- Icons and info buttons ----------
+   site.js decorate() adds them from one icon map. Icons sit beside words, never instead of them.
+   An info button opens one sentence about what a block is for, in a popover under it. */
+
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.inside h4 .ico { margin-right: 8px; vertical-align: -3px; color: var(--ink-soft); }
+.resources .kind { flex: none; display: grid; color: var(--ink-soft); }
+.resources a { position: relative; }   /* holds the .sr label; without it the label hangs off the page and makes it scroll */
+.resources a > span:not(.kind) { flex: 1; }
+.shell .side li a .ico { width: 20px; height: 20px; color: var(--ink-soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.has-info { display: inline-block; }
+.info { display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -6px 0 -6px 2px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink-soft); cursor: pointer; vertical-align: middle; transition: background-color var(--fast), color var(--fast); }
+.info .ico { width: 16px; height: 16px; }
+.info:hover { color: var(--ink); background: var(--mist); }
+.panel .info { color: rgb(255 255 255 / .85); }
+.panel .info:hover { color: #fff; background: rgb(255 255 255 / .16); }
+.pace-row .info { margin-right: auto; }
+.top .wrap > a[href^="https"] { gap: 8px; }
+.pager small { display: inline-flex; align-items: center; gap: 4px; }
+.pager small .ico { width: 16px; height: 16px; }   /* keep it beside its label, not in the middle of the row */
+.info-pop { position: fixed; inset: auto; margin: 0; max-width: min(300px, calc(100vw - 32px)); padding: 10px 14px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); box-shadow: var(--floating); font-size: .9375rem; line-height: 1.45; }
+
 .bullets li { position: relative; padding: 4px 0 4px 18px; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
 .build { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* ---------- Module reading note and study checklist ----------
+   The note opens a module so the learner knows what the topic is before ticking anything.
+   Checklist ticks are saved like skill ticks (site.js) but never count as skills. */
+
+.reading { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.reading p { margin-top: 4px; }
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 8px 0 0; }
+.terms dt { font-weight: 560; }
+.terms dd { margin: 2px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--ink-soft); }
+.steps { margin-top: 24px; padding: 16px 20px 8px; border-radius: 10px; background: var(--mist); }
+.inside .steps h4 { margin-top: 0; }
 
 /* ---------- Skill check ---------- */
 
@@ -316,6 +365,15 @@ a, li, label { overflow-wrap: anywhere; }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
 .project { padding: 24px; border-radius: 14px; background: var(--mist); }
 .project h3 { margin-bottom: 8px; }
+/* Optional project plan (site.js). Hidden rows stay out of the way until the learner turns it on. */
+.project-hours { margin: -4px 0 8px; font-size: .9375rem; color: var(--ink-soft); }
+.plan-toggle { margin-top: 16px; }
+.plan-toggle[aria-pressed="true"] { border-color: var(--line-strong); }
+.plan-row { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line-strong); font-size: .9375rem; }
+.plan-row[hidden] { display: none; }
+.plan-row label { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.plan-row input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; }
+.plan-status:not(:empty) { margin-top: 8px; font-weight: 560; }
 .extra { margin-top: 48px; }
 .extra p { margin-top: 8px; }
 
@@ -363,6 +421,11 @@ a, li, label { overflow-wrap: anywhere; }
 ::view-transition-old(root) { animation-duration: 120ms; }
 ::view-transition-new(root) { animation-duration: 220ms; }
 
+/* The date and the button sit side by side only when both fit; at 1024 px the button stuck out by 22 px. */
+@media (max-width: 1179px) {
+  .result { flex-direction: column; align-items: stretch; }
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 1000px) {
@@ -380,7 +443,6 @@ a, li, label { overflow-wrap: anywhere; }
   .example { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .answer { gap: 32px; }
   .legend { min-height: 54px; }
-  .result { flex-direction: column; align-items: stretch; }
 }
 
 @media (max-width: 760px) {
@@ -416,6 +478,151 @@ a, li, label { overflow-wrap: anywhere; }
   .choice:has(label:nth-child(3) :checked)::before { transform: translateX(200%); }
   .advice { position: static; min-height: 0; }
   .advice-note { font-size: 1.1875rem; }
+}
+
+/* ---------- Track page: one view at a time ----------
+   site.js adds .shell. Without the script the track page stays one long page, so every rule
+   here is scoped to it. The page itself never scrolls: the top bar spans the screen and the
+   three panes below it fill the rest, each with its own scroll. Left: every module.
+   Center: one view. Right: progress. --top-h is the header's measured height. */
+
+.pane-toggle { display: none; }
+.shell .pane-toggle { display: inline-flex; }
+.shell { height: 100dvh; overflow: hidden; }
+.shell .top { border-color: var(--line); }
+.shell .top .wrap { max-width: none; min-height: 64px; gap: 20px; padding: 0 24px; }
+.top a, .menu { white-space: nowrap; overflow-wrap: normal; }
+.brand:has(+ .switch) { margin-right: 12px; }
+/* The tracks as one joined control, the current one on a white thumb, like the planner tabs. */
+.switch { display: flex; gap: 2px; margin-right: auto; padding: 3px; border-radius: 10px; background: var(--mist); }
+.top .switch a { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 7px; font-size: .9375rem; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast), box-shadow var(--fast); }
+.switch i { width: 8px; height: 8px; border-radius: 2px; background: var(--track); }
+.switch .ico, .side .tracks .ico { width: 16px; height: 16px; color: var(--track); }   /* the track's icon replaces its swatch */
+.card h3 .ico { width: 20px; height: 20px; margin-right: 8px; vertical-align: -2px; color: var(--track); }
+.track-top h1 .ico { width: .7em; height: .7em; margin-right: .2em; vertical-align: -.02em; color: var(--track); stroke-width: 2.2; }
+.top .switch a:hover { color: var(--ink); background: rgb(255 255 255 / .6); }
+.top .switch a[aria-current] { color: var(--ink); font-weight: 560; background: #fff; box-shadow: 0 1px 3px rgb(21 24 30 / .18); }
+.top a[href$="#tracks"] { display: none; }   /* the switch replaces it on wide screens */
+.top .wrap > a[href^="https"] { align-self: stretch; display: flex; align-items: center; padding: 0 0 0 20px; border-left: 1px solid var(--line); font-size: .9375rem; color: var(--ink-soft); }
+.top .wrap > a[href^="https"]:hover { color: var(--ink); }
+
+.shell .columns {
+  max-width: none; height: calc(100dvh - var(--top-h, 69px)); margin: 0; padding: 0;
+  grid-template-columns: 280px minmax(0, 1fr) 340px; gap: 0;
+}
+.shell .side, .shell main, .rail-col { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.shell main { padding: 0 clamp(24px, 4vw, 64px); }
+.shell main > :not(.current, .pager, .next, .foot), .shell .phase:not(.current), .shell .module:not(.current) { display: none; }
+.shell main > * { max-width: 860px; margin-inline: auto; }
+.shell .track-top { padding: 48px 0 0; }
+.shell .track-top .actions { margin: 32px 0 0; }
+.shell .track-top > .wrap { padding: 0; }   /* line up with every other view */
+.shell .track-top .secondary { border-color: var(--line-strong); }   /* it only had a border on a colored panel */
+.shell .plan-date { display: none; }   /* the progress panel shows the date on wide screens */
+/* The overview lists the phases as rows, each opening its first module. */
+.phase-list { margin-top: 40px; border-top: 1px solid var(--line); }
+.phase-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 8px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color var(--fast); }
+.phase-list a:hover { background: var(--mist); }
+.phase-list b { font-weight: 600; }
+.phase-list span { font-size: .9375rem; color: var(--ink-soft); }
+.phase-list small { grid-column: 1 / -1; font-size: .9375rem; line-height: 1.45; color: var(--ink-soft); }
+.shell .block { padding: 40px 0 0; }
+.shell .block:last-child { padding-bottom: 0; }
+.shell .block-head { display: none; }
+.shell .phase { margin-top: 0; }
+.shell .module summary { cursor: default; min-height: 76px; }
+.shell .module summary:active { background: none; }
+.shell .module .chevron { display: none; }
+.shell .inside { padding: 8px 24px 24px 64px; }
+.shell [tabindex="-1"]:focus { outline: none; }
+.shell main > .next { display: none; }   /* owner: not needed in any view; the top bar switch reaches every track */
+.shell .side .tracks { display: none; }   /* the drawer shows them on phones */
+.shell main > .foot { margin-top: 24px; }
+.shell main > .foot .wrap { padding: 0; }
+
+.shell .side { position: static; padding: 24px 12px 48px; border-right: 1px solid var(--line); }
+.shell .side ul { border: 0; }
+.shell .side .group { margin: 24px 0 4px 8px; font-size: .9375rem; font-weight: 620; }
+.shell .side li a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 8px; border-radius: 10px; font-size: .9375rem; line-height: 1.3; transition: background-color var(--fast), color var(--fast); }
+.shell .side li a:hover { background: var(--mist); color: var(--ink); }
+.shell .side li a[aria-current] { background: var(--mist); color: var(--ink); font-weight: 560; }
+.shell .side small { margin-left: auto; padding-left: 8px; font-size: .875rem; color: var(--ink-soft); white-space: nowrap; }
+.shell .side .ring { width: 20px; height: 20px; }
+.shell .side .complete .arc { fill: var(--track); }
+.shell .side .complete .ring path { stroke-dashoffset: 0; }
+
+.rail-col { padding: 24px; border-left: 1px solid var(--line); background: var(--mist); }
+.rail { padding: 24px; border-radius: 20px; }
+.rail h2 { font-size: 1.0625rem; letter-spacing: 0; }
+.rail .strip { height: 56px; margin-top: 16px; }
+.rail .tally { margin-top: 12px; }
+.rail .clear { min-height: 32px; }
+.rail .pace-row { margin-top: 24px; font-size: .9375rem; }
+.rail .pace-row output { font-size: 1.0625rem; }
+.rail .finish { margin-top: 12px; font-size: .9375rem; }
+.rail .finish b { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 640; letter-spacing: -.02em; }
+.rail .start { width: 100%; margin-top: 24px; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 48px auto 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pager .button { flex-direction: column; align-items: flex-start; gap: 0; height: auto; min-height: 64px; padding: 10px 16px; max-width: 48%; text-align: left; }
+.pager .button:last-child { align-items: flex-end; text-align: right; margin-left: auto; }
+.pager small { font-size: .875rem; font-weight: 400; color: var(--ink-soft); }
+
+/* A folded pane gives its width to the center. Wide screens only; phones use the drawer. */
+.hide-rail .rail-col { display: none; }
+@media (min-width: 1100px) {
+  .hide-side .side { display: none; }
+  .shell.hide-side .columns { grid-template-columns: minmax(0, 1fr) 340px; }
+  .shell.hide-rail .columns { grid-template-columns: 280px minmax(0, 1fr); }
+  .shell.hide-side.hide-rail .columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1099px) {
+  .shell .columns { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .switch { display: none; }
+  .brand:has(+ .switch) { margin-right: auto; }
+  .top a[href$="#tracks"] { display: inline; }
+  .shell .brand { margin-right: 0; }
+  .shell .side {
+    position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(320px, 86vw); height: 100%; margin: 0;
+    padding: 24px 12px; background: #fff; border: 0; box-shadow: var(--floating);
+    transform: translateX(-105%); visibility: hidden; transition: transform var(--base) var(--out), visibility var(--base);
+  }
+  .shell .side ul { display: block; padding: 0; overflow: visible; }
+  .shell .side li a { border: 0; padding: 6px 8px; }
+  .shell .side .tracks { display: block; }
+  .shell .plan-date { display: inline; }
+  .drawer .side { transform: none; visibility: visible; transition: transform var(--base) var(--out); }   /* visible at once, so focus can land */
+  .drawer::before { content: ""; position: fixed; inset: 0; z-index: 19; background: rgb(21 24 30 / .3); }
+  .rail-col { grid-row: 1; height: auto; overflow: visible; padding: 12px 20px; border: 0; border-bottom: 1px solid var(--line); }
+  .rail { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding: 16px 20px; }
+  .rail h2, .rail .pace-row, .rail .pace, .rail .finish { display: none; }
+  .rail .strip { grid-column: 1 / -1; height: 32px; margin: 0; }
+  .rail .tally { margin: 0; }
+  .rail .start { width: auto; margin: 0; }
+  .shell main { grid-row: 2; }
+  .shell .track-top { padding-top: 32px; }
+  .shell .block { padding-top: 32px; }
+}
+
+@media (max-width: 760px) {
+  .shell .top .wrap { padding: 0 20px; }
+  .shell .top .wrap > a[href^="https"] { display: none; }
+  .shell main { padding: 0 20px; }
+  .rail-col { padding: 0; }
+  .rail { grid-template-columns: minmax(0, 1fr); border-radius: 0; padding: 12px 20px; }
+  .rail .strip { height: 24px; }
+  .rail .start { width: 100%; }
+  .shell .inside { padding: 8px 16px 20px; }
+  .info { width: 44px; height: 44px; margin: -12px -6px -12px -4px; }   /* 44 px touch target */
+  .shell:has(main > .block.current) .rail .start { display: none; }   /* the reader is already in a module */
+  .pager .button { max-width: 49%; }
+}
+
+/* Brand, Tracks and Modules do not fit side by side under about 400 px; the brand already links home. */
+@media (max-width: 400px) {
+  .top a[href$="#tracks"] { display: none; }
+  .shell .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

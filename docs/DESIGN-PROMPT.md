@@ -128,7 +128,11 @@ Rules:
 - Respond to a press within one frame. The press state has no delay.
 - Things leave faster than they arrive.
 - Only transform and opacity may animate on hover. The strip and the accordion are the two exceptions, because their size is the information.
-- Nothing loops. Nothing plays because you scrolled past it. There are no fade-up entrances.
+- Nothing loops. Nothing plays because you scrolled past it. A page or a section never fades up on arrival.
+- The one entrance: when a module opens, its parts arrive in reading order, 6 px up and 40 ms apart, at most 8 steps. It shows the order to read in. (Owner, 2026-12-22.)
+- Moving between views slides the center pane the way you went: Next in from the right, Previous in from the left. 160 ms out, 220 ms in.
+- Between pages the top bar stays still while the page under it changes.
+- An info note drops 4 px from its button in 120 ms.
 - When the visitor asks for reduced motion, remove movement and keep color changes.
 
 ### The page change

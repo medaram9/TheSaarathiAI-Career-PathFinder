@@ -416,6 +416,32 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
 /* ---------- Moving between pages ----------
    The card title becomes the page title, and the small strip becomes the big one. */
 
+/* ---------- Motion ----------
+   Every move answers "what changed?" or "where did that go?", and reduced motion removes it. */
+
+/* A module's parts arrive in reading order when it opens (site.js reveal). */
+.reveal > * { animation: rise var(--base) var(--out) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+/* Moving between views slides the center pane the way you went. */
+.shell main { view-transition-name: view; }
+html[data-dir="next"]::view-transition-old(view) { animation: 160ms var(--in-out) both out-left; }
+html[data-dir="next"]::view-transition-new(view) { animation: 220ms var(--out) both in-right; }
+html[data-dir="prev"]::view-transition-old(view) { animation: 160ms var(--in-out) both out-right; }
+html[data-dir="prev"]::view-transition-new(view) { animation: 220ms var(--out) both in-left; }
+@keyframes out-left { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes in-right { from { opacity: 0; transform: translateX(24px); } }
+@keyframes out-right { to { opacity: 0; transform: translateX(24px); } }
+@keyframes in-left { from { opacity: 0; transform: translateX(-24px); } }
+
+/* Between pages the top bar stays still while the page under it changes. */
+.top { view-transition-name: top; }
+
+/* An info note drops in from its button. */
+.info-pop { transition: opacity var(--fast) var(--out), transform var(--fast) var(--out), overlay var(--fast) allow-discrete, display var(--fast) allow-discrete; }
+.info-pop:not(:popover-open) { opacity: 0; transform: translateY(-4px); }
+@starting-style { .info-pop:popover-open { opacity: 0; transform: translateY(-4px); } }
+
 @view-transition { navigation: auto; }
 ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
 ::view-transition-old(root) { animation-duration: 120ms; }
@@ -626,6 +652,7 @@ html:not(.js) :is(.toggle-all, .toast, #level, .side a[href="#level"], .actions 
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal > * { animation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after, *::details-content { transition-property: color, background-color, border-color, opacity !important; }
   .card:hover, .button:active, .check:active input { transform: none; }

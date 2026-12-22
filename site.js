@@ -77,6 +77,16 @@ function icon(name) {
   return svg;
 }
 
+// When a module opens, its parts arrive in reading order: what it is, terms, skills, resources.
+// Once per open, at most 8 steps of 40 ms. Reduced motion skips it.
+function reveal(box) {
+  if (!box || calm.matches) return;
+  [...box.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 8)));
+  box.classList.remove('reveal');
+  void box.offsetWidth;   // restart the animation on a second open
+  box.classList.add('reveal');
+}
+
 let infoCount = 0;
 function infoButton(label, sentence) {
   const id = 'info-' + ++infoCount;
@@ -428,6 +438,8 @@ if (trackKey) {
     openModule(location.hash.slice(1));
   }
 
+  modules.forEach(module => module.addEventListener('toggle', () => { if (module.open) reveal($('.inside', module)); }));
+
   const toggleAll = $('.toggle-all');
   const nameToggle = () => { toggleAll.textContent = modules.every(module => module.open) ? 'Close all' : 'Open all'; };
   toggleAll?.addEventListener('click', () => {
@@ -719,12 +731,23 @@ if (trackKey) {
     // A module stays open in this layout; its summary is a title, not a toggle.
     modules.forEach(module => $('summary', module).addEventListener('click', event => event.preventDefault()));
 
+    let shown = null;
     showView = (id, focus) => {
       const target = document.getElementById(id);
       let view = views.find(v => v.id === id)
         ?? (target?.matches('.phase') ? $('.module', target) : null)
         ?? (target && views.find(v => v.contains(target)))
         ?? top;
+      const from = views.indexOf(shown), to = views.indexOf(view);
+      shown = view;
+      // Motion says where you went: Next slides in from the right, Previous from the left.
+      if (focus && from >= 0 && from !== to && document.startViewTransition && !calm.matches) {
+        document.documentElement.dataset.dir = to > from ? 'next' : 'prev';
+        document.startViewTransition(() => applyView(view, focus)).finished.finally(() => delete document.documentElement.dataset.dir);
+      } else applyView(view, focus);
+      return true;
+    };
+    function applyView(view, focus) {
       views.forEach(v => v.classList.toggle('current', v === view));
       moduleBlock.classList.toggle('current', view.matches('.module'));
       $$('.phase', moduleBlock).forEach(phase => phase.classList.toggle('current', phase.contains(view)));
@@ -746,9 +769,9 @@ if (trackKey) {
       drawer(false);
       main.scrollTop = 0;
       requestAnimationFrame(() => { main.scrollTop = 0; });   // after the browser's own jump to a #hash
+      if (view.matches('.module')) reveal($('.inside', view));
       if (focus) (view.matches('.module') ? $('summary', view) : $('h1, h2', view))?.focus({ preventScroll: true });
-      return true;
-    };
+    }
 
     // Every same-page link becomes a view change, so links in the skill check and the pager work too.
     document.addEventListener('click', event => {

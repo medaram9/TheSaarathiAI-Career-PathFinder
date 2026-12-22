@@ -98,7 +98,12 @@ a, li, label { overflow-wrap: anywhere; }
 .top.scrolled { border-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
 .top a { text-decoration: none; font-size: 1rem; padding: 11px 0; }
-.brand { margin-right: auto; font-weight: 640; letter-spacing: -.012em; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.top a.brand { padding: 8px 0; }
+.brand img { flex: none; width: 28px; height: 28px; }
+.brand span { display: grid; line-height: 1.15; }
+.brand b { font-size: 1rem; font-weight: 640; letter-spacing: -.012em; }
+.brand small { font-size: .875rem; color: var(--ink-soft); }
 
 /* ---------- The time strip ----------
    Each piece is a module. Its width is its hours. Its strength is its phase. */
@@ -428,16 +433,23 @@ a, li, label { overflow-wrap: anywhere; }
 .switch, .top-facts, .menu { display: none; }
 .shell { height: 100dvh; overflow: hidden; }
 .shell .top { border-color: var(--line); }
-.shell .top .wrap { max-width: none; gap: 24px; padding: 0 24px; }
+.shell .top .wrap { max-width: none; min-height: 64px; gap: 20px; padding: 0 24px; }
 .shell .top a, .shell .menu { white-space: nowrap; overflow-wrap: normal; }
-.shell .brand { margin-right: 8px; }
-.shell .switch { display: flex; gap: 4px; margin-right: auto; }
-.shell .top .switch a { padding: 8px 12px; border-radius: 10px; font-size: .9375rem; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast); }
-.shell .top .switch a:hover { background: var(--mist); color: var(--ink); }
-.shell .top .switch a[aria-current] { color: var(--ink); font-weight: 560; background: var(--mist); }
+.shell .brand { margin-right: 12px; }
+/* The tracks as one joined control, the current one on a white thumb, like the planner tabs. */
+.shell .switch { display: flex; gap: 2px; margin-right: auto; padding: 3px; border-radius: 10px; background: var(--mist); }
+.shell .top .switch a { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 7px; font-size: .9375rem; color: var(--ink-soft); transition: background-color var(--fast), color var(--fast), box-shadow var(--fast); }
+.switch i { width: 8px; height: 8px; border-radius: 2px; background: var(--track); }
+.shell .top .switch a:hover { color: var(--ink); background: rgb(255 255 255 / .6); }
+.shell .top .switch a[aria-current] { color: var(--ink); font-weight: 560; background: #fff; box-shadow: 0 1px 3px rgb(21 24 30 / .18); }
 .shell .top a[href$="#tracks"] { display: none; }
-.shell .top-facts { display: flex; gap: 20px; max-width: none; font-size: .9375rem; color: var(--ink-soft); white-space: nowrap; }
-.shell .top-facts b { color: var(--ink); font-weight: 560; }
+.shell .top-facts { display: flex; align-items: center; max-width: none; white-space: nowrap; }
+.top-facts > span { display: grid; padding: 0 16px; line-height: 1.25; border-left: 1px solid var(--line); }
+.top-facts > span:first-child { border-left: 0; }
+.top-facts small { font-size: .875rem; color: var(--ink-soft); }
+.shell .top-facts b { font-size: .9375rem; font-weight: 560; color: var(--ink); }
+.shell .top .wrap > a[href^="https"] { align-self: stretch; display: flex; align-items: center; padding: 0 0 0 20px; border-left: 1px solid var(--line); font-size: .9375rem; color: var(--ink-soft); }
+.shell .top .wrap > a[href^="https"]:hover { color: var(--ink); }
 
 .shell .columns {
   max-width: none; height: calc(100dvh - var(--top-h, 69px)); margin: 0; padding: 0;
@@ -551,7 +563,7 @@ a, li, label { overflow-wrap: anywhere; }
 
 @media (max-width: 760px) {
   .shell .top .wrap { padding: 0 20px; }
-  .shell .top a[href^="https"] { display: none; }
+  .shell .top .wrap > a[href^="https"] { display: none; }
   .shell main { padding: 0 20px; }
   .rail-col { padding: 0; }
   .rail { grid-template-columns: minmax(0, 1fr); border-radius: 0; padding: 12px 20px; }
@@ -559,6 +571,11 @@ a, li, label { overflow-wrap: anywhere; }
   .rail .start { width: 100%; }
   .shell .inside { padding: 8px 16px 20px; }
   .pager .button { max-width: 49%; }
+}
+
+/* Brand, Tracks and Modules do not fit side by side under about 400 px; the brand already links home. */
+@media (max-width: 400px) {
+  .shell .top a[href$="#tracks"] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

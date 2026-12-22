@@ -438,9 +438,12 @@ if (trackKey) {
       const date = finishDate(weeksFor(hours, weeks));
       finish.replaceChildren('You’d be done by', Object.assign(document.createElement('b'), { textContent: date }));
       const ticked = boxes.filter(box => box.checked).length;
-      const fact = (value, label) => [Object.assign(document.createElement('b'), { textContent: value }), ` ${label}`];
-      facts.replaceChildren(...[fact(hours, 'hours'), fact(`${ticked} of ${boxes.length}`, 'skills'), ['Done ', Object.assign(document.createElement('b'), { textContent: date })]]
-        .map(parts => { const span = document.createElement('span'); span.append(...parts); return span; }));
+      const fact = (label, value) => {
+        const span = document.createElement('span');
+        span.append(Object.assign(document.createElement('small'), { textContent: label }), Object.assign(document.createElement('b'), { textContent: value }));
+        return span;
+      };
+      facts.replaceChildren(fact('Track', `${hours} hours`), fact('Skills ticked', `${ticked} of ${boxes.length}`), fact('Done by', date));
       railLinks.forEach(link => {
         const module = document.getElementById(link.hash.slice(1));
         if (!module.matches('.module')) return;

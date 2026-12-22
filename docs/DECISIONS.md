@@ -32,6 +32,7 @@ see `.github/CODEOWNERS`).
 | 15 | 2026-12-21 | After a view change, the center pane is reset to the top twice: at once, and one frame later | The browser's own jump to a `#hash` runs after the script and left the pane 64 to 66 px down. | 25 of 25 views open at the top. |
 | 16 | 2026-12-21 | On the homepage, `main` stays first in the DOM and is placed in the middle column | Phones read the page in DOM order, so the planner comes first there. | Tab order: planner, footer links, tracks, example. |
 | 17 | 2026-12-21 | At 1280 px the planner's track tabs scroll sideways inside the panel | Five tabs do not fit the middle pane at that width. The spec allows only the track tabs and the page navigation to scroll sideways. | 113 px of tabs scroll at 1280 px, 0 at 1440 px. |
+| 28 | 2026-12-21 | The top bar shows the site icon with "Career Pathfinder", the tracks as one joined control with a track color swatch each, then three labelled facts split by hairlines | Owner feedback: the first top bar looked unbuilt. Loose text links and facts read as leftovers. The joined control matches the planner tabs, and the swatch is the only color, so color still means track. | 65 px tall. No overlap and no sideways scroll at 1440, 1280 and 390 px. At 320 px it overflowed by 29 px, so "Tracks" hides under 400 px. |
 
 ## Content
 
